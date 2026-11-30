@@ -67,15 +67,18 @@ export function BrandPage() {
             <div>
               <p className="font-serif text-3xl italic">Editorial accent</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Playfair Display · display details
+                Playfair Display · editorial accents
               </p>
             </div>
             <div>
               <p className="text-xl font-semibold">Readable sans-serif</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                DM Sans · headings and body
+                Space Grotesk · display headings
               </p>
             </div>
+            <p className="text-sm text-muted-foreground">
+              DM Sans · body and interface
+            </p>
             <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               DM Mono · labels and metadata
             </p>

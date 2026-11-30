@@ -27,8 +27,8 @@ const SUPPORTING_SWATCHES = [
 ] as const;
 
 const TYPE_SCALE = [
-  { label: 'Display', className: 'text-4xl font-bold tracking-tight' },
-  { label: 'Heading', className: 'text-2xl font-semibold' },
+  { label: 'Display', className: 'font-display text-4xl font-bold tracking-tight' },
+  { label: 'Heading', className: 'font-display text-2xl font-semibold' },
   { label: 'Body', className: 'text-base' },
   { label: 'Label', className: 'text-sm font-medium' },
   { label: 'Caption', className: 'font-mono text-xs text-muted-foreground' },
@@ -179,9 +179,12 @@ export function FontsPage() {
         <h2 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           Font family
         </h2>
-        <p className="mt-4 text-4xl font-bold">The quick brown fox</p>
+        <p className="mt-4 font-display text-4xl font-bold">
+          The quick brown fox
+        </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          DM Sans carries the interface; DM Mono handles labels and metadata.
+          Space Grotesk for headings, DM Sans for body and UI, and DM Mono for
+          labels and metadata.
         </p>
       </section>
 

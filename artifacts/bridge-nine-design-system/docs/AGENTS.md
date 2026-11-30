@@ -53,8 +53,8 @@ not add `.ts` files here.
   Treat the PDF as inspiration, not a replication target.
 - Keep the canvas warm and the text inky. Use cobalt for the primary action;
   reserve burgundy, olive, terracotta, and muted lilac for supporting accents.
-- Use DM Sans for clear reading, DM Mono for compact metadata, and Playfair
-  Display sparingly for editorial contrast.
+- Use Space Grotesk for display headings, DM Sans for clear reading, DM Mono
+  for compact metadata, and Playfair Display sparingly for editorial contrast.
 - Favor generous space, strong headline hierarchy, and a restrained geometric
   or bridge-like motif. Avoid clutter, excessive gradients, and decoration that
   competes with educational content.

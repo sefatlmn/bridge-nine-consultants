@@ -19,6 +19,9 @@ Tailwind import or a `node_modules` source path in a Tailwind v4 consumer.
 Tailwind v3 consumers keep their existing `@tailwind` directives and add
 `node_modules/@workspace/bridge-nine-design-system/src/components` to `content`.
 
+Use the `font-display` utility for headings, `font-sans` for body and interface
+text, `font-serif` for occasional editorial emphasis, and `font-mono` for labels.
+
 ## Components and helpers
 
 Import every provided primitive, `cn`, and toast API directly from this package:

@@ -78,6 +78,11 @@ export const tokens = {
       "DM Sans",
       "sans-serif"
     ],
+    "display": [
+      "Space Grotesk",
+      "DM Sans",
+      "sans-serif"
+    ],
     "serif": [
       "Playfair Display",
       "Georgia",
