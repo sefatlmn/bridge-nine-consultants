@@ -20,7 +20,7 @@ Tailwind v3 consumers keep their existing `@tailwind` directives and add
 `node_modules/@workspace/bridge-nine-design-system/src/components` to `content`.
 
 Use the `font-display` utility for headings, `font-sans` for body and interface
-text, `font-serif` for occasional editorial emphasis, and `font-mono` for labels.
+text, and `font-mono` for labels. This system has no separate serif display face.
 
 ## Components and helpers
 

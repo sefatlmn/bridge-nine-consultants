@@ -3,7 +3,7 @@ import { Guidelines } from './parts';
 const PALETTE = [
   { label: 'Cobalt', className: 'bg-primary', use: 'Primary actions' },
   { label: 'Olive', className: 'bg-secondary', use: 'Supporting emphasis' },
-  { label: 'Burgundy', className: 'bg-accent', use: 'Editorial accent' },
+  { label: 'Burgundy', className: 'bg-accent', use: 'Warm emphasis' },
   { label: 'Terracotta', className: 'bg-chart-4', use: 'Data and detail' },
   { label: 'Muted lilac', className: 'bg-chart-5', use: 'Data and detail' },
 ] as const;
@@ -18,7 +18,7 @@ export function BrandPage() {
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Clear ideas,
-            <span className="font-serif italic text-accent"> warmer edges.</span>
+            <span className="text-accent"> warmer edges.</span>
           </h2>
           <p className="mt-4 max-w-lg text-muted-foreground">
             A confident, human visual language for learning how work and culture
@@ -29,7 +29,7 @@ export function BrandPage() {
           <span className="font-mono text-xs uppercase tracking-[0.16em]">
             Bridge Nine
           </span>
-          <p className="max-w-sm font-serif text-3xl italic leading-tight sm:text-4xl">
+          <p className="max-w-sm font-display text-3xl font-semibold leading-tight sm:text-4xl">
             Louder than color,
             <br />
             Softer than shadow.
@@ -65,20 +65,17 @@ export function BrandPage() {
           </p>
           <div className="mt-5 space-y-4">
             <div>
-              <p className="font-serif text-3xl italic">Editorial accent</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Playfair Display · editorial accents
-              </p>
-            </div>
-            <div>
-              <p className="text-xl font-semibold">Readable sans-serif</p>
+              <p className="font-display text-3xl font-semibold">Heading type</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Space Grotesk · display headings
               </p>
             </div>
-            <p className="text-sm text-muted-foreground">
-              DM Sans · body and interface
-            </p>
+            <div>
+              <p className="text-xl font-semibold">Body type</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                DM Sans · body and interface
+              </p>
+            </div>
             <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
               DM Mono · labels and metadata
             </p>
@@ -101,7 +98,7 @@ export function BrandPage() {
               },
               {
                 kind: 'do',
-                text: 'Pair bold, clear sans-serif hierarchy with a small amount of editorial serif.',
+                text: 'Use Space Grotesk for headings and DM Sans for longer reading.',
               },
               {
                 kind: 'do',

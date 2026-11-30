@@ -82,9 +82,6 @@ export function OverviewPage() {
                 {entry.label}
               </p>
             ))}
-            <p className="font-serif text-2xl italic text-accent">
-              A softer editorial note
-            </p>
           </div>
         </section>
 
@@ -185,19 +182,6 @@ export function FontsPage() {
         <p className="mt-2 text-sm text-muted-foreground">
           Space Grotesk for headings, DM Sans for body and UI, and DM Mono for
           labels and metadata.
-        </p>
-      </section>
-
-      <section className="rounded-lg bg-muted p-5">
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Editorial accent
-        </h2>
-        <p className="mt-3 font-serif text-4xl italic">Louder than color,</p>
-        <p className="font-serif text-4xl italic text-accent">
-          Softer than shadow.
-        </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Playfair Display is reserved for a small amount of expressive contrast.
         </p>
       </section>
 
