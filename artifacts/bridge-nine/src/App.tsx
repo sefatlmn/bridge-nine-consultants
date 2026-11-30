@@ -1,0 +1,596 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, Route, Switch, useLocation } from 'wouter';
+
+type Option = { id: string; text: string; feedback: string };
+type Question = {
+  day: string;
+  dayTitle: string;
+  title: string;
+  scenario: string;
+  prompt: string;
+  options: Option[];
+  correct: string;
+  tip: string;
+  explanation: string;
+  theory: string;
+};
+type AnswerRecord = { selected: string; points: number; tipUsed: boolean; correct: boolean };
+
+const questions: Question[] = [
+  {
+    day: 'Monday', dayTitle: 'Your First Day', title: 'An Email to a Client',
+    scenario: 'Your manager asks you to send an email to a client, Dr. Franz Gruber, to arrange a meeting. You haven’t spoken to him before, and his previous email to your manager was quite formal.',
+    prompt: 'How would you start your email?',
+    options: [
+      { id: 'A', text: 'Hi Franz,', feedback: 'Starting with his first name might be a bit too informal. You don’t know him yet, so it’s better to wait until he suggests using first names.' },
+      { id: 'B', text: 'Dear Dr. Gruber,', feedback: 'Correct! Using his title and last name is a good way to show respect when contacting a new client.' },
+      { id: 'C', text: 'Hello Mr. Gruber,', feedback: 'This is polite, but since you know he has an academic title and communicates formally, it’s better to use it.' },
+    ],
+    correct: 'B', tip: 'Academic and professional titles can play an important role in Austria.',
+    explanation: 'Business communication in Austria can be quite formal, especially when meeting new clients. Academic titles are still used in many professional situations. This can also happen in Belgium, but it’s useful to pay attention to it when working in Austria.',
+    theory: 'Business etiquette and professional communication.',
+  },
+  {
+    day: 'Monday', dayTitle: 'Your First Day', title: 'Is Everyone on the Same Page?',
+    scenario: 'At the end of your first team meeting, everyone receives a task. You’re responsible for researching the target audience of the app. You and another colleague seem to have understood the task differently.',
+    prompt: 'What would you do?',
+    options: [
+      { id: 'A', text: 'Ask your manager to clarify the task and send a short summary to your colleague.', feedback: 'Correct! By checking the instructions and sharing them, you make sure that both of you know what needs to be done.' },
+      { id: 'B', text: 'Work on your own interpretation and compare your work tomorrow.', feedback: 'You could compare your work tomorrow, but you might both end up doing unnecessary work.' },
+      { id: 'C', text: 'Follow your colleague’s interpretation since they’ve been working there longer.', feedback: 'Your colleague has more experience in the company, but that doesn’t mean their interpretation is correct.' },
+    ],
+    correct: 'A', tip: 'Not everyone understands the same message in the same way.',
+    explanation: 'The Communicating scale in The Culture Map compares low-context and high-context communication. In low-context communication, people prefer messages that are clear and don’t leave too much room for interpretation.\n\nBelgium and Austria have the same position on this scale. This means that the way people communicate might already feel familiar to Belgian employees. Asking questions and making sure everyone understands the task is useful in both countries.',
+    theory: 'Communicating – The Culture Map.',
+  },
+  {
+    day: 'Tuesday', dayTitle: 'A Change of Plans', title: 'The Meeting Schedule',
+    scenario: 'You have a meeting at 10 AM to discuss the design of the app. The meeting is supposed to end at 11 AM.\n\nAt 10:50, you think of another feature that could be added to the app. Some of your colleagues have another meeting at 11 AM.',
+    prompt: 'What would you do?',
+    options: [
+      { id: 'A', text: 'Bring up the new feature and continue the discussion until everyone has shared their opinion.', feedback: 'Your idea might be useful, but continuing the meeting could cause problems for colleagues who have other appointments.' },
+      { id: 'B', text: 'Send your idea to everyone after the meeting without discussing it.', feedback: 'Sending your idea afterwards is an option, but briefly mentioning it allows the team to plan when to discuss it.' },
+      { id: 'C', text: 'Briefly mention your idea and suggest discussing it during the next meeting.', feedback: 'Correct! You can still share your idea without disturbing the rest of the team’s schedule.' },
+    ],
+    correct: 'C', tip: 'According to the Lewis Model, Austria is closer to the linear-active side than Belgium.',
+    explanation: 'This situation is about Scheduling. In linear-time cultures, people prefer to follow a schedule and complete tasks within the planned time.\n\nOn The Culture Map, Austria is closer to linear-time scheduling than Belgium. Following schedules and respecting deadlines can therefore be more important in Austria. This also matches what we found in the Lewis Model in Part 1.\n\nThat doesn’t mean Austrians never change their plans, but it’s better to discuss changes with the team.',
+    theory: 'Scheduling – The Culture Map and the Lewis Model.',
+  },
+  {
+    day: 'Wednesday', dayTitle: 'Working Together', title: 'A Bit Too Direct?',
+    scenario: 'You’ve spent most of the morning working on a design for the app. When you show it to your colleague Katharina, she says:\n\n“I don’t think this works. The menu is too complicated.”\n\nYou’re surprised because you thought the design looked good.',
+    prompt: 'How would you respond?',
+    options: [
+      { id: 'A', text: 'Explain why you think the menu works well and keep your design for now.', feedback: 'You can explain your design choices, but first you should try to understand why she thinks the menu is too complicated.' },
+      { id: 'B', text: 'Ask her which parts are confusing and discuss possible changes.', feedback: 'Correct! By discussing the problem with Katharina, you can understand her feedback and improve your design.' },
+      { id: 'C', text: 'Ask another colleague for their opinion before responding to her feedback.', feedback: 'A second opinion can be useful, but talking to Katharina first might help you understand what she actually means.' },
+    ],
+    correct: 'B', tip: 'Direct feedback doesn’t always mean someone is angry or unhappy with you.',
+    explanation: 'In The Culture Map, Evaluating is about how people give negative feedback. Some people say quite directly what they think, while others try to say it in a softer way.\n\nAustria is closer to direct negative feedback than Belgium. As a Belgian employee, you might need some time to get used to this.\n\nIn this situation, Katharina is talking about your work, not about you as a person. Try not to take it personally.',
+    theory: 'Evaluating – The Culture Map.',
+  },
+  {
+    day: 'Wednesday', dayTitle: 'Working Together', title: 'Convincing the Client',
+    scenario: 'Your team wants to add a feature that makes the app easier to use for older people.\n\nDuring the meeting, Dr. Gruber asks how you came to the conclusion that this feature is needed.',
+    prompt: 'How would you continue your presentation?',
+    options: [
+      { id: 'A', text: 'Show a working example of the feature first and explain the research afterwards.', feedback: 'A working example can help the client understand the feature, but it doesn’t immediately answer his question about why it’s needed.' },
+      { id: 'B', text: 'Explain that most people in your team prefer the new feature and show their ideas.', feedback: 'The opinion of your team is useful, but the client also wants to understand what your decision is based on.' },
+      { id: 'C', text: 'Explain your research and the reasons behind your decision before showing the feature.', feedback: 'Correct! By explaining your research first, the client can better understand why you made this decision.' },
+    ],
+    correct: 'C', tip: 'Some people want to understand the reasoning behind an idea before seeing a practical example.',
+    explanation: 'The Persuading scale in The Culture Map explains two different ways of presenting ideas.\n\nWith a principles-first approach, you start with the reasoning and theory before giving a practical example. With an applications-first approach, you start with an example and explain the reasoning afterwards.\n\nBoth Belgium and Austria are close to principles-first, although Belgium is slightly closer to this side of the scale. This way of presenting ideas might already feel familiar to Belgian employees.',
+    theory: 'Persuading – The Culture Map.',
+  },
+  {
+    day: 'Thursday', dayTitle: 'An Important Decision', title: 'Your Manager Has a Different Idea',
+    scenario: 'Your manager wants to keep a certain feature in the app. However, the results from your user research show that many people find this feature confusing.\n\nYou’re still new to the team and you’re not sure if you should disagree with your manager.',
+    prompt: 'What would you do?',
+    options: [
+      { id: 'A', text: 'Share the research results, explain your concerns and discuss the feature with your manager.', feedback: 'Correct! Even though you’re new to the team, you can still share your opinion. Your research could help your manager make a better decision.' },
+      { id: 'B', text: 'Keep the feature because your manager has more experience with the project.', feedback: 'Your manager has more experience, but that doesn’t mean you should ignore the results of your research.' },
+      { id: 'C', text: 'Discuss the problem with your colleagues and ask one of them to bring it up later.', feedback: 'Talking to your colleagues can help, but there’s no need to avoid discussing the problem with your manager yourself.' },
+    ],
+    correct: 'A', tip: 'Respecting your manager doesn’t mean you always have to agree with them.',
+    explanation: 'According to The Culture Map, Austria is more hierarchical than Belgium. Austria is also closer to top-down decision-making, while Belgium is more focused on reaching an agreement together.\n\nHowever, Austria is more open to confrontation than Belgium on the Disagreeing scale. This means that openly discussing different opinions can be more common.\n\nYou can share your opinion and explain your reasons, but you should also respect the way decisions are made in your company. Your manager might still have the final say.',
+    theory: 'Leading, Disagreeing and Deciding – The Culture Map.',
+  },
+  {
+    day: 'Friday', dayTitle: 'Finishing the Project', title: 'Can Your Team Count on You?',
+    scenario: 'It’s almost the end of your first week. You promised to send your colleague the finished prototype at 3 PM so they could test it before going home.\n\nIt’s now 2:30 PM and you notice a problem that will take at least another hour to fix.',
+    prompt: 'What would you do?',
+    options: [
+      { id: 'A', text: 'Send the prototype at 3 PM with a short note about the problem and fix it later.', feedback: 'You’re respecting the original deadline, but sending an unfinished prototype without discussing it first could cause problems during testing.' },
+      { id: 'B', text: 'Contact your colleague now, explain the problem and agree on a new plan.', feedback: 'Correct! Your colleague can adjust their plans because you told them about the problem in advance. This also shows that they can rely on you.' },
+      { id: 'C', text: 'Finish fixing the problem first and send the prototype when it’s ready.', feedback: 'It’s good that you want to deliver finished work, but your colleague won’t know why the prototype is late.' },
+    ],
+    correct: 'B', tip: 'Think about how trust can develop between people who have only recently started working together.',
+    explanation: 'In The Culture Map, there is a difference between task-based trust and relationship-based trust.\n\nTask-based trust develops when people work well together, keep their promises and show that they are reliable. Relationship-based trust develops more through personal relationships and getting to know each other.\n\nBelgium and Austria are very close to each other on the Trusting scale. Both countries lean towards task-based trust, although Austria is slightly more relationship-based than Belgium.\n\nBeing reliable, honest and taking responsibility for your work can help you build trust in both countries.',
+    theory: 'Trusting – The Culture Map.',
+  },
+];
+
+const guideSections = [
+  {
+    title: 'Family, relationships & privacy',
+    expect: 'Family structures and lifestyles differ from person to person. People may value private lives and prefer to arrange visits in advance rather than expect friends or relatives to arrive without warning. A preference for privacy is not a sign that someone dislikes you.',
+    action: 'Respect personal time, communicate clearly and give relationships room to develop. Ask when someone is available before visiting. The report notes that personal independence may feel familiar to people from Belgium too.',
+  },
+  {
+    title: 'Neighbours, greetings & shared spaces',
+    expect: 'Consideration for others matters in shared buildings. Noise late at night may cause problems. In some settings, such as a small shop or waiting room, a simple greeting is considered polite. “Grüß Gott” is common in many Austrian regions; “Hallo” is also heard informally.',
+    action: 'Introduce yourself to neighbours, keep shared spaces clean, greet people politely and respect building rules and quiet-hour arrangements. Ask your landlord about local rules if unsure; noise rules can depend on local regulations in Austria and Belgium.',
+  },
+  {
+    title: 'Public services & administration',
+    expect: 'Procedures and documentation for services such as healthcare, residence registration and taxation may be difficult to navigate, particularly without German. Requirements depend on the service and on your situation.',
+    action: 'Keep documents organised, check the applicable requirements and procedure with the relevant official service before an appointment, and learn basic German administrative vocabulary. Ask your employer or a qualified adviser for help if needed. Check applicable residence-registration requirements and deadlines; do not assume the Belgian process applies.',
+  },
+  {
+    title: 'Customer service & shopping',
+    expect: 'Customer service may feel more formal to some newcomers. Polite, direct communication can help. Many shops close on Sundays, although exceptions exist, including some shops in railway stations and tourist areas.',
+    action: 'Check opening hours in advance and plan shopping before Sunday rather than assuming your usual supermarket will be open. Greet staff, use bitte and danke, keep receipts when a return may be needed, and ask about return policies before making assumptions.',
+  },
+  {
+    title: 'Social life, leisure & friendship',
+    expect: 'Cafés, museums, local festivals, hiking and skiing are among the leisure activities described in the report. Social traditions vary between Vienna, smaller cities and rural areas. Close friendships may take time to build, and regional dialects differ from standard German.',
+    action: 'Try clubs or community activities connected to shared interests, accept invitations when possible, explore local events and practise German in everyday situations. Stay patient as you build relationships and a new social network.',
+  },
+  {
+    title: 'Austria compared with Belgium',
+    expect: 'The report describes both countries as having established public services and rich cultural traditions. It notes possible differences around greetings, punctuality, shopping hours, privacy, preparation for procedures and German-language use, while stressing that experiences vary by region and person.',
+    action: 'Observe the setting instead of assuming a single national rule. Learn local greetings, plan journeys and appointments, check official requirements, plan Sunday shopping and learn basic German. A move from Brussels may feel different from one from a smaller Belgian town; Vienna may also differ from a village.',
+  },
+];
+
+function Brand() {
+  return <span className="brand"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</span>;
+}
+
+function Footer() {
+  return <footer className="footer"><Brand /><span>Fictional agency · University project for Intercultural Communication.</span></footer>;
+}
+
+function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) => void }) {
+  const links = [
+    ['Home', '/'], ['Play the Simulation', '/play'], ['Living in Austria', '/living'], ['Our Approach', '/approach'],
+  ];
+  return <header className="site-header">
+    <Link href="/" className="brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
+    <nav className="nav" aria-label="Main navigation">
+      {links.map(([label, href]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); onNavigate(href); }}>{label}</Link>)}
+    </nav>
+    <Link className="nav-cta" href="/play" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link>
+  </header>;
+}
+
+function ViennaIllustration() {
+  return <svg viewBox="0 0 540 430" role="img" aria-label="Illustration of a tram crossing a bridge toward Vienna’s rooftops">
+    <path d="M42 340h470" stroke="#252a35" strokeWidth="3" />
+    <path d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" stroke="#234fe3" strokeWidth="11" />
+    <path d="M105 338V224m307 114V224M105 240c77-91 229-91 307 0" fill="none" stroke="#252a35" strokeWidth="4" />
+    <path d="M103 226h309" stroke="#252a35" strokeWidth="3" />
+    <path d="M116 226v80m39-80v48m39-48v33m39-33v25m39-25v33m39-33v48m39-48v80m39-80v80" stroke="#252a35" strokeWidth="2" />
+    <path d="M44 333h36v-67H44zm408-8h34v-59h-34z" fill="#f28270" stroke="#252a35" strokeWidth="2" />
+    <path d="M80 342v-90l39-23 38 23v91m231 0V240l37-19 37 19v94" fill="#f4d64e" stroke="#252a35" strokeWidth="3" />
+    <path d="M102 252h15m-15 17h15m-15 17h15m-15 17h15m274-48h17m-17 18h17m-17 18h17" stroke="#252a35" strokeWidth="3" />
+    <path d="M160 340v-48h58v48" fill="#f7f4ed" stroke="#252a35" strokeWidth="3" />
+    <path d="M251 340v-74h69v74" fill="#f28270" stroke="#252a35" strokeWidth="3" />
+    <path d="M270 285h31v55h-31z" fill="#f7f4ed" stroke="#252a35" strokeWidth="2" />
+    <path d="M153 200h76v-38h-76zm96-37h75v-33h-75zm103 14h51v-27h-51z" fill="#234fe3" stroke="#252a35" strokeWidth="3" />
+    <path d="M165 200v-48l24-23 24 23v48m98-37V96l18-17 18 17v67m52 14v-38l15-16 15 16v38" fill="#f7f4ed" stroke="#252a35" strokeWidth="3" />
+    <path d="M188 129V84m116 12V70m78 84v-49" stroke="#252a35" strokeWidth="3" />
+    <circle cx="190" cy="84" r="6" fill="#f28270" /><circle cx="304" cy="70" r="6" fill="#f4d64e" />
+    <path d="M84 205c15-26 31-30 48-6m301-16c12-23 27-29 46-8" fill="none" stroke="#252a35" strokeWidth="3" />
+    <path d="M31 382h145m194 0h133" stroke="#b6b4ad" strokeWidth="2" strokeDasharray="7 8" />
+    <circle cx="72" cy="105" r="18" fill="#f4d64e" /><path d="M72 76v-9m0 76v-9M43 105h-9m76 0h-9" stroke="#252a35" strokeWidth="2" />
+    <text x="54" y="414" fill="#555963" fontFamily="DM Mono, monospace" fontSize="12" letterSpacing="2">VIENNA / FIRST WEEK</text>
+  </svg>;
+}
+
+function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
+  return <>
+    <section className="home-hero">
+      <div>
+        <div className="eyebrow">A first-week field guide · Vienna, Austria</div>
+        <h1>Your first week.<br />A new <em>working</em> rhythm.</h1>
+        <p className="lead">A decision-based simulation for Belgian employees joining an Austrian team. Seven everyday workplace moments. A little more context for the ones you haven’t met yet.</p>
+        <div className="hero-actions">
+          <button className="btn primary" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></button>
+          <button className="btn secondary" onClick={() => onNavigate('/living')}>Explore Living in Austria</button>
+        </div>
+        <p className="editorial-note">Louder than color, Softer than shadow.</p>
+      </div>
+      <div className="hero-art"><ViennaIllustration /><span className="stamp">A new city.<br />A shared table.</span><span className="hero-index">BRIDGE / 09</span></div>
+    </section>
+    <section className="section dark-band">
+      <div className="section-inner">
+        <div className="section-kicker">A small rehearsal for a real move</div>
+        <h2 className="section-title">A Belgian colleague.<br />A Vienna team. Seven decisions.</h2>
+        <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app. It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
+        <div className="learning-grid">
+          <div className="learning-item"><b>01 / Decide</b><p>Respond to real-feeling moments from a first week at work. No timer; take the time to consider.</p></div>
+          <div className="learning-item"><b>02 / Explore</b><p>See the explanation, source framework and answer feedback after each choice is confirmed.</p></div>
+          <div className="learning-item"><b>03 / Reflect</b><p>Review all seven decisions and notice where context, preparation or a Culture Tip helped.</p></div>
+        </div>
+      </div>
+    </section>
+    <section className="section">
+      <div className="section-inner">
+        <div className="section-kicker">Monday to Friday</div>
+        <h2 className="section-title">Five days. Seven conversations to navigate.</h2>
+        <p className="section-intro">Choose an approach, confirm it when you’re ready, then learn what the course materials say about the situation. Your choices stay locked once confirmed.</p>
+        <div className="week-strip">
+          {[['MON','First day','2 decisions'],['TUE','Change of plans','1 decision'],['WED','Working together','2 decisions'],['THU','An important decision','1 decision'],['FRI','Finishing the project','1 decision']].map(([day,title,num]) => <div className="week-day" key={day}><strong>{day}</strong><span>{title}</span><small>{num}</small></div>)}
+        </div>
+      </div>
+    </section>
+    <section className="section" style={{ paddingTop: 0 }}>
+      <div className="section-inner split-callout">
+        <div><div className="eyebrow">Start with a decision</div><h2>Let’s see how well prepared you are.</h2></div>
+        <button className="btn" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+    <Footer />
+  </>;
+}
+
+function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
+  return <>
+    <main className="page-wrap">
+      <header className="page-heading">
+        <div className="eyebrow">A practical field guide / Vienna & beyond</div>
+        <h1>Make room for the everyday.</h1>
+        <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
+      </header>
+      <div className="guide-list">
+        {guideSections.map((section, index) => <article className="guide-card" key={section.title}>
+          <div><div className="guide-num">FIELD NOTE / 0{index + 1}</div><h2>{section.title}</h2></div>
+          <div className="guide-copy">
+            <div><h3>What to expect</h3><p>{section.expect}</p></div>
+            <div><h3>Practical action</h3><p>{section.action}</p></div>
+          </div>
+        </article>)}
+      </div>
+      <aside className="guide-route">
+        <div><div className="eyebrow">Back to the first week</div><h2>Try the workplace simulation.</h2></div>
+        <button className="btn primary" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></button>
+      </aside>
+      <p className="small-note" style={{ marginTop: 24 }}>This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
+    </main>
+    <Footer />
+  </>;
+}
+
+function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
+  return <>
+    <main className="page-wrap">
+      <header className="page-heading">
+        <div className="eyebrow">Our approach / Learning by doing</div>
+        <h1>Curiosity before certainty.</h1>
+        <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
+      </header>
+      <section className="about-block">
+        <h2>Why a first week?</h2>
+        <div><p>The simulation turns the project’s cultural material into seven workplace decisions across Monday to Friday. Players make a choice, see answer-specific feedback, and then read the explanation and theory label. The purpose is preparation and reflection—not a test of whether someone is “Austrian enough.”</p><p>The scenario is fictional and created for the course. It does not represent a real client, employer, employee account or consultancy engagement.</p></div>
+      </section>
+      <section className="about-block">
+        <h2>Three lenses, kept distinct.</h2>
+        <div className="model-list">
+          <article className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></article>
+          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></article>
+          <article className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></article>
+        </div>
+      </section>
+      <section className="about-block">
+        <h2>Models have edges.</h2>
+        <div><p>National comparisons describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. Belgium and Austria share similarities too: the course material notes overlap in some Culture Map comparisons and in the importance of leisure, as well as familiar personal independence.</p><p>Framework language is not the same as practical professional advice. For example, checking task instructions is useful in either country; it should not be treated as proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you.</p><p>Resident experiences are not presented here as personal interviews by Bridge Nine. The course report’s examples summarize published interviews and reporting; this project does not claim to have conducted them.</p></div>
+      </section>
+      <section className="about-block">
+        <h2>Sources & acknowledgements</h2>
+        <div>
+          <p>Content and wording are grounded in the supplied university-course materials. The bibliography in the living report contains several entries as short labels only; where author, title, publisher or link details were not supplied, that limitation is shown rather than completed by guesswork.</p>
+          <ul className="source-list">
+            <li><strong>Part 2 – Your First Week at Work in Austria</strong>, Bridge Nine Consultants course document. Game concept, scenarios, answer options, tips, feedback, explanations and result copy supplied in the project materials.</li>
+            <li><strong>Team 9 – Living in Austria Final Report</strong>, course report. The report’s references include “NorQuest College — Lewis diagram, page 44”; “Austria — local quiet-hour rules”; “Belgium — authorities responsible for noise nuisance”; “Austria — address registration”; “Belgium — change of address”; “Austria — shop opening hours”; and “Antwerp — Sunday shopping.” These are incomplete reference entries as supplied in the course materials.</li>
+            <li><strong>D – Photoshoot Concept & Moodboard</strong>, supplied creative-direction document. Names the direction “Bold, Playful, Editorial” and the phrase “Louder than color, Softer than shadow.”</li>
+            <li>The living report also names <a href="https://www.theculturefactor.com/country-comparison-tool" target="_blank" rel="noreferrer">The Culture Factor’s Austria–Belgium Country Comparison Tool</a> and records an access date of 23 November 2026. It mentions The Local Austria articles in 2024 and September 2026; complete publication details and dependable full citations were not supplied consistently. They are not used here as direct resident testimony.</li>
+          </ul>
+          <p className="small-note">No claims of original research, client work, testimonials or measured outcomes are made by this fictional university project.</p>
+        </div>
+      </section>
+      <aside className="guide-route">
+        <div><div className="eyebrow">Put the ideas in context</div><h2>Try a first-week decision.</h2></div>
+        <button className="btn primary" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></button>
+      </aside>
+    </main>
+    <Footer />
+  </>;
+}
+
+function GameProgress({ questionIndex, scoreUnits }: { questionIndex: number; scoreUnits: number }) {
+  const activeDay = questionIndex < 2 ? 'Monday' : questionIndex === 2 ? 'Tuesday' : questionIndex < 5 ? 'Wednesday' : questionIndex === 5 ? 'Thursday' : 'Friday';
+  const score = `${Math.floor(scoreUnits / 2)}${scoreUnits % 2 ? '.5' : ''}`;
+  return <>
+    <div className="progress-line" aria-label={`Question progress: ${Math.min(questionIndex, 7)} of 7 complete`}>
+      {questions.map((_, i) => <span key={i} className={`progress-bit ${i < questionIndex ? 'done' : i === questionIndex ? 'current' : ''}`} />)}
+    </div>
+    <div className="days-rail" aria-label={`Current day: ${activeDay}`}>
+      {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => <span className={activeDay === day ? 'active' : ''} key={day}>{day}</span>)}
+    </div>
+    <div className="game-meta" style={{ justifyContent: 'space-between', marginBottom: 20 }}>
+      <span>Day <strong>{activeDay}</strong></span><span>Question <strong>{Math.min(questionIndex + 1, 7)} / 7</strong></span><span>Score <strong>{score} / 7</strong></span>
+    </div>
+  </>;
+}
+
+function GamePage({
+  stage, setStage, questionIndex, setQuestionIndex, answers, setAnswers, selected, setSelected, tipUsed, setTipUsed, onNavigate,
+}: {
+  stage: 'welcome' | 'question' | 'results' | 'end';
+  setStage: (stage: 'welcome' | 'question' | 'results' | 'end') => void;
+  questionIndex: number;
+  setQuestionIndex: (index: number) => void;
+  answers: Array<AnswerRecord | null>;
+  setAnswers: (answers: Array<AnswerRecord | null>) => void;
+  selected: string | null;
+  setSelected: (value: string | null) => void;
+  tipUsed: boolean[];
+  setTipUsed: (value: boolean[]) => void;
+  onNavigate: (to: string) => void;
+}) {
+  const [showTip, setShowTip] = useState(false);
+  const [askTip, setAskTip] = useState(false);
+  const submitGuard = useRef(-1);
+  const confirmedCount = answers.filter(Boolean).length;
+  const scoreUnits = answers.reduce((sum, answer) => sum + (answer?.points ?? 0), 0);
+  const usedTips = tipUsed.filter(Boolean).length;
+  const formattedScore = `${Math.floor(scoreUnits / 2)}${scoreUnits % 2 ? '.5' : ''}`;
+  const q = questions[questionIndex];
+  const record = answers[questionIndex];
+  const scoreBand = scoreUnits <= 7 ? {
+    title: 'You Need More Preparation!',
+    message: 'You still have some things to learn about Austrian working culture, or maybe you needed quite a few Culture Tips during the week.\n\nHave another look at the explanations and try again.',
+  } : scoreUnits <= 11 ? {
+    title: "You're on the Right Track!",
+    message: "You're already familiar with several aspects of Austrian working culture. There are still a few things you could improve, but you're getting there!",
+  } : {
+    title: "You're Well Prepared!",
+    message: "You've handled most of the situations well and shown that you understand some important aspects of working in Austria.\n\nKeep an open mind when meeting your new colleagues, because every person and company is different.",
+  };
+
+  function openTip() {
+    const next = [...tipUsed];
+    next[questionIndex] = true;
+    setTipUsed(next);
+    setShowTip(true);
+    setAskTip(false);
+  }
+  function confirmAnswer() {
+    if (!selected || record || askTip || submitGuard.current === questionIndex) return;
+    submitGuard.current = questionIndex;
+    const correct = selected === q.correct;
+    const points = correct ? (tipUsed[questionIndex] ? 1 : 2) : 0;
+    const next = [...answers];
+    next[questionIndex] = { selected, points, tipUsed: tipUsed[questionIndex], correct };
+    setAnswers(next);
+    setAskTip(false);
+  }
+  function continueGame() {
+    if (!record) return;
+    if (questionIndex === 6) {
+      setStage('results');
+      return;
+    }
+    setQuestionIndex(questionIndex + 1);
+    setSelected(null);
+    setShowTip(false);
+    setAskTip(false);
+    submitGuard.current = -1;
+  }
+  function playAgain() {
+    setAnswers(Array(7).fill(null));
+    setTipUsed(Array(7).fill(false));
+    setQuestionIndex(0);
+    setSelected(null);
+    setShowTip(false);
+    setAskTip(false);
+    submitGuard.current = -1;
+    setStage('welcome');
+  }
+
+  return <div className="game-shell">
+    <header className="game-header">
+      <button className="brand" style={{ background: 'none', border: 0, padding: 0, color: 'inherit' }} onClick={() => onNavigate('/') } aria-label="Bridge Nine Consultants, return to home"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</button>
+      {stage !== 'end' && <div className="game-meta"><span>First week / Vienna</span><strong>Learning simulation</strong></div>}
+    </header>
+    <main className="game-main">
+      {stage !== 'end' && <GameProgress questionIndex={stage === 'results' ? 7 : stage === 'welcome' ? 0 : questionIndex} scoreUnits={scoreUnits} />}
+      {stage === 'welcome' && <section className="game-content">
+        <div className="eyebrow">Your First Week at Work in Austria</div>
+        <div className="welcome-card">
+          <h1>Welcome to Austria!</h1>
+          <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app.</p>
+          <p>It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
+          <p>You’ll have to make 7 decisions throughout the week. Choose carefully and use a Culture Tip if you’re not sure.</p>
+          <p>Let’s see how well prepared you are!</p>
+        </div>
+        <h2>Before you begin</h2>
+        <ul className="rules">
+          <li>There are 7 questions with 3 possible answers each.</li>
+          <li>A correct answer gives you 1 point. A wrong answer gives you 0 points.</li>
+          <li>If you need help, you can open a Culture Tip before answering. A correct answer will then only give you 0.5 points.</li>
+          <li>After choosing an answer, you get feedback and an explanation. If your answer is wrong, the correct answer is also shown.</li>
+          <li>You can change your selection before confirming. After confirmation, your answer is locked and points are awarded once.</li>
+          <li>Your current score, day, question number and progress stay visible during the game. Continue advances to the next decision; no questions can be skipped.</li>
+        </ul>
+        <button className="btn primary" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></button>
+      </section>}
+      {stage === 'question' && <section className="game-content" key={questionIndex}>
+        <div className="eyebrow">{q.day} – {q.dayTitle}</div>
+        <article className="scenario-card">
+          <div className="eyebrow">Question {questionIndex + 1}/7</div>
+          <h1 className="scenario-title">{q.title}</h1>
+          {q.scenario.split('\n\n').map((part, i) => <p key={i}>{part}</p>)}
+          <h2>{q.prompt}</h2>
+          <div className="options" role="group" aria-label={`Answer options for ${q.title}`}>
+            {q.options.map(option => {
+              const isChosen = record ? record.selected === option.id : selected === option.id;
+              return <button key={option.id} type="button" disabled={!!record} className={`option ${isChosen ? 'selected' : ''}`} aria-pressed={isChosen} onClick={() => setSelected(option.id)}>
+                <span className="option-letter">{option.id}</span><span>{option.text}</span>
+              </button>;
+            })}
+          </div>
+          {!record && !tipUsed[questionIndex] && !showTip && <button className="btn secondary" onClick={() => setAskTip(true)}>Open Culture Tip</button>}
+          {!record && tipUsed[questionIndex] && !showTip && <button className="btn secondary" onClick={() => setShowTip(true)}>Show Culture Tip again</button>}
+          {askTip && <div className="tip-box" role="region" aria-label="Culture Tip scoring notice">
+            <p className="tip-warning">Opening this Culture Tip will permanently mark it as used for this question. A correct answer after opening it is worth 0.5 points instead of 1. You can close the tip later, but the scoring consequence remains.</p>
+            <div className="game-actions"><button className="btn primary" onClick={openTip}>Open Culture Tip</button><button className="btn secondary" onClick={() => setAskTip(false)}>Not now</button></div>
+          </div>}
+          {showTip && <div className="tip-box" role="note"><strong>Culture Tip</strong><p style={{ margin: '8px 0 0' }}>{q.tip}</p>{!record && <button className="btn secondary" style={{ marginTop: 13 }} onClick={() => setShowTip(false)}>Close tip</button>}</div>}
+          {!record && <div className="game-actions"><button className="btn primary" disabled={!selected || askTip} onClick={confirmAnswer}>Confirm Answer</button></div>}
+          {record && <>
+            <div className={`feedback ${record.correct ? 'correct' : 'incorrect'}`} role="status" aria-live="polite">
+              <h3>{record.correct ? 'Correct — ' : 'Not quite — '}{record.points / 2} {record.points === 2 ? 'point' : 'points'} earned</h3>
+              <p><strong>Your answer ({record.selected}):</strong> {q.options.find(option => option.id === record.selected)?.feedback}</p>
+              {!record.correct && <p><strong>Correct answer ({q.correct}):</strong> {q.options.find(option => option.id === q.correct)?.text}</p>}
+              <p><strong>Cultural explanation:</strong></p>
+              {q.explanation.split('\n\n').map((part, i) => <p key={i}>{part}</p>)}
+              <div className="theory-label">Theory / {q.theory}</div>
+            </div>
+            <div className="game-actions"><button className="btn primary" onClick={continueGame}>{questionIndex === 6 ? 'View Results' : 'Continue'} <span aria-hidden="true">→</span></button></div>
+          </>}
+          <div className="sr-only" aria-live="polite">Current score: {formattedScore} out of 7. {confirmedCount} of 7 decisions confirmed.</div>
+        </article>
+      </section>}
+      {stage === 'results' && <section className="game-content">
+        <div className="eyebrow">End of the week / Your decisions</div>
+        <h1>Your week, in review.</h1>
+        <div className="result-heading"><div className="eyebrow">Your result</div><h2>{scoreBand.title}</h2><p style={{ whiteSpace: 'pre-line', margin: 0 }}>{scoreBand.message}</p></div>
+        <div className="score-banner" aria-label="Final score and results">
+          <div className="score-stat"><strong>{formattedScore} / 7</strong><span>Earned score</span></div>
+          <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
+          <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
+        </div>
+        <p>Your score reflects the scoring rules: a correct answer without a tip earns 1 point; a correct answer after opening a tip earns 0.5; an incorrect answer earns 0. Tips used and correct decisions are shown separately.</p>
+        <h2 className="review">Review all seven decisions</h2>
+        {questions.map((question, i) => {
+          const answer = answers[i];
+          if (!answer) return null;
+          const chosen = question.options.find(option => option.id === answer.selected);
+          const correct = question.options.find(option => option.id === question.correct);
+          return <article className="review-item" key={question.title}>
+            <b>{String(i + 1).padStart(2, '0')}</b>
+            <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened — correct answer valued at 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
+            <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><span className="small-note">{answer.correct ? 'Correct' : 'Incorrect'}</span></div>
+          </article>;
+        })}
+        <div className="game-actions"><button className="btn primary" onClick={() => setStage('end')}>Continue <span aria-hidden="true">→</span></button></div>
+        <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
+      </section>}
+      {stage === 'end' && <section className="finish-card" role="status">
+        <div className="eyebrow">Bridge Nine Consultants / Vienna</div>
+        <h1>Your First Week Is Over!</h1>
+        <p>Thank you for playing!</p>
+        <p>We hope this game has given you a better idea of what it’s like to work in Austria and how to deal with cultural differences at work.</p>
+        <p>Good luck with your new job in Austria!</p>
+        <p style={{ marginTop: 24 }}><strong>Created by Bridge Nine Consultants.</strong></p>
+        <div className="hero-actions" style={{ justifyContent: 'center' }}>
+          <button className="btn primary" onClick={playAgain}>Play Again</button>
+          <button className="btn secondary" onClick={() => onNavigate('/')}>Back to Home</button>
+        </div>
+      </section>}
+    </main>
+    {stage !== 'end' && <Footer />}
+  </div>;
+}
+
+function App() {
+  const [path, setLocation] = useLocation();
+  const [stage, setStage] = useState<'welcome' | 'question' | 'results' | 'end'>('welcome');
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState<Array<AnswerRecord | null>>(Array(7).fill(null));
+  const [selected, setSelected] = useState<string | null>(null);
+  const [tipUsed, setTipUsed] = useState<boolean[]>(Array(7).fill(false));
+  const [pendingPath, setPendingPath] = useState<string | null>(null);
+  const unfinished = stage === 'question' && answers.filter(Boolean).length < 7;
+
+  useEffect(() => {
+    const page = {
+      '/': {
+        title: 'Bridge Nine Consultants — Work and Live in Austria',
+        description: 'Prepare for working and living in Austria with a seven-decision workplace simulation and practical guide for Belgian employees.',
+      },
+      '/play': {
+        title: 'Play Your First Week — Bridge Nine Consultants',
+        description: 'Make seven workplace decisions across a first week with an Austrian team, then explore the cultural explanations.',
+      },
+      '/living': {
+        title: 'Living in Austria — Bridge Nine Consultants',
+        description: 'A source-based practical guide to everyday life in Austria for Belgian employees preparing to relocate.',
+      },
+      '/approach': {
+        title: 'Our Approach — Bridge Nine Consultants',
+        description: 'Learn about this fictional university project, its intercultural frameworks, and the sources behind the guide.',
+      },
+    }[path] ?? {
+      title: 'Bridge Nine Consultants',
+      description: 'A fictional university project for Intercultural Communication.',
+    };
+
+    document.title = page.title;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', page.description);
+    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', page.title);
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', page.description);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', page.title);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', page.description);
+  }, [path]);
+
+  function navigate(to: string) {
+    if (to === path) return;
+    if (unfinished && to !== '/living') {
+      setPendingPath(to);
+      return;
+    }
+    if (to === '/play' && stage === 'end') {
+      setAnswers(Array(7).fill(null));
+      setTipUsed(Array(7).fill(false));
+      setQuestionIndex(0);
+      setSelected(null);
+      setStage('welcome');
+    }
+    setLocation(to);
+  }
+  function confirmNavigation() {
+    if (pendingPath) setLocation(pendingPath);
+    setPendingPath(null);
+  }
+  return <>
+    <Switch>
+      <Route path="/">
+        <div className="shell"><Header path={path} onNavigate={navigate} /><HomePage onNavigate={navigate} /></div>
+      </Route>
+      <Route path="/play">
+        <GamePage stage={stage} setStage={setStage} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} answers={answers} setAnswers={setAnswers} selected={selected} setSelected={setSelected} tipUsed={tipUsed} setTipUsed={setTipUsed} onNavigate={navigate} />
+      </Route>
+      <Route path="/living">
+        <div className="shell"><Header path={path} onNavigate={navigate} /><LivingPage onNavigate={navigate} /></div>
+      </Route>
+      <Route path="/approach">
+        <div className="shell"><Header path={path} onNavigate={navigate} /><ApproachPage onNavigate={navigate} /></div>
+      </Route>
+      <Route>
+        <div className="shell"><Header path={path} onNavigate={navigate} /><main className="page-wrap"><h1>Page not found</h1><button className="btn primary" onClick={() => navigate('/')}>Back to Home</button></main><Footer /></div>
+      </Route>
+    </Switch>
+    {pendingPath && <div className="abandon-overlay" role="presentation">
+      <section className="abandon-dialog" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-copy">
+        <div className="eyebrow">A week in progress</div><h2 id="leave-title">Leave this decision?</h2>
+        <p id="leave-copy">Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</p>
+        <div className="game-actions"><button className="btn primary" onClick={confirmNavigation}>Leave run</button><button className="btn secondary" onClick={() => setPendingPath(null)}>Stay here</button></div>
+      </section>
+    </div>}
+  </>;
+}
+
+export default App;
