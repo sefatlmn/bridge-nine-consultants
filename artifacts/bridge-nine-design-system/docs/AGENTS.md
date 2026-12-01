@@ -48,19 +48,26 @@ not add `.ts` files here.
 ## Source-derived visual guidance
 
 - The system combines the existing Bridge Nine site with the supplied moodboard
-  reference, which names the direction “Bold
-  Playful Editorial” and the phrase “Louder than color, Softer than shadow.”
-  Treat the PDF as inspiration, not a replication target.
+  reference. Use it for color and geometry, not as a replication target.
 - Keep the canvas warm and the text inky. Use cobalt for the primary action;
   reserve burgundy, olive, terracotta, and muted lilac for supporting accents.
-- Use Space Grotesk for display headings, DM Sans for clear reading, and DM Mono
-  for compact metadata. Do not add a separate serif or italic display accent.
+- Use Space Grotesk for headings, DM Sans for body and interface text, and DM
+  Mono for compact metadata. Keep these typography roles consistent and do not
+  introduce a separate decorative type treatment.
 - Favor generous space, strong headline hierarchy, and a restrained geometric
   or bridge-like motif. Avoid clutter, excessive gradients, and decoration that
   competes with educational content.
 - Keep cultural patterns framed as tendencies, separate practical advice from
   framework claims, and do not invent research or references.
 - Keep motion restrained and respect reduced-motion preferences.
+- Pair semantic surfaces with their matching foreground tokens. Keep text at
+  least 4.5:1 contrast and meaningful control boundaries or chart marks at least
+  3:1 against adjacent surfaces.
+- Use a visible 2px `ring` focus indicator for keyboard interactions. Distinguish
+  focus, selected, open, and disabled states; do not rely on color alone.
+- Use spacing utilities from the 0.25rem spacing scale and radius utilities
+  derived from the shared base radius. Reserve arbitrary values for one-off
+  layout constraints or browser-provided dimensions.
 - No original logo was supplied. Use the Bridge Nine name as text; do not treat
   the scaffold favicon or a decorative icon as an official logo.
 

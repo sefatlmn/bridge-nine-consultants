@@ -13,7 +13,7 @@ export function BrandPage() {
     <div className="space-y-6">
       <section className="grid gap-6 rounded-xl border bg-card p-6 text-card-foreground md:grid-cols-[1.1fr_0.9fr] md:p-8">
         <div className="flex flex-col justify-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
             Bold, clear, and playful
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -26,7 +26,7 @@ export function BrandPage() {
           </p>
         </div>
         <div className="flex min-h-56 flex-col justify-between rounded-lg bg-primary p-6 text-primary-foreground">
-          <span className="font-mono text-xs uppercase tracking-[0.16em]">
+          <span className="font-mono text-xs uppercase tracking-widest">
             Bridge Nine
           </span>
           <p className="max-w-sm font-display text-3xl font-semibold leading-tight sm:text-4xl">
