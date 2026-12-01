@@ -4,6 +4,8 @@ import { Button } from '@workspace/bridge-nine-design-system/components/ui/butto
 import { Card } from '@workspace/bridge-nine-design-system/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/bridge-nine-design-system/components/ui/alert';
 import { Badge } from '@workspace/bridge-nine-design-system/components/ui/badge';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/bridge-nine-design-system/components/ui/collapsible';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@workspace/bridge-nine-design-system/components/ui/alert-dialog';
@@ -160,16 +162,20 @@ function Footer() {
 }
 
 function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const links = [
     ['Home', '/'], ['Play the Simulation', '/play'], ['Living in Austria', '/living'], ['Our Approach', '/approach'],
   ];
-  return <header className="site-header">
+  const navigationLinks = links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate(href); }}>{label}</Link></Button>);
+  return <Collapsible open={menuOpen} onOpenChange={setMenuOpen} asChild><header className="site-header">
     <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
-    <nav className="nav" aria-label="Main navigation">
-      {links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); onNavigate(href); }}>{label}</Link></Button>)}
+    <nav className="nav hidden md:flex" aria-label="Main navigation">
+      {navigationLinks}
     </nav>
-    <Button asChild className="hidden sm:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
-  </header>;
+    <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
+    <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger md:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
+    <CollapsibleContent className="mobile-navigation md:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
+  </header></Collapsible>;
 }
 
 function ViennaIllustration() {
@@ -198,22 +204,20 @@ function ViennaIllustration() {
 
 function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
+    <main id="main-content">
     <section className="home-hero">
       <div>
-        <div className="eyebrow">A first-week field guide · Vienna, Austria</div>
         <h1>Your first week.<br />A new <em>working</em> rhythm.</h1>
         <p className="lead">A decision-based simulation for Belgian employees joining an Austrian team. Seven everyday workplace moments. A little more context for the ones you haven’t met yet.</p>
         <div className="hero-actions">
           <Button size="lg" data-testid="button-hero-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
           <Button size="lg" variant="outline" data-testid="button-hero-living" onClick={() => onNavigate('/living')}>Explore Living in Austria</Button>
         </div>
-        <p className="editorial-note">Louder than color, Softer than shadow.</p>
       </div>
-      <div className="hero-art"><ViennaIllustration /><span className="stamp">A new city.<br />A shared table.</span><span className="hero-index">BRIDGE / 09</span></div>
+      <div className="hero-art"><ViennaIllustration /></div>
     </section>
     <section className="section dark-band">
       <div className="section-inner">
-        <div className="section-kicker">A small rehearsal for a real move</div>
         <h2 className="section-title">A Belgian colleague.<br />A Vienna team. Seven decisions.</h2>
         <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app. It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
         <div className="learning-grid">
@@ -225,7 +229,6 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
     </section>
     <section className="section">
       <div className="section-inner">
-        <div className="section-kicker">Monday to Friday</div>
         <h2 className="section-title">Five days. Seven conversations to navigate.</h2>
         <p className="section-intro">Choose an approach, confirm it when you’re ready, then learn what the course materials say about the situation. Your choices stay locked once confirmed.</p>
         <div className="week-strip">
@@ -235,10 +238,11 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
     </section>
     <section className="section pt-0 lg:pt-0">
       <div className="section-inner split-callout">
-        <div><div className="eyebrow">Start with a decision</div><h2>Let’s see how well prepared you are.</h2></div>
+        <div><h2>Let’s see how well prepared you are.</h2></div>
         <Button size="lg" data-testid="button-callout-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
       </div>
     </section>
+    </main>
     <Footer />
   </>;
 }
@@ -247,21 +251,20 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main className="page-wrap">
       <header className="page-heading">
-        <div className="eyebrow">A practical field guide / Vienna & beyond</div>
         <h1>Make room for the everyday.</h1>
         <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
       </header>
       <div className="guide-list">
-        {guideSections.map((section, index) => <Card className="guide-card" key={section.title} data-testid={`card-guide-${index}`}>
-          <div><div className="guide-num">FIELD NOTE / 0{index + 1}</div><h2>{section.title}</h2></div>
+        {guideSections.map((section, index) => <article className="guide-card" key={section.title} data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
+          <h2 id={`guide-heading-${index}`}>{section.title}</h2>
           <div className="guide-copy">
             <div><h3>What to expect</h3><p>{section.expect}</p></div>
             <div><h3>Practical action</h3><p>{section.action}</p></div>
           </div>
-        </Card>)}
+        </article>)}
       </div>
       <aside className="guide-route">
-        <div><div className="eyebrow">Back to the first week</div><h2>Try the workplace simulation.</h2></div>
+        <div><h2>Try the workplace simulation.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
       <p className="small-note mt-6">This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
@@ -274,7 +277,6 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main className="page-wrap">
       <header className="page-heading">
-        <div className="eyebrow">Our approach / Learning by doing</div>
         <h1>Curiosity before certainty.</h1>
         <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
       </header>
@@ -285,9 +287,9 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
       <section className="about-block">
         <h2>Three lenses, kept distinct.</h2>
         <div className="model-list">
-          <Card className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></Card>
-          <Card className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></Card>
-          <Card className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></Card>
+          <article className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></article>
+          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></article>
+          <article className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></article>
         </div>
       </section>
       <section className="about-block">
@@ -308,7 +310,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </section>
       <aside className="guide-route">
-        <div><div className="eyebrow">Put the ideas in context</div><h2>Try a first-week decision.</h2></div>
+        <div><h2>Try a first-week decision.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
     </main>
@@ -316,19 +318,19 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   </>;
 }
 
-function GameProgress({ questionIndex, scoreUnits }: { questionIndex: number; scoreUnits: number }) {
+function GameProgress({ questionIndex, scoreUnits, completedCount }: { questionIndex: number; scoreUnits: number; completedCount: number }) {
   const activeDay = questionIndex < 2 ? 'Monday' : questionIndex === 2 ? 'Tuesday' : questionIndex < 5 ? 'Wednesday' : questionIndex === 5 ? 'Thursday' : 'Friday';
   const score = `${Math.floor(scoreUnits / 2)}${scoreUnits % 2 ? '.5' : ''}`;
   return <>
-    <div className="progress-line" aria-label={`Question progress: ${Math.min(questionIndex, 7)} of 7 complete`}>
-      {questions.map((_, i) => <span key={i} className={`progress-bit ${i < questionIndex ? 'done' : i === questionIndex ? 'current' : ''}`} />)}
+    <div className="game-meta game-progress-meta">
+      <span>{completedCount === 7 ? 'Week complete' : <>Day <strong>{activeDay}</strong></>}</span><span>{completedCount === 7 ? 'Decisions' : 'Question'} <strong>{completedCount === 7 ? 7 : questionIndex + 1} / 7</strong></span><span>Score <strong>{score} / 7</strong></span>
     </div>
-    <div className="days-rail" aria-label={`Current day: ${activeDay}`}>
-      {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => <span className={activeDay === day ? 'active' : ''} key={day}>{day}</span>)}
+    <div className="progress-line" role="progressbar" aria-label="Decisions completed" aria-valuemin={0} aria-valuemax={7} aria-valuenow={completedCount} aria-valuetext={`${completedCount} of 7 decisions completed`}>
+      {questions.map((_, i) => <span key={i} aria-hidden="true" className={`progress-bit ${i < completedCount ? 'done' : i === questionIndex ? 'current' : ''}`} />)}
     </div>
-    <div className="game-meta game-progress-meta sm:w-full">
-      <span>Day <strong>{activeDay}</strong></span><span>Question <strong>{Math.min(questionIndex + 1, 7)} / 7</strong></span><span>Score <strong>{score} / 7</strong></span>
-    </div>
+    <ol className="days-rail" aria-label="Week schedule">
+      {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => <li aria-current={completedCount < 7 && activeDay === day ? 'step' : undefined} className={completedCount < 7 && activeDay === day ? 'active' : ''} key={day}>{day}</li>)}
+    </ol>
   </>;
 }
 
@@ -411,32 +413,43 @@ function GamePage({
   return <div className="game-shell">
     <header className="game-header">
       <Button variant="ghost" className="brand px-2" data-testid="button-game-home" onClick={() => onNavigate('/')} aria-label="Bridge Nine Consultants, return to home"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Button>
-      {stage !== 'end' && <div className="game-meta"><span>First week / Vienna</span><strong>Learning simulation</strong></div>}
+      {stage !== 'end' && <span className="game-context">First week / Vienna</span>}
     </header>
     <main className="game-main">
-      {stage !== 'end' && <GameProgress questionIndex={stage === 'results' ? 7 : stage === 'welcome' ? 0 : questionIndex} scoreUnits={scoreUnits} />}
-      {stage === 'welcome' && <section className="game-content">
-        <div className="eyebrow">Your First Week at Work in Austria</div>
-        <Card className="welcome-card">
+      {(stage === 'question' || stage === 'results') && <GameProgress questionIndex={stage === 'results' ? 7 : questionIndex} scoreUnits={scoreUnits} completedCount={confirmedCount} />}
+      {stage === 'welcome' && <section className="game-content welcome-content">
+        <div className="welcome-intro">
           <h1>Welcome to Austria!</h1>
-          <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app.</p>
-          <p>It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
           <p>You’ll have to make 7 decisions throughout the week. Choose carefully and use a Culture Tip if you’re not sure.</p>
-          <p>Let’s see how well prepared you are!</p>
-        </Card>
+          <Button size="lg" data-testid="button-game-start" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
+        </div>
         <h2>Before you begin</h2>
         <ul className="rules">
           <li>There are 7 questions with 3 possible answers each.</li>
           <li>A correct answer gives you 1 point. A wrong answer gives you 0 points.</li>
           <li>If you need help, you can open a Culture Tip before answering. A correct answer will then only give you 0.5 points.</li>
+        </ul>
+        <Collapsible className="welcome-details">
+          <CollapsibleTrigger asChild><Button variant="ghost" className="disclosure-trigger">Answer rules and progress<ChevronDown aria-hidden="true" /></Button></CollapsibleTrigger>
+          <CollapsibleContent>
+            <ul className="rules">
           <li>After choosing an answer, you get feedback and an explanation. If your answer is wrong, the correct answer is also shown.</li>
           <li>You can change your selection before confirming. After confirmation, your answer is locked and points are awarded once.</li>
           <li>Your current score, day, question number and progress stay visible during the game. Continue advances to the next decision; no questions can be skipped.</li>
-        </ul>
-        <Button size="lg" data-testid="button-game-start" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
+            </ul>
+          </CollapsibleContent>
+        </Collapsible>
+        <Collapsible className="welcome-details">
+          <CollapsibleTrigger asChild><Button variant="ghost" className="disclosure-trigger">Your first-week scenario<ChevronDown aria-hidden="true" /></Button></CollapsibleTrigger>
+          <CollapsibleContent className="scenario-intro">
+            <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app.</p>
+            <p>It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
+            <p>Let’s see how well prepared you are!</p>
+          </CollapsibleContent>
+        </Collapsible>
       </section>}
       {stage === 'question' && <section className="game-content" key={questionIndex}>
-        <div className="eyebrow">{q.day} – {q.dayTitle}</div>
+        <p className="day-context">{q.day} – {q.dayTitle}</p>
         <Card className="scenario-card">
           <Badge variant="outline" className="font-mono">Question {questionIndex + 1}/7</Badge>
           <h1 className="scenario-title">{q.title}</h1>
@@ -485,9 +498,8 @@ function GamePage({
         </Card>
       </section>}
       {stage === 'results' && <section className="game-content">
-        <div className="eyebrow">End of the week / Your decisions</div>
         <h1>Your week, in review.</h1>
-        <div className="result-heading"><div className="eyebrow">Your result</div><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
+        <div className="result-heading"><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
         <div className="score-banner" aria-label="Final score and results">
           <div className="score-stat"><strong>{formattedScore} / 7</strong><span>Earned score</span></div>
           <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
@@ -510,7 +522,6 @@ function GamePage({
         <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
       </section>}
       {stage === 'end' && <section className="finish-card" role="status">
-        <div className="eyebrow">Bridge Nine Consultants / Vienna</div>
         <h1>Your First Week Is Over!</h1>
         <p>Thank you for playing!</p>
         <p>We hope this game has given you a better idea of what it’s like to work in Austria and how to deal with cultural differences at work.</p>
@@ -607,7 +618,6 @@ function App() {
     <AlertDialog open={pendingPath !== null} onOpenChange={(open) => { if (!open) setPendingPath(null); }}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <div className="eyebrow">A week in progress</div>
           <AlertDialogTitle className="font-display text-3xl tracking-tight">Leave this decision?</AlertDialogTitle>
           <AlertDialogDescription>Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</AlertDialogDescription>
         </AlertDialogHeader>

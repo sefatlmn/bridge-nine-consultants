@@ -80,7 +80,25 @@ desktop Approach, and mobile game welcome. Interactions beyond screenshots were
 source-inferred rather than browser-tested in this audit. Prior interactive
 testing is not presented as a new audit pass.
 
-## Questions to resolve
+## Approved scope
 
-- Apply all findings, or focus on hierarchy and mobile first?
-- Retain the Vienna illustration, or simplify its treatment?
+The user chose all five fixes and retaining the Vienna illustration while
+removing the surrounding decoration.
+
+## Implementation outcome
+
+- Reduced hero typography and improved the text/illustration balance.
+- Replaced wrapped mobile navigation with a shared collapsible menu.
+- Removed the stamp, vertical index, moodboard slogan and redundant pre-headings.
+- Moved the welcome action forward; retained scoring rules in view and preserved
+  longer scenario/progress explanations behind shared disclosure controls.
+- Replaced repeated guide/model cards with quieter article sections and clearer
+  reading hierarchy.
+- Added a home main landmark, progressbar completion semantics and current-step
+  weekday state; removed page-wide overflow clipping.
+
+Verification: website typecheck and deterministic UI scan passed. Desktop home
+and Approach plus mobile home, Living and game welcome were visually reviewed
+with no browser errors. Source assertions confirmed that all question/guide data
+and the Vienna illustration were unchanged. Interactive game behavior was not
+retested in this visual-only pass. The baseline score above was not re-scored.
