@@ -87,6 +87,9 @@ h1, h2 { text-wrap: balance; }
 .source-list li { @apply py-2; }
 .small-note { @apply text-sm text-muted-foreground; }
 
+[data-scroll-reveal-state="pending"] { opacity: .94; }
+[data-scroll-reveal-state="visible"] { opacity: 1; transition: opacity 240ms ease-out; }
+
 .game-shell { @apply flex flex-1 flex-col; }
 .game-meta { @apply flex w-full flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground sm:w-auto sm:gap-5; }
 .game-meta strong { @apply text-sm text-foreground; }
@@ -121,7 +124,15 @@ h1, h2 { text-wrap: balance; }
 .options { @apply my-6 grid gap-3; }
 .option-letter { @apply grid size-7 shrink-0 place-items-center rounded-full border border-input font-mono text-xs; }
 .option[aria-pressed="true"] .option-letter { @apply border-primary bg-primary text-primary-foreground; }
-.tip-box { @apply my-5; }
+.tip-box { @apply my-5; animation: culture-tip-fade 180ms ease-out both; transform: none; }
+@keyframes culture-tip-fade {
+  from { opacity: .94; }
+  to { opacity: 1; }
+}
+.culture-tip-dialog[data-state="open"] { animation: culture-tip-dialog-in 180ms ease-out both; }
+.culture-tip-dialog[data-state="closed"] { animation: culture-tip-dialog-out 120ms ease-in both; }
+@keyframes culture-tip-dialog-in { from { opacity: .94; } to { opacity: 1; } }
+@keyframes culture-tip-dialog-out { from { opacity: 1; } to { opacity: .98; } }
 .tip-warning { @apply mb-3 text-sm; }
 .game-actions { @apply mt-6 flex flex-wrap items-center gap-3; }
 .feedback { @apply mt-6 rounded-lg border bg-muted p-6; }
@@ -155,6 +166,7 @@ h1, h2 { text-wrap: balance; }
   html { scroll-behavior: auto !important; }
   .hero-art svg { animation: none; opacity: 1; }
   .feedback { animation: none; opacity: 1; }
+  .tip-box, .culture-tip-dialog, [data-scroll-reveal-state] { animation: none; opacity: 1; transition: none; transform: none; }
   .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option, .progress-bit, .disclosure-trigger svg {
     transition-duration: 140ms;
   }

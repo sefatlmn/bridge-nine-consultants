@@ -195,7 +195,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
       </div>
       <div className="hero-art"><ViennaIllustration /></div>
     </section>
-    <section className="section dark-band">
+    <section className="section dark-band" data-scroll-reveal>
       <div className="section-inner">
         <h2 className="section-title">A Belgian colleague.<br />A Vienna team. Seven decisions.</h2>
         <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app. It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
@@ -206,7 +206,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </div>
     </section>
-    <section className="section">
+    <section className="section" data-scroll-reveal>
       <div className="section-inner">
         <h2 className="section-title">Five days. Seven conversations to navigate.</h2>
         <p className="section-intro">Choose an approach, confirm it when you’re ready, then learn what the course materials say about the situation. Your choices stay locked once confirmed.</p>
@@ -215,7 +215,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </div>
     </section>
-    <section className="section pt-0 lg:pt-0">
+    <section className="section pt-0 lg:pt-0" data-scroll-reveal>
       <div className="section-inner split-callout">
         <div><h2>Let’s see how well prepared you are.</h2></div>
         <Button size="lg" data-testid="button-callout-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
@@ -234,7 +234,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
       </header>
       <div className="guide-list">
-        {guideSections.map((section, index) => <article className="guide-card" key={section.title} data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
+        {guideSections.map((section, index) => <article className="guide-card" key={section.title} data-scroll-reveal data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
           <h2 id={`guide-heading-${index}`}>{section.title}</h2>
           <div className="guide-copy">
             <div><h3>What to expect</h3><p>{section.expect}</p></div>
@@ -242,7 +242,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
           </div>
         </article>)}
       </div>
-      <aside className="guide-route">
+      <aside className="guide-route" data-scroll-reveal>
         <div><h2>Try the workplace simulation.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
@@ -259,11 +259,11 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <h1>Curiosity before certainty.</h1>
         <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
       </header>
-      <section className="about-block">
+      <section className="about-block" data-scroll-reveal>
         <h2>Why a first week?</h2>
         <div><p>The simulation turns the project’s cultural material into seven workplace decisions across Monday to Friday. Players make a choice, see answer-specific feedback, and then read the explanation and theory label. The purpose is preparation and reflection—not a test of whether someone is “Austrian enough.”</p><p>The scenario is fictional and created for the course. It does not represent a real client, employer, employee account or consultancy engagement.</p></div>
       </section>
-      <section className="about-block">
+      <section className="about-block" data-scroll-reveal>
         <h2>Three lenses, kept distinct.</h2>
         <div className="model-list">
           <article className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></article>
@@ -271,11 +271,11 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
           <article className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></article>
         </div>
       </section>
-      <section className="about-block">
+      <section className="about-block" data-scroll-reveal>
         <h2>Models have edges.</h2>
         <div><p>National comparisons describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. Belgium and Austria share similarities too: the course material notes overlap in some Culture Map comparisons and in the importance of leisure, as well as familiar personal independence.</p><p>Framework language is not the same as practical professional advice. For example, checking task instructions is useful in either country; it should not be treated as proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you.</p><p>Resident experiences are not presented here as personal interviews by Bridge Nine. The course report’s examples summarize published interviews and reporting; this project does not claim to have conducted them.</p></div>
       </section>
-      <section className="about-block">
+      <section className="about-block" data-scroll-reveal>
         <h2>Sources & acknowledgements</h2>
         <div>
           <p>Content and wording are grounded in the supplied university-course materials. The bibliography in the living report contains several entries as short labels only; where author, title, publisher or link details were not supplied, that limitation is shown rather than completed by guesswork.</p>
@@ -288,7 +288,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
           <p className="small-note">No claims of original research, client work, testimonials or measured outcomes are made by this fictional university project.</p>
         </div>
       </section>
-      <aside className="guide-route">
+      <aside className="guide-route" data-scroll-reveal>
         <div><h2>Try a first-week decision.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
@@ -446,7 +446,7 @@ function GamePage({
       </section>}
       {stage === 'question' && <section className="game-content" key={questionIndex}>
         <p className="day-context">{q.day} – {q.dayTitle}</p>
-        <Card className="scenario-card">
+        <Card className="scenario-card" data-scroll-reveal>
           <Badge variant="outline" className="font-mono">Question {questionIndex + 1}/7</Badge>
           <h1 className="scenario-title">{q.title}</h1>
           {q.scenario.split('\n\n').map((part, i) => <p key={i}>{part}</p>)}
@@ -462,7 +462,7 @@ function GamePage({
           {!record && !tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-ask" onClick={() => setAskTip(true)}>Open Culture Tip</Button>}
           {!record && tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-show" onClick={() => setShowTip(true)}>Show Culture Tip again</Button>}
           <AlertDialog open={askTip} onOpenChange={(open) => { if (!open) setAskTip(false); }}>
-            <AlertDialogContent aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
+            <AlertDialogContent className="culture-tip-dialog" aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (tipTriggerRef.current) tipTriggerRef.current.focus();
               else tipCloseRef.current?.focus();
@@ -508,7 +508,7 @@ function GamePage({
           if (!answer) return null;
           const chosen = question.options.find(option => option.id === answer.selected);
           const correct = question.options.find(option => option.id === question.correct);
-          return <article className="review-item" key={question.title}>
+          return <article className="review-item" data-scroll-reveal key={question.title}>
             <b>{String(i + 1).padStart(2, '0')}</b>
             <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened — correct answer valued at 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
             <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><Badge variant={answer.correct ? 'default' : 'outline'} className="mt-1">{answer.correct ? 'Correct' : 'Incorrect'}</Badge></div>
@@ -545,6 +545,38 @@ function App() {
   const navigationOrigin = useRef<HTMLElement | null>(null);
   const navigationConfirmed = useRef(false);
   const unfinished = stage === 'question' && answers.filter(Boolean).length < 7;
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-reveal]'));
+    if (!sections.length) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      sections.forEach(section => { section.dataset.scrollRevealState = 'visible'; });
+      return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const section = entry.target as HTMLElement;
+        section.dataset.scrollRevealState = 'visible';
+        observer.unobserve(section);
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 48px 0px' });
+
+    sections.forEach(section => {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top >= window.innerHeight || bounds.bottom <= 0) {
+        section.dataset.scrollRevealState = 'pending';
+        observer.observe(section);
+      } else {
+        section.dataset.scrollRevealState = 'visible';
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [path, stage, questionIndex]);
 
   useEffect(() => {
     if (firstRoute.current) { firstRoute.current = false; return; }

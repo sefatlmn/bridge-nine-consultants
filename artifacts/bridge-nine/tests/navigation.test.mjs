@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { focusTipControl, isPlainNavigation } from '../src/lib/navigation.ts';
+import { focusTipControl, getScrollBehavior, isPlainNavigation } from '../src/lib/navigation.ts';
 
 const click = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: false };
 
@@ -18,6 +18,11 @@ test('middle, secondary and already-handled clicks are not intercepted', () => {
   assert.equal(isPlainNavigation({ ...click, button: 1 }), false);
   assert.equal(isPlainNavigation({ ...click, button: 2 }), false);
   assert.equal(isPlainNavigation({ ...click, defaultPrevented: true }), false);
+});
+
+test('smooth scrolling respects the reduced-motion preference', () => {
+  assert.equal(getScrollBehavior(false), 'smooth');
+  assert.equal(getScrollBehavior(true), 'instant');
 });
 
 test('opening or reopening a tip focuses its mounted Close control', () => {

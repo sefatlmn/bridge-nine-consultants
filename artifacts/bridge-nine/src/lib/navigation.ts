@@ -19,7 +19,12 @@ export function focusMainHeading() {
   heading.tabIndex = -1;
   heading.classList.add('programmatic-focus-target');
   heading.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: getScrollBehavior(reducedMotion) });
+}
+
+export function getScrollBehavior(reducedMotion: boolean): ScrollBehavior {
+  return reducedMotion ? 'instant' : 'smooth';
 }
 
 /** Call after a tip visibility change has committed, using the current refs. */
