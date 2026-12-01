@@ -45,8 +45,8 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
           Something went wrong
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This part of the app hit an error. The rest of the app is still
-          running.
+          The page could not be displayed. Try again or reload the page.
+          Your simulation may restart.
         </p>
         {/* Dev only: messages can carry API responses and other internals. */}
         {import.meta.env.DEV ? (
@@ -56,6 +56,9 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
         ) : null}
         <Button type="button" className="mt-4" data-testid="button-error-retry" onClick={resetError}>
           Try again
+        </Button>
+        <Button type="button" variant="outline" className="ml-3 mt-4" data-testid="button-error-reload" onClick={() => window.location.reload()}>
+          Reload page
         </Button>
       </Card>
     </div>

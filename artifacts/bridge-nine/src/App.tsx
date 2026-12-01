@@ -10,6 +10,8 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@workspace/bridge-nine-design-system/components/ui/alert-dialog';
 import { cn } from '@workspace/bridge-nine-design-system/lib/utils';
+import { confirmDecision, formatScore, needsReloadWarning, scoreBand as getScoreBand, scoreUnits as getScoreUnits, type AnswerRecord } from './lib/simulation';
+import { focusMainHeading, focusTipControl, isPlainNavigation } from './lib/navigation';
 
 type Option = { id: string; text: string; feedback: string };
 type Question = {
@@ -24,7 +26,6 @@ type Question = {
   explanation: string;
   theory: string;
 };
-type AnswerRecord = { selected: string; points: number; tipUsed: boolean; correct: boolean };
 
 const questions: Question[] = [
   {
@@ -167,15 +168,15 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
   const links = [
     ['Home', '/'], ['Play the Simulation', '/play'], ['Living in Austria', '/living'], ['Our Approach', '/approach'],
   ];
-  const navigationLinks = links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate(href); }}>{label}</Link></Button>);
+  const navigationLinks = links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); setMenuOpen(false); onNavigate(href); }}>{label}</Link></Button>);
   return <Collapsible open={menuOpen} onOpenChange={setMenuOpen} asChild><header className="site-header">
-    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
-    <nav className="nav hidden md:flex" aria-label="Main navigation">
+    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); setMenuOpen(false); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
+    <nav className="nav hidden lg:flex" aria-label="Main navigation">
       {navigationLinks}
     </nav>
-    <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
-    <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger md:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
-    <CollapsibleContent className="mobile-navigation md:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
+    <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
+    <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger lg:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
+    <CollapsibleContent className="mobile-navigation lg:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
   </header></Collapsible>;
 }
 
@@ -205,7 +206,7 @@ function ViennaIllustration() {
 
 function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
     <section className="home-hero">
       <div>
         <h1>Your first week.<br />A new <em>working</em> rhythm.</h1>
@@ -250,7 +251,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
 
 function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
-    <main className="page-wrap">
+    <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Make room for the everyday.</h1>
         <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
@@ -276,7 +277,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
 
 function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
-    <main className="page-wrap">
+    <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Curiosity before certainty.</h1>
         <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
@@ -321,7 +322,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
 
 function GameProgress({ questionIndex, scoreUnits, completedCount }: { questionIndex: number; scoreUnits: number; completedCount: number }) {
   const activeDay = questionIndex < 2 ? 'Monday' : questionIndex === 2 ? 'Tuesday' : questionIndex < 5 ? 'Wednesday' : questionIndex === 5 ? 'Thursday' : 'Friday';
-  const score = `${Math.floor(scoreUnits / 2)}${scoreUnits % 2 ? '.5' : ''}`;
+  const score = formatScore(scoreUnits);
   return <>
     <div className="game-meta game-progress-meta">
       <span>{completedCount === 7 ? 'Week complete' : <>Day <strong>{activeDay}</strong></>}</span><span>{completedCount === 7 ? 'Decisions' : 'Question'} <strong>{completedCount === 7 ? 7 : questionIndex + 1} / 7</strong></span><span>Score <strong>{score} / 7</strong></span>
@@ -353,23 +354,46 @@ function GamePage({
   const [showTip, setShowTip] = useState(false);
   const [askTip, setAskTip] = useState(false);
   const tipTriggerRef = useRef<HTMLButtonElement>(null);
+  const tipCloseRef = useRef<HTMLButtonElement>(null);
+  const restoreTipFocus = useRef(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const firstScreen = useRef(true);
   const submitGuard = useRef(-1);
   const confirmedCount = answers.filter(Boolean).length;
-  const scoreUnits = answers.reduce((sum, answer) => sum + (answer?.points ?? 0), 0);
+  const scoreUnits = getScoreUnits(answers);
   const usedTips = tipUsed.filter(Boolean).length;
-  const formattedScore = `${Math.floor(scoreUnits / 2)}${scoreUnits % 2 ? '.5' : ''}`;
+  const formattedScore = formatScore(scoreUnits);
   const q = questions[questionIndex];
   const record = answers[questionIndex];
-  const scoreBand = scoreUnits <= 7 ? {
+  const scoreBand = getScoreBand(scoreUnits) === 'preparation' ? {
     title: 'You Need More Preparation!',
     message: 'You still have some things to learn about Austrian working culture, or maybe you needed quite a few Culture Tips during the week.\n\nHave another look at the explanations and try again.',
-  } : scoreUnits <= 11 ? {
+  } : getScoreBand(scoreUnits) === 'on-track' ? {
     title: "You're on the Right Track!",
     message: "You're already familiar with several aspects of Austrian working culture. There are still a few things you could improve, but you're getting there!",
   } : {
     title: "You're Well Prepared!",
     message: "You've handled most of the situations well and shown that you understand some important aspects of working in Austria.\n\nKeep an open mind when meeting your new colleagues, because every person and company is different.",
   };
+
+  useEffect(() => {
+    if (firstScreen.current) { firstScreen.current = false; return; }
+    focusMainHeading();
+  }, [stage, questionIndex]);
+
+  useEffect(() => {
+    if (record) {
+      feedbackRef.current?.focus({ preventScroll: true });
+      feedbackRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }, [record]);
+
+  useEffect(() => {
+    if (showTip || restoreTipFocus.current) {
+      restoreTipFocus.current = false;
+      focusTipControl(showTip, tipCloseRef.current, tipTriggerRef.current);
+    }
+  }, [showTip]);
 
   function openTip() {
     const next = [...tipUsed];
@@ -380,11 +404,9 @@ function GamePage({
   }
   function confirmAnswer() {
     if (!selected || record || askTip || submitGuard.current === questionIndex) return;
+    const next = confirmDecision(answers, questionIndex, selected, q, tipUsed[questionIndex]);
+    if (next === answers) return;
     submitGuard.current = questionIndex;
-    const correct = selected === q.correct;
-    const points = correct ? (tipUsed[questionIndex] ? 1 : 2) : 0;
-    const next = [...answers];
-    next[questionIndex] = { selected, points, tipUsed: tipUsed[questionIndex], correct };
     setAnswers(next);
     setAskTip(false);
   }
@@ -412,7 +434,7 @@ function GamePage({
   }
 
   return <div className="game-shell">
-    <main className="game-main">
+    <main id="main-content" tabIndex={-1} className="game-main">
       {(stage === 'question' || stage === 'results') && <GameProgress questionIndex={stage === 'results' ? 7 : questionIndex} scoreUnits={scoreUnits} completedCount={confirmedCount} />}
       {stage === 'welcome' && <section className="game-content welcome-content">
         <div className="welcome-intro">
@@ -466,22 +488,22 @@ function GamePage({
             <AlertDialogContent aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (tipTriggerRef.current) tipTriggerRef.current.focus();
-              else document.querySelector<HTMLButtonElement>('[data-testid="button-tip-close"]')?.focus();
+              else tipCloseRef.current?.focus();
             }}>
               <AlertDialogHeader>
                 <AlertDialogTitle>Open Culture Tip</AlertDialogTitle>
                 <AlertDialogDescription className="tip-warning">Opening this Culture Tip will permanently mark it as used for this question. A correct answer after opening it is worth 0.5 points instead of 1. You can close the tip later, but the scoring consequence remains.</AlertDialogDescription>
               </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel data-testid="button-tip-cancel">Not now</AlertDialogCancel>
+              <AlertDialogFooter className="flex-col gap-2 sm:flex-row">
+                <AlertDialogCancel className="mt-0" data-testid="button-tip-cancel">Not now</AlertDialogCancel>
                 <AlertDialogAction data-testid="button-tip-confirm" onClick={openTip}>Open Culture Tip</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-          {showTip && <Alert className="tip-box bg-muted" role="note" data-testid="text-culture-tip"><AlertTitle className="font-semibold">Culture Tip</AlertTitle><AlertDescription><p className="m-0">{q.tip}</p>{!record && <Button variant="outline" size="sm" className="mt-3" data-testid="button-tip-close" onClick={() => setShowTip(false)}>Close tip</Button>}</AlertDescription></Alert>}
+          {showTip && <Alert className="tip-box bg-muted" role="note" data-testid="text-culture-tip"><AlertTitle className="font-semibold">Culture Tip</AlertTitle><AlertDescription><p className="m-0">{q.tip}</p>{!record && <Button ref={tipCloseRef} variant="outline" size="sm" className="mt-3" data-testid="button-tip-close" onClick={() => { restoreTipFocus.current = true; setShowTip(false); }}>Close tip</Button>}</AlertDescription></Alert>}
           {!record && <div className="game-actions"><Button size="lg" data-testid="button-confirm-answer" disabled={!selected || askTip} onClick={confirmAnswer}>Confirm Answer</Button></div>}
           {record && <>
-            <div className={`feedback ${record.correct ? 'correct' : 'incorrect'}`} role="status" aria-live="polite">
+            <div ref={feedbackRef} tabIndex={-1} className={`feedback ${record.correct ? 'correct' : 'incorrect'}`} role="status" aria-live="polite">
               <h3>{record.correct ? 'Correct — ' : 'Not quite — '}{record.points / 2} {record.points === 2 ? 'point' : 'points'} earned</h3>
               <p><strong>Your answer ({record.selected}):</strong> {q.options.find(option => option.id === record.selected)?.feedback}</p>
               {!record.correct && <p><strong>Correct answer ({q.correct}):</strong> {q.options.find(option => option.id === q.correct)?.text}</p>}
@@ -542,7 +564,25 @@ function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [tipUsed, setTipUsed] = useState<boolean[]>(Array(7).fill(false));
   const [pendingPath, setPendingPath] = useState<string | null>(null);
+  const firstRoute = useRef(true);
+  const navigationOrigin = useRef<HTMLElement | null>(null);
+  const navigationConfirmed = useRef(false);
   const unfinished = stage === 'question' && answers.filter(Boolean).length < 7;
+
+  useEffect(() => {
+    if (firstRoute.current) { firstRoute.current = false; return; }
+    focusMainHeading();
+  }, [path]);
+
+  useEffect(() => {
+    if (!needsReloadWarning(stage)) return;
+    const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    return () => window.removeEventListener('beforeunload', warnBeforeUnload);
+  }, [stage]);
 
   useEffect(() => {
     const page = {
@@ -578,6 +618,8 @@ function App() {
   function navigate(to: string) {
     if (to === path) return;
     if (path === '/play' && unfinished && to !== '/living') {
+      navigationOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      navigationConfirmed.current = false;
       setPendingPath(to);
       return;
     }
@@ -591,10 +633,12 @@ function App() {
     setLocation(to);
   }
   function confirmNavigation() {
+    navigationConfirmed.current = true;
     if (pendingPath) setLocation(pendingPath);
     setPendingPath(null);
   }
   return <div className="shell">
+    <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header path={path} onNavigate={navigate} />
     <Switch>
       <Route path="/">
@@ -610,17 +654,28 @@ function App() {
         <ApproachPage onNavigate={navigate} />
       </Route>
       <Route>
-        <><main className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
+        <><main id="main-content" tabIndex={-1} className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
       </Route>
     </Switch>
     <AlertDialog open={pendingPath !== null} onOpenChange={(open) => { if (!open) setPendingPath(null); }}>
-      <AlertDialogContent>
+      <AlertDialogContent onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        if (navigationConfirmed.current) {
+          focusMainHeading();
+        } else if (navigationOrigin.current?.isConnected) {
+          navigationOrigin.current.focus({ preventScroll: true });
+        } else {
+          const menu = document.querySelector<HTMLButtonElement>('[data-testid="button-navigation-menu"]');
+          if (menu && menu.getClientRects().length) menu.focus({ preventScroll: true });
+          else focusMainHeading();
+        }
+      }}>
         <AlertDialogHeader>
           <AlertDialogTitle className="font-display text-3xl tracking-tight">Leave this decision?</AlertDialogTitle>
           <AlertDialogDescription>Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel data-testid="button-stay">Stay here</AlertDialogCancel>
+        <AlertDialogFooter className="flex-col gap-2 sm:flex-row">
+          <AlertDialogCancel className="mt-0" data-testid="button-stay">Stay here</AlertDialogCancel>
           <AlertDialogAction data-testid="button-leave" onClick={confirmNavigation}>Leave run</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

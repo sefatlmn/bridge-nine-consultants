@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge Nine — Website Audit and Fixes</title>
+  <style>
+    body{font-family:system-ui,sans-serif;line-height:1.6;max-width:72rem;margin:auto;padding:2rem}
+    h1,h2,h3{line-height:1.2}h2{margin-top:2.5rem}
+    table{border-collapse:collapse;width:100%;margin:1rem 0}
+    th,td{border:1px solid;padding:.65rem;text-align:left;vertical-align:top}
+    code{overflow-wrap:anywhere}li{margin-bottom:.5rem}
+    .table-wrap{overflow-x:auto}small{font-size:.9rem}
+    @media print{body{padding:0;font-size:10pt}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<main>
+<h1>Bridge Nine: website audit and fixes</h1>
+<p><strong>Audit date:</strong> 1 December 2026<br>
+<strong>Scope:</strong> development preview and production-build output of the Bridge Nine Consultants website. No production deployment was made.</p>
+<p>The audit combined source inspection, automated security scans, regression tests, a full Chromium learner journey, responsive measurements, and a targeted browser recheck. Confirmed issues were fixed without replacing the approved design system, changing educational content, or changing scoring rules.</p>
+
+<h2>Executive summary</h2>
+<p>The full simulation produced the expected <strong>5.5/7 score, six correct decisions and one Culture Tip</strong>. All seven decisions appeared in the review. Answer locking, repeated confirmation, tip cancellation, leave confirmation, return-to-game state, replay and reload warnings were exercised.</p>
+<p>Thirteen retained regression tests pass. Workspace typechecks passed; the website's final typecheck and production build pass. After dependency remediation, all three security scanners reported zero findings. No app console errors, failed requests or HTTP error responses were observed during the recorded browser journey.</p>
+<p>This is not a security certification or proof of full accessibility compliance. Important limitations are listed below.</p>
+
+<h2>Implementation integrity</h2>
+<p><strong>Pass within the inspected scope.</strong> The website continues to import theme tokens and reusable primitives from the Bridge Nine design-system package. No palette, font or illustration replacement was introduced. A source comparison confirmed that all supplied question and practical-guide data remained unchanged. The deterministic UI detector returned no findings.</p>
+<div class="table-wrap"><table>
+<caption>Provisional technical health assessment — heuristic, not a compliance score</caption>
+<thead><tr><th>Dimension</th><th>Score</th><th>Evidence and qualification</th></tr></thead>
+<tbody>
+<tr><td>Accessibility</td><td>3/4</td><td>Keyboard, landmarks, names, focus, modal controls and selected contrast checks exercised; real assistive technology not tested.</td></tr>
+<tr><td>Performance</td><td>3/4</td><td>Lean static request surface and measured build sizes; no production Web Vitals or throttled lab benchmark.</td></tr>
+<tr><td>Responsive behavior</td><td>3/4</td><td>320–1440px browser checks and targeted overflow recheck; not physical-device or cross-engine certification.</td></tr>
+<tr><td>Theming</td><td>3/4</td><td>Shared tokens and approved light theme preserved; dark theme is not an exposed website feature and was not audited.</td></tr>
+<tr><td>Implementation integrity</td><td>4/4</td><td>Shared primitives, unchanged learning data, focused fixes and passing automated checks.</td></tr>
+<tr><th>Total</th><th>16/20</th><td>Good; the remaining evidence gaps prevent an unconditional ship-ready claim.</td></tr>
+</tbody></table></div>
+
+<h2>Verified issues and fixes</h2>
+<p>Priorities describe project impact, not scanner severity: P1 major, P2 minor, P3 polish. No blocking P0 failure was observed in the learner journey.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Priority</th><th>Issue and impact</th><th>Applied fix and evidence</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Route, question and feedback transitions did not deliberately reset focus or reading position, making keyboard continuation unreliable.</td><td>Added heading focus and scroll reset for route/step changes, plus focus on confirmed feedback. Browser journey verified these transitions. Relevant to WCAG 2.4.3.</td></tr>
+<tr><td>P1</td><td>The website's production build failed without PORT even though a static build does not bind a server port.</td><td>Restricted strict port validation to serve commands. Static builds use the root base unless BASE_PATH is supplied. The ordinary website build now passes.</td></tr>
+<tr><td>P1</td><td>Active navigation text on beige measured 4.37:1, below the 4.5:1 normal-text requirement.</td><td>Used existing foreground/muted-foreground tokens for small text and retained cobalt underlines. Active navigation and the source link measured 11.42:1 on recheck. Relevant to WCAG 1.4.3.</td></tr>
+<tr><td>P1</td><td>Closing or reopening a tip removed the focused button from the DOM, losing keyboard position.</td><td>Added post-commit focus selection using the current Close/Show-again refs. Browser recheck confirmed closing; it exposed the separate reopening path, which received a final focused fix and unit coverage. That final reopening adjustment was not run through another browser pass.</td></tr>
+<tr><td>P2</td><td>No explicit skip-navigation link for repeated sticky navigation.</td><td>Added a first-focusable skip link and a consistent focusable main target on every route. Enter-to-main behavior verified in the browser. Supports WCAG 2.4.1.</td></tr>
+<tr><td>P2</td><td>Reloading could discard an unfinished in-memory run without warning.</td><td>Added beforeunload protection during questions and results, not welcome/finish. Browser verified warning and dismissal. This is not persistent storage.</td></tr>
+<tr><td>P2</td><td>Custom navigation handlers intercepted modified clicks, breaking normal new-tab behavior.</td><td>Left modifier, non-primary and already-handled clicks to the browser. Unit tests pass and Ctrl-click opened a new tab in Chromium.</td></tr>
+<tr><td>P2</td><td>Error fallback claimed that the rest of the app was still running although the boundary wrapped the whole app.</td><td>Corrected recovery copy, added Reload page, and warned that the simulation may restart. Inspected in source, not failure-injected.</td></tr>
+<tr><td>P2</td><td>Unused Zod 3 dependency carried a high-severity resource-exhaustion advisory.</td><td>Confirmed no design-system source imports, then removed the unused dependency without a major-version migration. The site has no visitor-supplied schema-validation endpoint.</td></tr>
+<tr><td>P2</td><td>Typography's selector parser carried a moderate-severity complexity advisory.</td><td>The latest parent release still pinned the affected version. Added a scoped override to patched compatible v6. This was build-time trusted CSS, not an exposed request parser.</td></tr>
+<tr><td>P2</td><td>Living and Approach overflowed horizontally at 320px.</td><td>Made page containers explicitly width-constrained and reduced narrow-screen callout padding. Both routes rechecked at scrollWidth = clientWidth = 305px with the browser scrollbar present.</td></tr>
+<tr><td>P3</td><td>Mobile leave-dialog visual button order disagreed with DOM/focus order.</td><td>Kept cancellation before confirmation in both visual and DOM order. Mobile recheck confirmed Stay above Leave and safe return focus.</td></tr>
+</tbody></table></div>
+<p>Additional small hardening: tablet navigation now uses the compact menu below 1024px, narrow header branding can shrink, and scoring/selection logic was extracted into small tested helpers. Confirmed answers remain immutable, and invalid or repeated confirmations do not award points.</p>
+
+<h2>Browser coverage</h2>
+<ul>
+<li>Home, Living, Approach and the not-found route at 320, 390, 768 and 1440px; results at 320, 768 and 1440px; question flow at 320/390px.</li>
+<li>One main and h1 per screen; named controls; heading order; visible focus; current-page state; sticky header after real scroll; reachable footers; all six living sections and sources.</li>
+<li>Menu disclosure, route scroll/focus reset, keyboard modal trap, Escape cancellation, leave/stay, internal return, browser history and replay.</li>
+<li>Missing selection, selection changes, incorrect answer, correct answer, half-point tip scoring, repeated confirmation, locked controls and complete results review.</li>
+<li>The external course-reference link returned HTTP 200. Its future availability is outside this website's control.</li>
+</ul>
+
+<h2>Checks and performance evidence</h2>
+<ul>
+<li><code>pnpm --filter @workspace/bridge-nine test</code>: 13 tests passed, none skipped.</li>
+<li><code>pnpm run typecheck</code>: workspace packages passed. The website typecheck was repeated after the final focus adjustment and passed.</li>
+<li><code>pnpm --filter @workspace/bridge-nine build</code>: final production build passed.</li>
+<li><code>git diff --check</code>: passed. No lint script or configured lint suite was present, so lint is not reported as passing.</li>
+<li>Dependency scan: initially one high and one moderate finding; after remediation, zero findings. Static analysis: zero findings, scan complete. Privacy/dataflow scan: zero findings.</li>
+<li>Final build output: JavaScript 320.77kB / 102.02kB gzip; CSS 114.99kB / 18.02kB gzip; HTML 1.62kB / 0.60kB gzip.</li>
+<li>The website does not fetch application data, render untrusted HTML, or expose forms, payments, authentication or private accounts. Loading, form-validation and account-permission states are therefore not applicable.</li>
+</ul>
+
+<h2>Remaining risks and limits</h2>
+<ul>
+<li>The run is still session-memory only. Reload warnings are browser-controlled and may not fire when mobile browsers terminate a tab or process. Reloading after confirmation can discard progress.</li>
+<li>Axe was unavailable and not installed. Accessible names, focus and selected contrast checks used browser DOM/ARIA and computed-color measurements. No real screen-reader or full WCAG conformance audit was performed.</li>
+<li>The full journey and one focused browser recheck ran in Chromium. No Safari, Firefox, physical devices or macOS modifier-key audit was performed.</li>
+<li>The final reopening-focus fix has retained unit coverage and passed type/build checks, but no third browser pass was run. Unit focus-selection tests are not a substitute for DOM integration tests.</li>
+<li>The error boundary was source-reviewed, not deliberately triggered. Route changes do not automatically recover its global fallback; its Retry/Reload actions are the recovery path.</li>
+<li>Browser automation ran in the testing environment. A verified reusable local Playwright suite was not retained; the 13 Node tests are retained.</li>
+<li>No production Web Vitals, Lighthouse benchmark, traffic/load test, production-header audit or deployment validation was performed. The API is not used by the website.</li>
+<li>Google Fonts remains a third-party network dependency. No font self-hosting or offline typography guarantee was added.</li>
+<li>Zero scanner findings does not establish that all security or privacy issues are absent.</li>
+</ul>
+<p><strong>Preserved:</strong> approved fonts, palette, token-driven components, Vienna illustration, all supplied educational content, scoring rules and the in-session leave/return behavior.</p>
+</main>
+</body>
+</html>
