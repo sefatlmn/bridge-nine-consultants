@@ -163,12 +163,13 @@ function Footer() {
 
 function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); }, [path]);
   const links = [
     ['Home', '/'], ['Play the Simulation', '/play'], ['Living in Austria', '/living'], ['Our Approach', '/approach'],
   ];
   const navigationLinks = links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate(href); }}>{label}</Link></Button>);
   return <Collapsible open={menuOpen} onOpenChange={setMenuOpen} asChild><header className="site-header">
-    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
+    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
     <nav className="nav hidden md:flex" aria-label="Main navigation">
       {navigationLinks}
     </nav>
@@ -411,10 +412,6 @@ function GamePage({
   }
 
   return <div className="game-shell">
-    <header className="game-header">
-      <Button variant="ghost" className="brand px-2" data-testid="button-game-home" onClick={() => onNavigate('/')} aria-label="Bridge Nine Consultants, return to home"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Button>
-      {stage !== 'end' && <span className="game-context">First week / Vienna</span>}
-    </header>
     <main className="game-main">
       {(stage === 'question' || stage === 'results') && <GameProgress questionIndex={stage === 'results' ? 7 : questionIndex} scoreUnits={scoreUnits} completedCount={confirmedCount} />}
       {stage === 'welcome' && <section className="game-content welcome-content">
@@ -597,22 +594,23 @@ function App() {
     if (pendingPath) setLocation(pendingPath);
     setPendingPath(null);
   }
-  return <>
+  return <div className="shell">
+    <Header path={path} onNavigate={navigate} />
     <Switch>
       <Route path="/">
-        <div className="shell"><Header path={path} onNavigate={navigate} /><HomePage onNavigate={navigate} /></div>
+        <HomePage onNavigate={navigate} />
       </Route>
       <Route path="/play">
         <GamePage stage={stage} setStage={setStage} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} answers={answers} setAnswers={setAnswers} selected={selected} setSelected={setSelected} tipUsed={tipUsed} setTipUsed={setTipUsed} onNavigate={navigate} />
       </Route>
       <Route path="/living">
-        <div className="shell"><Header path={path} onNavigate={navigate} /><LivingPage onNavigate={navigate} /></div>
+        <LivingPage onNavigate={navigate} />
       </Route>
       <Route path="/approach">
-        <div className="shell"><Header path={path} onNavigate={navigate} /><ApproachPage onNavigate={navigate} /></div>
+        <ApproachPage onNavigate={navigate} />
       </Route>
       <Route>
-        <div className="shell"><Header path={path} onNavigate={navigate} /><main className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></div>
+        <><main className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
       </Route>
     </Switch>
     <AlertDialog open={pendingPath !== null} onOpenChange={(open) => { if (!open) setPendingPath(null); }}>
@@ -627,7 +625,7 @@ function App() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  </>;
+  </div>;
 }
 
 export default App;
