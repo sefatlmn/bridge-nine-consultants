@@ -183,7 +183,7 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
 function ViennaIllustration() {
   return <svg viewBox="0 0 540 430" fill="none" role="img" aria-label="Illustration of a tram crossing a bridge toward Vienna’s rooftops">
     <path className="stroke-foreground" d="M42 340h470" strokeWidth="3" />
-    <path className="stroke-primary" d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" strokeWidth="11" />
+    <path className="stroke-primary bridge-route-line" pathLength={1} d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" strokeWidth="11" />
     <path className="stroke-foreground" d="M105 338V224m307 114V224M105 240c77-91 229-91 307 0" fill="none" strokeWidth="4" />
     <path className="stroke-foreground" d="M103 226h309" strokeWidth="3" />
     <path className="stroke-foreground" d="M116 226v80m39-80v48m39-48v33m39-33v25m39-25v33m39-33v48m39-48v80m39-80v80" strokeWidth="2" />

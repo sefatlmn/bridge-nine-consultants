@@ -17,6 +17,7 @@ export function focusMainHeading() {
   const heading = document.querySelector<HTMLElement>('main h1');
   if (!heading) return;
   heading.tabIndex = -1;
+  heading.classList.add('programmatic-focus-target');
   heading.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'instant' });
 }

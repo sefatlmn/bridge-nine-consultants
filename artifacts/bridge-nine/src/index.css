@@ -8,11 +8,15 @@
 html { @apply scroll-pt-24 md:scroll-pt-20; scroll-behavior: smooth; }
 a { text-decoration: none; }
 :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+h1.programmatic-focus-target:focus { outline: none; }
 
 .shell { @apply flex min-h-dvh flex-col; }
 .skip-link { @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground focus:translate-y-0; }
 .site-header { @apply sticky top-0 z-40 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-background px-4 py-3 md:px-8 lg:px-12; }
 .site-header .brand { @apply min-w-0 flex-1 gap-2 text-sm lg:flex-none lg:gap-3 lg:text-base; }
+.nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
 .brand { @apply flex items-center gap-3 font-display text-base font-bold tracking-tight text-foreground; }
 .brand-mark { @apply relative block h-7 w-9 shrink-0 bg-primary; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-sm); }
 .brand-mark::after { content: ''; @apply absolute left-2.5 top-2 size-3 border-2 border-b-0 border-primary-foreground; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
@@ -36,6 +40,16 @@ h1, h2 { text-wrap: balance; }
 .hero-actions { @apply mt-6 flex flex-wrap gap-3; }
 .hero-art { @apply grid place-items-center; }
 .hero-art svg { @apply w-full max-w-lg overflow-visible; }
+.bridge-route-line {
+  /* The one authored entrance traces the site's existing bridge motif. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: bridge-route-reveal 850ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+@keyframes bridge-route-reveal {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 
 .section { @apply px-5 py-12 md:px-12 lg:py-16; }
 .section-inner { @apply mx-auto max-w-6xl; }
@@ -89,6 +103,7 @@ h1, h2 { text-wrap: balance; }
 .progress-bit { @apply rounded-full bg-border; }
 .progress-bit.done { @apply bg-primary; }
 .progress-bit.current { @apply rounded-none bg-accent; }
+.progress-bit { transition: background-color 180ms ease; }
 .days-rail { @apply mb-6 flex list-none justify-between gap-1 p-0; }
 .days-rail li { @apply text-xs text-muted-foreground; }
 .days-rail li.active { @apply font-bold text-foreground underline decoration-primary underline-offset-4; }
@@ -101,6 +116,7 @@ h1, h2 { text-wrap: balance; }
 .welcome-intro p { @apply mb-5 max-w-prose; }
 .welcome-details { @apply border-t border-border; }
 .disclosure-trigger { @apply min-h-12 w-full justify-between whitespace-normal px-0 py-3 text-left; }
+.disclosure-trigger svg { transition: transform 160ms ease; }
 .disclosure-trigger[data-state="open"] svg { @apply rotate-180; }
 .scenario-intro { @apply pb-4; }
 .scenario-intro p + p { @apply mt-3; }
@@ -119,6 +135,11 @@ h1, h2 { text-wrap: balance; }
 .feedback { @apply mt-6 rounded-lg border bg-muted p-6; }
 .feedback.correct { @apply border-primary; }
 .feedback.incorrect { @apply border-destructive; }
+.feedback { animation: feedback-arrive 220ms ease-out both; }
+@keyframes feedback-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .feedback h3 { @apply mb-3 font-display text-xl font-semibold; }
 .feedback p { @apply my-2; }
 .theory-label { @apply mt-4; }
@@ -138,6 +159,27 @@ h1, h2 { text-wrap: balance; }
 .finish-card h1 { @apply mx-auto mb-6 mt-4 max-w-3xl; }
 .finish-card p { @apply mx-auto my-3 max-w-xl; }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-header .nav-link:hover,
+  .mobile-menu-trigger:hover,
+  .hero-actions > button:hover,
+  .game-actions > button:hover,
+  .guide-route > button:hover { transform: translateY(-1px); }
+
+  .option:not([aria-pressed="true"]):hover { transform: translateX(2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto !important; }
+  .bridge-route-line { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .feedback { animation: none; opacity: 1; }
+  .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option, .progress-bit, .disclosure-trigger svg {
+    transition-duration: 140ms;
+  }
+  .site-header .nav-link:hover,
+  .mobile-menu-trigger:hover,
+  .hero-actions > button:hover,
+  .game-actions > button:hover,
+  .guide-route > button:hover,
+  .option:not([aria-pressed="true"]):hover { transform: none; }
 }
