@@ -14,7 +14,7 @@ export function BrandPage() {
       <section className="grid gap-6 rounded-xl border bg-card p-6 text-card-foreground md:grid-cols-[1.1fr_0.9fr] md:p-8">
         <div className="flex flex-col justify-center">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            Bold playful editorial
+            Bold, clear, and playful
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Clear ideas,
@@ -42,7 +42,7 @@ export function BrandPage() {
           <h2 className="font-semibold">Color roles</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Cobalt stays recognizable; the moodboard colors bring warmth and
-            editorial contrast.
+            balance.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {PALETTE.map((color) => (
@@ -61,7 +61,7 @@ export function BrandPage() {
         <section className="rounded-xl border bg-card p-6 text-card-foreground">
           <h2 className="font-semibold">Type and composition</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Keep the main message direct; use the expressive details selectively.
+            Keep headings clear and reserve color accents for key ideas.
           </p>
           <div className="mt-5 space-y-4">
             <div>

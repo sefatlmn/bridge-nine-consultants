@@ -201,7 +201,7 @@ export type NavGroup = {
 export const DESIGN_SYSTEM = {
   title: 'Bridge Nine Design System',
   description:
-    'A warm, editorial toolkit for clear and thoughtful Bridge Nine experiences.',
+    'A warm, clear toolkit for confident Bridge Nine experiences.',
 } as const;
 
 export const OVERVIEW_ENTRY: PreviewEntry = {
