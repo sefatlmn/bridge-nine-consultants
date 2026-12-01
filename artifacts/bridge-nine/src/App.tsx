@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ViennaIllustration } from './components/vienna-illustration';
 import { Link, Route, Switch, useLocation } from 'wouter';
 import { Button } from '@workspace/bridge-nine-design-system/components/ui/button';
 import { Card } from '@workspace/bridge-nine-design-system/components/ui/card';
@@ -178,30 +179,6 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
     <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger lg:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
     <CollapsibleContent className="mobile-navigation lg:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
   </header></Collapsible>;
-}
-
-function ViennaIllustration() {
-  return <svg viewBox="0 0 540 430" fill="none" role="img" aria-label="Illustration of a tram crossing a bridge toward Vienna’s rooftops">
-    <path className="stroke-foreground" d="M42 340h470" strokeWidth="3" />
-    <path className="stroke-primary bridge-route-line" pathLength={1} d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" strokeWidth="11" />
-    <path className="stroke-foreground" d="M105 338V224m307 114V224M105 240c77-91 229-91 307 0" fill="none" strokeWidth="4" />
-    <path className="stroke-foreground" d="M103 226h309" strokeWidth="3" />
-    <path className="stroke-foreground" d="M116 226v80m39-80v48m39-48v33m39-33v25m39-25v33m39-33v48m39-48v80m39-80v80" strokeWidth="2" />
-    <path className="fill-chart-4 stroke-foreground" d="M44 333h36v-67H44zm408-8h34v-59h-34z" strokeWidth="2" />
-    <path className="fill-secondary stroke-foreground" d="M80 342v-90l39-23 38 23v91m231 0V240l37-19 37 19v94" strokeWidth="3" />
-    <path className="stroke-foreground" d="M102 252h15m-15 17h15m-15 17h15m-15 17h15m274-48h17m-17 18h17m-17 18h17" strokeWidth="3" />
-    <path className="fill-card stroke-foreground" d="M160 340v-48h58v48" strokeWidth="3" />
-    <path className="fill-chart-4 stroke-foreground" d="M251 340v-74h69v74" strokeWidth="3" />
-    <path className="fill-card stroke-foreground" d="M270 285h31v55h-31z" strokeWidth="2" />
-    <path className="fill-primary stroke-foreground" d="M153 200h76v-38h-76zm96-37h75v-33h-75zm103 14h51v-27h-51z" strokeWidth="3" />
-    <path className="fill-card stroke-foreground" d="M165 200v-48l24-23 24 23v48m98-37V96l18-17 18 17v67m52 14v-38l15-16 15 16v38" strokeWidth="3" />
-    <path className="stroke-foreground" d="M188 129V84m116 12V70m78 84v-49" strokeWidth="3" />
-    <circle className="fill-chart-4" cx="190" cy="84" r="6" /><circle className="fill-secondary" cx="304" cy="70" r="6" />
-    <path className="stroke-foreground" d="M84 205c15-26 31-30 48-6m301-16c12-23 27-29 46-8" fill="none" strokeWidth="3" />
-    <path className="stroke-border" d="M31 382h145m194 0h133" strokeWidth="2" strokeDasharray="7 8" />
-    <circle className="fill-secondary" cx="72" cy="105" r="18" /><path className="stroke-foreground" d="M72 76v-9m0 76v-9M43 105h-9m76 0h-9" strokeWidth="2" />
-    <text className="fill-muted-foreground font-mono" x="54" y="414" fontSize="12" letterSpacing="2">VIENNA / FIRST WEEK</text>
-  </svg>;
 }
 
 function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
