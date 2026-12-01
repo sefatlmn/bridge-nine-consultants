@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Route, Switch, useLocation } from 'wouter';
+import { Button } from '@workspace/bridge-nine-design-system/components/ui/button';
+import { Card } from '@workspace/bridge-nine-design-system/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@workspace/bridge-nine-design-system/components/ui/alert';
+import { Badge } from '@workspace/bridge-nine-design-system/components/ui/badge';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@workspace/bridge-nine-design-system/components/ui/alert-dialog';
+import { cn } from '@workspace/bridge-nine-design-system/lib/utils';
 
 type Option = { id: string; text: string; feedback: string };
 type Question = {
@@ -156,35 +164,35 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
     ['Home', '/'], ['Play the Simulation', '/play'], ['Living in Austria', '/living'], ['Our Approach', '/approach'],
   ];
   return <header className="site-header">
-    <Link href="/" className="brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
+    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
     <nav className="nav" aria-label="Main navigation">
-      {links.map(([label, href]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); onNavigate(href); }}>{label}</Link>)}
+      {links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { e.preventDefault(); onNavigate(href); }}>{label}</Link></Button>)}
     </nav>
-    <Link className="nav-cta" href="/play" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link>
+    <Button asChild className="hidden sm:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
   </header>;
 }
 
 function ViennaIllustration() {
-  return <svg viewBox="0 0 540 430" role="img" aria-label="Illustration of a tram crossing a bridge toward Vienna’s rooftops">
-    <path d="M42 340h470" stroke="#252a35" strokeWidth="3" />
-    <path d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" stroke="#234fe3" strokeWidth="11" />
-    <path d="M105 338V224m307 114V224M105 240c77-91 229-91 307 0" fill="none" stroke="#252a35" strokeWidth="4" />
-    <path d="M103 226h309" stroke="#252a35" strokeWidth="3" />
-    <path d="M116 226v80m39-80v48m39-48v33m39-33v25m39-25v33m39-33v48m39-48v80m39-80v80" stroke="#252a35" strokeWidth="2" />
-    <path d="M44 333h36v-67H44zm408-8h34v-59h-34z" fill="#f28270" stroke="#252a35" strokeWidth="2" />
-    <path d="M80 342v-90l39-23 38 23v91m231 0V240l37-19 37 19v94" fill="#f4d64e" stroke="#252a35" strokeWidth="3" />
-    <path d="M102 252h15m-15 17h15m-15 17h15m-15 17h15m274-48h17m-17 18h17m-17 18h17" stroke="#252a35" strokeWidth="3" />
-    <path d="M160 340v-48h58v48" fill="#f7f4ed" stroke="#252a35" strokeWidth="3" />
-    <path d="M251 340v-74h69v74" fill="#f28270" stroke="#252a35" strokeWidth="3" />
-    <path d="M270 285h31v55h-31z" fill="#f7f4ed" stroke="#252a35" strokeWidth="2" />
-    <path d="M153 200h76v-38h-76zm96-37h75v-33h-75zm103 14h51v-27h-51z" fill="#234fe3" stroke="#252a35" strokeWidth="3" />
-    <path d="M165 200v-48l24-23 24 23v48m98-37V96l18-17 18 17v67m52 14v-38l15-16 15 16v38" fill="#f7f4ed" stroke="#252a35" strokeWidth="3" />
-    <path d="M188 129V84m116 12V70m78 84v-49" stroke="#252a35" strokeWidth="3" />
-    <circle cx="190" cy="84" r="6" fill="#f28270" /><circle cx="304" cy="70" r="6" fill="#f4d64e" />
-    <path d="M84 205c15-26 31-30 48-6m301-16c12-23 27-29 46-8" fill="none" stroke="#252a35" strokeWidth="3" />
-    <path d="M31 382h145m194 0h133" stroke="#b6b4ad" strokeWidth="2" strokeDasharray="7 8" />
-    <circle cx="72" cy="105" r="18" fill="#f4d64e" /><path d="M72 76v-9m0 76v-9M43 105h-9m76 0h-9" stroke="#252a35" strokeWidth="2" />
-    <text x="54" y="414" fill="#555963" fontFamily="DM Mono, monospace" fontSize="12" letterSpacing="2">VIENNA / FIRST WEEK</text>
+  return <svg viewBox="0 0 540 430" fill="none" role="img" aria-label="Illustration of a tram crossing a bridge toward Vienna’s rooftops">
+    <path className="stroke-foreground" d="M42 340h470" strokeWidth="3" />
+    <path className="stroke-primary" d="M52 344c65-67 134-67 205 0s135 65 211 0" fill="none" strokeWidth="11" />
+    <path className="stroke-foreground" d="M105 338V224m307 114V224M105 240c77-91 229-91 307 0" fill="none" strokeWidth="4" />
+    <path className="stroke-foreground" d="M103 226h309" strokeWidth="3" />
+    <path className="stroke-foreground" d="M116 226v80m39-80v48m39-48v33m39-33v25m39-25v33m39-33v48m39-48v80m39-80v80" strokeWidth="2" />
+    <path className="fill-chart-4 stroke-foreground" d="M44 333h36v-67H44zm408-8h34v-59h-34z" strokeWidth="2" />
+    <path className="fill-secondary stroke-foreground" d="M80 342v-90l39-23 38 23v91m231 0V240l37-19 37 19v94" strokeWidth="3" />
+    <path className="stroke-foreground" d="M102 252h15m-15 17h15m-15 17h15m-15 17h15m274-48h17m-17 18h17m-17 18h17" strokeWidth="3" />
+    <path className="fill-card stroke-foreground" d="M160 340v-48h58v48" strokeWidth="3" />
+    <path className="fill-chart-4 stroke-foreground" d="M251 340v-74h69v74" strokeWidth="3" />
+    <path className="fill-card stroke-foreground" d="M270 285h31v55h-31z" strokeWidth="2" />
+    <path className="fill-primary stroke-foreground" d="M153 200h76v-38h-76zm96-37h75v-33h-75zm103 14h51v-27h-51z" strokeWidth="3" />
+    <path className="fill-card stroke-foreground" d="M165 200v-48l24-23 24 23v48m98-37V96l18-17 18 17v67m52 14v-38l15-16 15 16v38" strokeWidth="3" />
+    <path className="stroke-foreground" d="M188 129V84m116 12V70m78 84v-49" strokeWidth="3" />
+    <circle className="fill-chart-4" cx="190" cy="84" r="6" /><circle className="fill-secondary" cx="304" cy="70" r="6" />
+    <path className="stroke-foreground" d="M84 205c15-26 31-30 48-6m301-16c12-23 27-29 46-8" fill="none" strokeWidth="3" />
+    <path className="stroke-border" d="M31 382h145m194 0h133" strokeWidth="2" strokeDasharray="7 8" />
+    <circle className="fill-secondary" cx="72" cy="105" r="18" /><path className="stroke-foreground" d="M72 76v-9m0 76v-9M43 105h-9m76 0h-9" strokeWidth="2" />
+    <text className="fill-muted-foreground font-mono" x="54" y="414" fontSize="12" letterSpacing="2">VIENNA / FIRST WEEK</text>
   </svg>;
 }
 
@@ -196,8 +204,8 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <h1>Your first week.<br />A new <em>working</em> rhythm.</h1>
         <p className="lead">A decision-based simulation for Belgian employees joining an Austrian team. Seven everyday workplace moments. A little more context for the ones you haven’t met yet.</p>
         <div className="hero-actions">
-          <button className="btn primary" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></button>
-          <button className="btn secondary" onClick={() => onNavigate('/living')}>Explore Living in Austria</button>
+          <Button size="lg" data-testid="button-hero-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
+          <Button size="lg" variant="outline" data-testid="button-hero-living" onClick={() => onNavigate('/living')}>Explore Living in Austria</Button>
         </div>
         <p className="editorial-note">Louder than color, Softer than shadow.</p>
       </div>
@@ -225,10 +233,10 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </div>
     </section>
-    <section className="section" style={{ paddingTop: 0 }}>
+    <section className="section pt-0 lg:pt-0">
       <div className="section-inner split-callout">
         <div><div className="eyebrow">Start with a decision</div><h2>Let’s see how well prepared you are.</h2></div>
-        <button className="btn" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></button>
+        <Button size="lg" data-testid="button-callout-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
       </div>
     </section>
     <Footer />
@@ -244,19 +252,19 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
       </header>
       <div className="guide-list">
-        {guideSections.map((section, index) => <article className="guide-card" key={section.title}>
+        {guideSections.map((section, index) => <Card className="guide-card" key={section.title} data-testid={`card-guide-${index}`}>
           <div><div className="guide-num">FIELD NOTE / 0{index + 1}</div><h2>{section.title}</h2></div>
           <div className="guide-copy">
             <div><h3>What to expect</h3><p>{section.expect}</p></div>
             <div><h3>Practical action</h3><p>{section.action}</p></div>
           </div>
-        </article>)}
+        </Card>)}
       </div>
       <aside className="guide-route">
         <div><div className="eyebrow">Back to the first week</div><h2>Try the workplace simulation.</h2></div>
-        <button className="btn primary" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></button>
+        <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
-      <p className="small-note" style={{ marginTop: 24 }}>This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
+      <p className="small-note mt-6">This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
     </main>
     <Footer />
   </>;
@@ -277,9 +285,9 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
       <section className="about-block">
         <h2>Three lenses, kept distinct.</h2>
         <div className="model-list">
-          <article className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></article>
-          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></article>
-          <article className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></article>
+          <Card className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></Card>
+          <Card className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></Card>
+          <Card className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></Card>
         </div>
       </section>
       <section className="about-block">
@@ -301,7 +309,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
       </section>
       <aside className="guide-route">
         <div><div className="eyebrow">Put the ideas in context</div><h2>Try a first-week decision.</h2></div>
-        <button className="btn primary" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></button>
+        <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
     </main>
     <Footer />
@@ -318,7 +326,7 @@ function GameProgress({ questionIndex, scoreUnits }: { questionIndex: number; sc
     <div className="days-rail" aria-label={`Current day: ${activeDay}`}>
       {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => <span className={activeDay === day ? 'active' : ''} key={day}>{day}</span>)}
     </div>
-    <div className="game-meta" style={{ justifyContent: 'space-between', marginBottom: 20 }}>
+    <div className="game-meta game-progress-meta sm:w-full">
       <span>Day <strong>{activeDay}</strong></span><span>Question <strong>{Math.min(questionIndex + 1, 7)} / 7</strong></span><span>Score <strong>{score} / 7</strong></span>
     </div>
   </>;
@@ -341,6 +349,7 @@ function GamePage({
 }) {
   const [showTip, setShowTip] = useState(false);
   const [askTip, setAskTip] = useState(false);
+  const tipTriggerRef = useRef<HTMLButtonElement>(null);
   const submitGuard = useRef(-1);
   const confirmedCount = answers.filter(Boolean).length;
   const scoreUnits = answers.reduce((sum, answer) => sum + (answer?.points ?? 0), 0);
@@ -401,20 +410,20 @@ function GamePage({
 
   return <div className="game-shell">
     <header className="game-header">
-      <button className="brand" style={{ background: 'none', border: 0, padding: 0, color: 'inherit' }} onClick={() => onNavigate('/') } aria-label="Bridge Nine Consultants, return to home"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</button>
+      <Button variant="ghost" className="brand px-2" data-testid="button-game-home" onClick={() => onNavigate('/')} aria-label="Bridge Nine Consultants, return to home"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Button>
       {stage !== 'end' && <div className="game-meta"><span>First week / Vienna</span><strong>Learning simulation</strong></div>}
     </header>
     <main className="game-main">
       {stage !== 'end' && <GameProgress questionIndex={stage === 'results' ? 7 : stage === 'welcome' ? 0 : questionIndex} scoreUnits={scoreUnits} />}
       {stage === 'welcome' && <section className="game-content">
         <div className="eyebrow">Your First Week at Work in Austria</div>
-        <div className="welcome-card">
+        <Card className="welcome-card">
           <h1>Welcome to Austria!</h1>
           <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app.</p>
           <p>It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
           <p>You’ll have to make 7 decisions throughout the week. Choose carefully and use a Culture Tip if you’re not sure.</p>
           <p>Let’s see how well prepared you are!</p>
-        </div>
+        </Card>
         <h2>Before you begin</h2>
         <ul className="rules">
           <li>There are 7 questions with 3 possible answers each.</li>
@@ -424,31 +433,43 @@ function GamePage({
           <li>You can change your selection before confirming. After confirmation, your answer is locked and points are awarded once.</li>
           <li>Your current score, day, question number and progress stay visible during the game. Continue advances to the next decision; no questions can be skipped.</li>
         </ul>
-        <button className="btn primary" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></button>
+        <Button size="lg" data-testid="button-game-start" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
       </section>}
       {stage === 'question' && <section className="game-content" key={questionIndex}>
         <div className="eyebrow">{q.day} – {q.dayTitle}</div>
-        <article className="scenario-card">
-          <div className="eyebrow">Question {questionIndex + 1}/7</div>
+        <Card className="scenario-card">
+          <Badge variant="outline" className="font-mono">Question {questionIndex + 1}/7</Badge>
           <h1 className="scenario-title">{q.title}</h1>
           {q.scenario.split('\n\n').map((part, i) => <p key={i}>{part}</p>)}
           <h2>{q.prompt}</h2>
           <div className="options" role="group" aria-label={`Answer options for ${q.title}`}>
             {q.options.map(option => {
               const isChosen = record ? record.selected === option.id : selected === option.id;
-              return <button key={option.id} type="button" disabled={!!record} className={`option ${isChosen ? 'selected' : ''}`} aria-pressed={isChosen} onClick={() => setSelected(option.id)}>
+              return <Button key={option.id} type="button" variant="outline" disabled={!!record} data-testid={`button-option-${option.id}`} className={cn('option h-auto min-h-16 justify-start gap-3 whitespace-normal px-4 py-4 text-left text-base font-normal leading-normal disabled:opacity-100', isChosen && 'border-2 border-primary bg-muted')} aria-pressed={isChosen} onClick={() => setSelected(option.id)}>
                 <span className="option-letter">{option.id}</span><span>{option.text}</span>
-              </button>;
+              </Button>;
             })}
           </div>
-          {!record && !tipUsed[questionIndex] && !showTip && <button className="btn secondary" onClick={() => setAskTip(true)}>Open Culture Tip</button>}
-          {!record && tipUsed[questionIndex] && !showTip && <button className="btn secondary" onClick={() => setShowTip(true)}>Show Culture Tip again</button>}
-          {askTip && <div className="tip-box" role="region" aria-label="Culture Tip scoring notice">
-            <p className="tip-warning">Opening this Culture Tip will permanently mark it as used for this question. A correct answer after opening it is worth 0.5 points instead of 1. You can close the tip later, but the scoring consequence remains.</p>
-            <div className="game-actions"><button className="btn primary" onClick={openTip}>Open Culture Tip</button><button className="btn secondary" onClick={() => setAskTip(false)}>Not now</button></div>
-          </div>}
-          {showTip && <div className="tip-box" role="note"><strong>Culture Tip</strong><p style={{ margin: '8px 0 0' }}>{q.tip}</p>{!record && <button className="btn secondary" style={{ marginTop: 13 }} onClick={() => setShowTip(false)}>Close tip</button>}</div>}
-          {!record && <div className="game-actions"><button className="btn primary" disabled={!selected || askTip} onClick={confirmAnswer}>Confirm Answer</button></div>}
+          {!record && !tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-ask" onClick={() => setAskTip(true)}>Open Culture Tip</Button>}
+          {!record && tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-show" onClick={() => setShowTip(true)}>Show Culture Tip again</Button>}
+          <AlertDialog open={askTip} onOpenChange={(open) => { if (!open) setAskTip(false); }}>
+            <AlertDialogContent aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              if (tipTriggerRef.current) tipTriggerRef.current.focus();
+              else document.querySelector<HTMLButtonElement>('[data-testid="button-tip-close"]')?.focus();
+            }}>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Open Culture Tip</AlertDialogTitle>
+                <AlertDialogDescription className="tip-warning">Opening this Culture Tip will permanently mark it as used for this question. A correct answer after opening it is worth 0.5 points instead of 1. You can close the tip later, but the scoring consequence remains.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel data-testid="button-tip-cancel">Not now</AlertDialogCancel>
+                <AlertDialogAction data-testid="button-tip-confirm" onClick={openTip}>Open Culture Tip</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          {showTip && <Alert className="tip-box bg-muted" role="note" data-testid="text-culture-tip"><AlertTitle className="font-semibold">Culture Tip</AlertTitle><AlertDescription><p className="m-0">{q.tip}</p>{!record && <Button variant="outline" size="sm" className="mt-3" data-testid="button-tip-close" onClick={() => setShowTip(false)}>Close tip</Button>}</AlertDescription></Alert>}
+          {!record && <div className="game-actions"><Button size="lg" data-testid="button-confirm-answer" disabled={!selected || askTip} onClick={confirmAnswer}>Confirm Answer</Button></div>}
           {record && <>
             <div className={`feedback ${record.correct ? 'correct' : 'incorrect'}`} role="status" aria-live="polite">
               <h3>{record.correct ? 'Correct — ' : 'Not quite — '}{record.points / 2} {record.points === 2 ? 'point' : 'points'} earned</h3>
@@ -458,15 +479,15 @@ function GamePage({
               {q.explanation.split('\n\n').map((part, i) => <p key={i}>{part}</p>)}
               <div className="theory-label">Theory / {q.theory}</div>
             </div>
-            <div className="game-actions"><button className="btn primary" onClick={continueGame}>{questionIndex === 6 ? 'View Results' : 'Continue'} <span aria-hidden="true">→</span></button></div>
+            <div className="game-actions"><Button size="lg" data-testid="button-continue" onClick={continueGame}>{questionIndex === 6 ? 'View Results' : 'Continue'} <span aria-hidden="true">→</span></Button></div>
           </>}
           <div className="sr-only" aria-live="polite">Current score: {formattedScore} out of 7. {confirmedCount} of 7 decisions confirmed.</div>
-        </article>
+        </Card>
       </section>}
       {stage === 'results' && <section className="game-content">
         <div className="eyebrow">End of the week / Your decisions</div>
         <h1>Your week, in review.</h1>
-        <div className="result-heading"><div className="eyebrow">Your result</div><h2>{scoreBand.title}</h2><p style={{ whiteSpace: 'pre-line', margin: 0 }}>{scoreBand.message}</p></div>
+        <div className="result-heading"><div className="eyebrow">Your result</div><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
         <div className="score-banner" aria-label="Final score and results">
           <div className="score-stat"><strong>{formattedScore} / 7</strong><span>Earned score</span></div>
           <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
@@ -482,10 +503,10 @@ function GamePage({
           return <article className="review-item" key={question.title}>
             <b>{String(i + 1).padStart(2, '0')}</b>
             <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened — correct answer valued at 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
-            <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><span className="small-note">{answer.correct ? 'Correct' : 'Incorrect'}</span></div>
+            <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><Badge variant={answer.correct ? 'default' : 'outline'} className="mt-1">{answer.correct ? 'Correct' : 'Incorrect'}</Badge></div>
           </article>;
         })}
-        <div className="game-actions"><button className="btn primary" onClick={() => setStage('end')}>Continue <span aria-hidden="true">→</span></button></div>
+        <div className="game-actions"><Button size="lg" data-testid="button-results-continue" onClick={() => setStage('end')}>Continue <span aria-hidden="true">→</span></Button></div>
         <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
       </section>}
       {stage === 'end' && <section className="finish-card" role="status">
@@ -494,10 +515,10 @@ function GamePage({
         <p>Thank you for playing!</p>
         <p>We hope this game has given you a better idea of what it’s like to work in Austria and how to deal with cultural differences at work.</p>
         <p>Good luck with your new job in Austria!</p>
-        <p style={{ marginTop: 24 }}><strong>Created by Bridge Nine Consultants.</strong></p>
-        <div className="hero-actions" style={{ justifyContent: 'center' }}>
-          <button className="btn primary" onClick={playAgain}>Play Again</button>
-          <button className="btn secondary" onClick={() => onNavigate('/')}>Back to Home</button>
+        <p className="mt-6"><strong>Created by Bridge Nine Consultants.</strong></p>
+        <div className="hero-actions justify-center">
+          <Button size="lg" data-testid="button-play-again" onClick={playAgain}>Play Again</Button>
+          <Button size="lg" variant="outline" data-testid="button-end-home" onClick={() => onNavigate('/')}>Back to Home</Button>
         </div>
       </section>}
     </main>
@@ -548,7 +569,7 @@ function App() {
 
   function navigate(to: string) {
     if (to === path) return;
-    if (unfinished && to !== '/living') {
+    if (path === '/play' && unfinished && to !== '/living') {
       setPendingPath(to);
       return;
     }
@@ -580,16 +601,22 @@ function App() {
         <div className="shell"><Header path={path} onNavigate={navigate} /><ApproachPage onNavigate={navigate} /></div>
       </Route>
       <Route>
-        <div className="shell"><Header path={path} onNavigate={navigate} /><main className="page-wrap"><h1>Page not found</h1><button className="btn primary" onClick={() => navigate('/')}>Back to Home</button></main><Footer /></div>
+        <div className="shell"><Header path={path} onNavigate={navigate} /><main className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></div>
       </Route>
     </Switch>
-    {pendingPath && <div className="abandon-overlay" role="presentation">
-      <section className="abandon-dialog" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-copy">
-        <div className="eyebrow">A week in progress</div><h2 id="leave-title">Leave this decision?</h2>
-        <p id="leave-copy">Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</p>
-        <div className="game-actions"><button className="btn primary" onClick={confirmNavigation}>Leave run</button><button className="btn secondary" onClick={() => setPendingPath(null)}>Stay here</button></div>
-      </section>
-    </div>}
+    <AlertDialog open={pendingPath !== null} onOpenChange={(open) => { if (!open) setPendingPath(null); }}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <div className="eyebrow">A week in progress</div>
+          <AlertDialogTitle className="font-display text-3xl tracking-tight">Leave this decision?</AlertDialogTitle>
+          <AlertDialogDescription>Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel data-testid="button-stay">Stay here</AlertDialogCancel>
+          <AlertDialogAction data-testid="button-leave" onClick={confirmNavigation}>Leave run</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   </>;
 }
 
