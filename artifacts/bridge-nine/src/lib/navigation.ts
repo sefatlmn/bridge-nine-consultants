@@ -19,12 +19,9 @@ export function focusMainHeading() {
   heading.tabIndex = -1;
   heading.classList.add('programmatic-focus-target');
   heading.focus({ preventScroll: true });
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: getScrollBehavior(reducedMotion) });
-}
-
-export function getScrollBehavior(reducedMotion: boolean): ScrollBehavior {
-  return reducedMotion ? 'instant' : 'smooth';
+  // Start the new route at the top; animating from the previous route's scroll
+  // offset makes the new content appear to fly past during its opacity fade.
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 /** Call after a tip visibility change has committed, using the current refs. */

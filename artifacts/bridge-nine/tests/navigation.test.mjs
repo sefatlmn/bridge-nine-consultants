@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { focusTipControl, getScrollBehavior, isPlainNavigation } from '../src/lib/navigation.ts';
+import { focusMainHeading, focusTipControl, isPlainNavigation } from '../src/lib/navigation.ts';
 
 const click = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: false };
 
@@ -20,9 +20,24 @@ test('middle, secondary and already-handled clicks are not intercepted', () => {
   assert.equal(isPlainNavigation({ ...click, defaultPrevented: true }), false);
 });
 
-test('smooth scrolling respects the reduced-motion preference', () => {
-  assert.equal(getScrollBehavior(false), 'smooth');
-  assert.equal(getScrollBehavior(true), 'instant');
+test('page navigation focuses the heading and resets scroll without spatial animation', () => {
+  const calls = [];
+  const documentBefore = globalThis.document;
+  const windowBefore = globalThis.window;
+  const heading = {
+    classList: { add: name => calls.push(name) },
+    focus: options => calls.push(options),
+  };
+  try {
+    globalThis.document = { querySelector: () => heading };
+    globalThis.window = { scrollTo: options => calls.push(options) };
+    focusMainHeading();
+    assert.equal(heading.tabIndex, -1);
+    assert.deepEqual(calls, ['programmatic-focus-target', { preventScroll: true }, { top: 0, behavior: 'instant' }]);
+  } finally {
+    globalThis.document = documentBefore;
+    globalThis.window = windowBefore;
+  }
 });
 
 test('opening or reopening a tip focuses its mounted Close control', () => {

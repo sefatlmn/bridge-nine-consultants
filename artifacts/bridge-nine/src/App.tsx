@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ViennaIllustration } from './components/vienna-illustration';
+import { usePageMotion } from './lib/use-page-motion';
 import { Link, Route, Switch, useLocation } from 'wouter';
 import { Button } from '@workspace/bridge-nine-design-system/components/ui/button';
 import { Card } from '@workspace/bridge-nine-design-system/components/ui/card';
@@ -353,7 +354,7 @@ function GamePage({
     message: "You've handled most of the situations well and shown that you understand some important aspects of working in Austria.\n\nKeep an open mind when meeting your new colleagues, because every person and company is different.",
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (firstScreen.current) { firstScreen.current = false; return; }
     focusMainHeading();
   }, [stage, questionIndex]);
@@ -462,7 +463,7 @@ function GamePage({
           {!record && !tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-ask" onClick={() => setAskTip(true)}>Open Culture Tip</Button>}
           {!record && tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-show" onClick={() => setShowTip(true)}>Show Culture Tip again</Button>}
           <AlertDialog open={askTip} onOpenChange={(open) => { if (!open) setAskTip(false); }}>
-            <AlertDialogContent className="culture-tip-dialog" aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
+            <AlertDialogContent aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (tipTriggerRef.current) tipTriggerRef.current.focus();
               else tipCloseRef.current?.focus();
@@ -545,43 +546,14 @@ function App() {
   const navigationOrigin = useRef<HTMLElement | null>(null);
   const navigationConfirmed = useRef(false);
   const unfinished = stage === 'question' && answers.filter(Boolean).length < 7;
+  const routeContentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-reveal]'));
-    if (!sections.length) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      sections.forEach(section => { section.dataset.scrollRevealState = 'visible'; });
-      return;
-    }
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const section = entry.target as HTMLElement;
-        section.dataset.scrollRevealState = 'visible';
-        observer.unobserve(section);
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 48px 0px' });
-
-    sections.forEach(section => {
-      const bounds = section.getBoundingClientRect();
-      if (bounds.top >= window.innerHeight || bounds.bottom <= 0) {
-        section.dataset.scrollRevealState = 'pending';
-        observer.observe(section);
-      } else {
-        section.dataset.scrollRevealState = 'visible';
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [path, stage, questionIndex]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (firstRoute.current) { firstRoute.current = false; return; }
     focusMainHeading();
   }, [path]);
+
+  usePageMotion(routeContentRef, `${path}:${stage}:${questionIndex}`);
 
   useEffect(() => {
     if (!needsReloadWarning(stage)) return;
@@ -649,6 +621,7 @@ function App() {
   return <div className="shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header path={path} onNavigate={navigate} />
+    <div className="route-content" ref={routeContentRef}>
     <Switch>
       <Route path="/">
         <HomePage onNavigate={navigate} />
@@ -666,6 +639,7 @@ function App() {
         <><main id="main-content" tabIndex={-1} className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
       </Route>
     </Switch>
+    </div>
     <AlertDialog open={pendingPath !== null} onOpenChange={(open) => { if (!open) setPendingPath(null); }}>
       <AlertDialogContent onCloseAutoFocus={(event) => {
         event.preventDefault();

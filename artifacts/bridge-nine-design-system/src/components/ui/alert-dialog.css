@@ -1,0 +1,34 @@
+/* Animate opacity only. Centering belongs to the static translate utilities,
+   never to an enter/exit transform that can send the dialog across the screen. */
+.bn-alert-dialog-content,
+.bn-alert-dialog-overlay {
+  --dialog-enter-duration: 240ms;
+  --dialog-exit-duration: 160ms;
+}
+
+.bn-alert-dialog-content[data-state="open"],
+.bn-alert-dialog-overlay[data-state="open"] {
+  animation: bn-dialog-fade-in var(--dialog-enter-duration) ease-out both;
+}
+
+.bn-alert-dialog-content[data-state="closed"],
+.bn-alert-dialog-overlay[data-state="closed"] {
+  animation: bn-dialog-fade-out var(--dialog-exit-duration) ease-in both;
+}
+
+@keyframes bn-dialog-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bn-dialog-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-alert-dialog-content[data-state],
+  .bn-alert-dialog-overlay[data-state] {
+    animation: none;
+  }
+}
