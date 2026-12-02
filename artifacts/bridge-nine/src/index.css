@@ -20,7 +20,7 @@ h1.programmatic-focus-target:focus { outline: none; }
 .route-content { @apply flex min-w-0 flex-1 flex-col; }
 .skip-link { @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground focus:translate-y-0; }
 .site-header { @apply sticky top-0 z-40 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-background px-4 py-3 md:px-8 lg:px-12; }
-.site-header .brand { @apply min-w-0 flex-1 gap-2 text-sm lg:flex-none lg:gap-3 lg:text-base; }
+.site-header .brand { @apply min-h-11 min-w-0 flex-1 gap-2 text-sm lg:flex-none lg:gap-3 lg:text-base; }
 .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option {
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
@@ -42,6 +42,9 @@ h1, h2 { text-wrap: balance; }
 
 .home-hero { @apply mx-auto grid max-w-7xl items-center gap-6 px-5 py-12 md:grid-cols-[3fr_2fr] md:gap-8 md:px-12 lg:py-20; }
 .home-hero h1 { @apply mb-6 max-w-2xl font-display text-5xl font-semibold leading-tight tracking-tight lg:text-6xl xl:text-7xl; }
+@media (max-width: 374px) {
+  .home-hero h1 { @apply text-4xl; }
+}
 .home-hero h1 em { @apply not-italic text-primary; }
 .lead { @apply max-w-xl text-lg leading-relaxed text-muted-foreground lg:text-xl; }
 .hero-actions { @apply mt-6 flex flex-wrap gap-3; }
