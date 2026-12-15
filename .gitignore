@@ -60,9 +60,11 @@ Thumbs.db
 /.replitignore
 /replit.md
 /artifacts/*/.replit-artifact/
-
-# Replit merge hook
 /scripts/post-merge.sh
+
+# Replit Agent workspace notes
+/.agents/
+/.impeccable/
 
 # Screenshots are local review artifacts, not site assets
 /screenshots/

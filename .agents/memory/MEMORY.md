@@ -1,1 +1,0 @@
-- [Bridge Nine motion](visual-direction.md) — the user wants calmer, subtler motion than the initial animated treatment.
