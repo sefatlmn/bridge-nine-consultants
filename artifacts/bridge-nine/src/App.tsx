@@ -193,7 +193,7 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
     <nav className="nav hidden lg:flex" aria-label="Main navigation">
       {navigationLinks}
     </nav>
-    <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>
+    {path !== '/play' && <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>}
     <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger lg:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
     <CollapsibleContent className="mobile-navigation lg:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
   </header></Collapsible>;

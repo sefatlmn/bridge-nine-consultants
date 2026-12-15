@@ -131,6 +131,7 @@ async function checkMotion(width, height) {
           h1Count: document.querySelectorAll('main h1').length,
           mainCount: document.querySelectorAll('main').length,
           unnamedControls: visible.filter(element => !accessibleName(element)).length,
+          headerActionPresent: !!document.querySelector('[data-testid="link-header-start"]'),
           brandHeight: brand ? brand.getBoundingClientRect().height : null,
           stickyHeader: getComputedStyle(document.querySelector('.site-header')).position === 'sticky'
         };
@@ -139,6 +140,7 @@ async function checkMotion(width, height) {
       assert.equal(layout.h1Count, 1, `Expected one page heading on ${path}`);
       assert.equal(layout.mainCount, 1, `Expected one main landmark on ${path}`);
       assert.equal(layout.unnamedControls, 0, `Found unnamed controls on ${path}`);
+      assert.equal(layout.headerActionPresent, path !== '/play', `Unexpected header start action on ${path}`);
       assert.equal(layout.stickyHeader, true, 'Header stopped being sticky');
       if (width < 600) assert.ok(layout.brandHeight >= 44, 'Brand link touch area is under 44px');
       routeLayouts.push(layout);
@@ -292,6 +294,9 @@ async function checkReducedMotion() {
   try {
     await page.load('/play');
     const { evaluate } = page;
+    await evaluate(commit(click('.disclosure-trigger')));
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.disclosure-trigger svg')).transitionProperty"), 'none');
+    assert.equal(await evaluate("document.querySelector('.disclosure-trigger svg').getAnimations().length"), 0);
     await evaluate(commit(click('[data-testid=button-game-start]')));
     await evaluate(commit(click('[data-testid=button-tip-ask]')));
     assert.equal(await evaluate("getComputedStyle(document.querySelector('[role=alertdialog]')).animationName"), 'none');

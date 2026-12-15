@@ -171,7 +171,8 @@ h1, h2 { text-wrap: balance; }
   html { scroll-behavior: auto !important; }
   .feedback { animation: none; opacity: 1; }
   .tip-box { animation: none; }
-  .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option, .progress-bit, .disclosure-trigger svg {
+  .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option, .progress-bit {
     transition-duration: 140ms;
   }
+  .disclosure-trigger svg { transition: none; }
 }
