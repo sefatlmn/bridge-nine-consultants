@@ -39,12 +39,12 @@ const questions: Question[] = [
     scenario: 'Your manager asks you to send an email to a client, Dr. Franz Gruber, to arrange a meeting. You haven’t spoken to him before, and his previous email to your manager was quite formal.',
     prompt: 'How would you start your email?',
     options: [
-      { id: 'A', text: 'Hi Franz,', feedback: 'Starting with his first name might be a bit too informal. You don’t know him yet, so it’s better to wait until he suggests using first names.' },
-      { id: 'B', text: 'Dear Dr. Gruber,', feedback: 'Correct! Using his title and last name is a good way to show respect when contacting a new client.' },
-      { id: 'C', text: 'Hello Mr. Gruber,', feedback: 'This is polite, but since you know he has an academic title and communicates formally, it’s better to use it.' },
+      { id: 'A', text: 'Hi Franz,', feedback: 'You haven’t spoken before, so using his first name may feel too familiar. Wait until he suggests it.' },
+      { id: 'B', text: 'Dear Dr. Gruber,', feedback: 'Using Dr. Gruber’s title and last name is a respectful way to contact a new client.' },
+      { id: 'C', text: 'Hello Mr. Gruber,', feedback: 'This greeting is polite, but Dr. Gruber used a formal tone and has an academic title. Use that title in your reply.' },
     ],
-    correct: 'B', tip: 'Academic and professional titles can play an important role in Austria.',
-    explanation: 'Business communication in Austria can be quite formal, especially when meeting new clients. Academic titles are still used in many professional situations. This can also happen in Belgium, but it’s useful to pay attention to it when working in Austria.',
+    correct: 'B', tip: 'Academic and professional titles may be used in Austrian workplaces.',
+    explanation: 'Business communication in Austria can be formal, especially with new clients. Academic titles are still used in many professional settings. This can happen in Belgium too, but it’s worth paying attention to titles when you work in Austria.',
     theory: 'Business etiquette and professional communication.',
   },
   {
@@ -52,12 +52,12 @@ const questions: Question[] = [
     scenario: 'At the end of your first team meeting, everyone receives a task. You’re responsible for researching the target audience of the app. You and another colleague seem to have understood the task differently.',
     prompt: 'What would you do?',
     options: [
-      { id: 'A', text: 'Ask your manager to clarify the task and send a short summary to your colleague.', feedback: 'Correct! By checking the instructions and sharing them, you make sure that both of you know what needs to be done.' },
-      { id: 'B', text: 'Work on your own interpretation and compare your work tomorrow.', feedback: 'You could compare your work tomorrow, but you might both end up doing unnecessary work.' },
-      { id: 'C', text: 'Follow your colleague’s interpretation since they’ve been working there longer.', feedback: 'Your colleague has more experience in the company, but that doesn’t mean their interpretation is correct.' },
+      { id: 'A', text: 'Ask your manager to clarify the task and send a short summary to your colleague.', feedback: 'Checking the task and sharing a summary can help you agree on what needs to be done.' },
+      { id: 'B', text: 'Work on your own interpretation and compare your work tomorrow.', feedback: 'You could compare your work tomorrow, but you might both spend time on the wrong task.' },
+      { id: 'C', text: 'Follow your colleague’s interpretation since they’ve been working there longer.', feedback: 'Your colleague knows the company better, but their interpretation could still be wrong.' },
     ],
-    correct: 'A', tip: 'Not everyone understands the same message in the same way.',
-    explanation: 'The Communicating scale in The Culture Map compares low-context and high-context communication. In low-context communication, people prefer messages that are clear and don’t leave too much room for interpretation.\n\nBelgium and Austria have the same position on this scale. This means that the way people communicate might already feel familiar to Belgian employees. Asking questions and making sure everyone understands the task is useful in both countries.',
+    correct: 'A', tip: 'The same message can mean different things to different people.',
+    explanation: 'The Communicating scale in The Culture Map compares low-context and high-context communication. Low-context messages are usually clear and leave little room for interpretation.\n\nBelgium and Austria have the same position on this scale, so communication in Austria may feel familiar to Belgian employees. Asking questions and checking that you understand the task can help in either country.',
     theory: 'Communicating – The Culture Map.',
   },
   {
@@ -65,12 +65,12 @@ const questions: Question[] = [
     scenario: 'You have a meeting at 10 AM to discuss the design of the app. The meeting is supposed to end at 11 AM.\n\nAt 10:50, you think of another feature that could be added to the app. Some of your colleagues have another meeting at 11 AM.',
     prompt: 'What would you do?',
     options: [
-      { id: 'A', text: 'Bring up the new feature and continue the discussion until everyone has shared their opinion.', feedback: 'Your idea might be useful, but continuing the meeting could cause problems for colleagues who have other appointments.' },
-      { id: 'B', text: 'Send your idea to everyone after the meeting without discussing it.', feedback: 'Sending your idea afterwards is an option, but briefly mentioning it allows the team to plan when to discuss it.' },
-      { id: 'C', text: 'Briefly mention your idea and suggest discussing it during the next meeting.', feedback: 'Correct! You can still share your idea without disturbing the rest of the team’s schedule.' },
+      { id: 'A', text: 'Bring up the new feature and continue the discussion until everyone has shared their opinion.', feedback: 'The idea may be useful, but extending the meeting could make colleagues late for their next appointments.' },
+      { id: 'B', text: 'Send your idea to everyone after the meeting without discussing it.', feedback: 'You could send the idea afterwards, but a quick mention lets the team agree on when to discuss it.' },
+      { id: 'C', text: 'Briefly mention your idea and suggest discussing it during the next meeting.', feedback: 'You can share your idea now and agree on a time to discuss it without running over.' },
     ],
     correct: 'C', tip: 'According to the Lewis Model, Austria is closer to the linear-active side than Belgium.',
-    explanation: 'This situation is about Scheduling. In linear-time cultures, people prefer to follow a schedule and complete tasks within the planned time.\n\nOn The Culture Map, Austria is closer to linear-time scheduling than Belgium. Following schedules and respecting deadlines can therefore be more important in Austria. This also matches what we found in the Lewis Model in Part 1.\n\nThat doesn’t mean Austrians never change their plans, but it’s better to discuss changes with the team.',
+    explanation: 'This situation is about Scheduling. In linear-time cultures, people tend to follow a schedule and finish tasks within the planned time.\n\nThe Culture Map places Austria closer to linear-time scheduling than Belgium. Keeping to schedules and deadlines may therefore matter more in Austria. This is similar to the pattern described by the Lewis Model in Part 1.\n\nPlans can change, but it helps to discuss changes with the team.',
     theory: 'Scheduling – The Culture Map and the Lewis Model.',
   },
   {
@@ -78,12 +78,12 @@ const questions: Question[] = [
     scenario: 'You’ve spent most of the morning working on a design for the app. When you show it to your colleague Katharina, she says:\n\n“I don’t think this works. The menu is too complicated.”\n\nYou’re surprised because you thought the design looked good.',
     prompt: 'How would you respond?',
     options: [
-      { id: 'A', text: 'Explain why you think the menu works well and keep your design for now.', feedback: 'You can explain your design choices, but first you should try to understand why she thinks the menu is too complicated.' },
-      { id: 'B', text: 'Ask her which parts are confusing and discuss possible changes.', feedback: 'Correct! By discussing the problem with Katharina, you can understand her feedback and improve your design.' },
-      { id: 'C', text: 'Ask another colleague for their opinion before responding to her feedback.', feedback: 'A second opinion can be useful, but talking to Katharina first might help you understand what she actually means.' },
+      { id: 'A', text: 'Explain why you think the menu works well and keep your design for now.', feedback: 'You can explain your design if needed, but first ask what she finds confusing.' },
+      { id: 'B', text: 'Ask her which parts are confusing and discuss possible changes.', feedback: 'Asking Katharina what feels confusing helps you understand her feedback and improve the design.' },
+      { id: 'C', text: 'Ask another colleague for their opinion before responding to her feedback.', feedback: 'A second opinion might help later. Start by asking Katharina what she means.' },
     ],
-    correct: 'B', tip: 'Direct feedback doesn’t always mean someone is angry or unhappy with you.',
-    explanation: 'In The Culture Map, Evaluating is about how people give negative feedback. Some people say quite directly what they think, while others try to say it in a softer way.\n\nAustria is closer to direct negative feedback than Belgium. As a Belgian employee, you might need some time to get used to this.\n\nIn this situation, Katharina is talking about your work, not about you as a person. Try not to take it personally.',
+    correct: 'B', tip: 'Direct feedback about your work doesn’t necessarily mean the person is angry.',
+    explanation: 'The Culture Map’s Evaluating scale looks at how people give negative feedback. Some people are more direct, while others soften what they say.\n\nAustria is closer to direct negative feedback than Belgium, so the style may take some getting used to.\n\nKatharina is commenting on your work, not on you as a person. Ask what she would change before taking the feedback personally.',
     theory: 'Evaluating – The Culture Map.',
   },
   {
@@ -91,12 +91,12 @@ const questions: Question[] = [
     scenario: 'Your team wants to add a feature that makes the app easier to use for older people.\n\nDuring the meeting, Dr. Gruber asks how you came to the conclusion that this feature is needed.',
     prompt: 'How would you continue your presentation?',
     options: [
-      { id: 'A', text: 'Show a working example of the feature first and explain the research afterwards.', feedback: 'A working example can help the client understand the feature, but it doesn’t immediately answer his question about why it’s needed.' },
-      { id: 'B', text: 'Explain that most people in your team prefer the new feature and show their ideas.', feedback: 'The opinion of your team is useful, but the client also wants to understand what your decision is based on.' },
-      { id: 'C', text: 'Explain your research and the reasons behind your decision before showing the feature.', feedback: 'Correct! By explaining your research first, the client can better understand why you made this decision.' },
+      { id: 'A', text: 'Show a working example of the feature first and explain the research afterwards.', feedback: 'The example may help, but Dr. Gruber asked why the feature is needed. Start with the research.' },
+      { id: 'B', text: 'Explain that most people in your team prefer the new feature and show their ideas.', feedback: 'Your team’s views matter, but Dr. Gruber asked what your decision is based on.' },
+      { id: 'C', text: 'Explain your research and the reasons behind your decision before showing the feature.', feedback: 'Starting with the research answers Dr. Gruber’s question before you show the feature.' },
     ],
-    correct: 'C', tip: 'Some people want to understand the reasoning behind an idea before seeing a practical example.',
-    explanation: 'The Persuading scale in The Culture Map explains two different ways of presenting ideas.\n\nWith a principles-first approach, you start with the reasoning and theory before giving a practical example. With an applications-first approach, you start with an example and explain the reasoning afterwards.\n\nBoth Belgium and Austria are close to principles-first, although Belgium is slightly closer to this side of the scale. This way of presenting ideas might already feel familiar to Belgian employees.',
+    correct: 'C', tip: 'Some people prefer to hear the reasoning before seeing an example.',
+    explanation: 'The Persuading scale in The Culture Map describes two ways to present an idea. With a principles-first approach, you explain the reasoning before showing an example. With an applications-first approach, you show an example first and explain the reasoning afterwards.\n\nBelgium and Austria are both close to principles-first, though Belgium is slightly closer. Starting with the reasoning may already feel familiar to Belgian employees.',
     theory: 'Persuading – The Culture Map.',
   },
   {
@@ -104,12 +104,12 @@ const questions: Question[] = [
     scenario: 'Your manager wants to keep a certain feature in the app. However, the results from your user research show that many people find this feature confusing.\n\nYou’re still new to the team and you’re not sure if you should disagree with your manager.',
     prompt: 'What would you do?',
     options: [
-      { id: 'A', text: 'Share the research results, explain your concerns and discuss the feature with your manager.', feedback: 'Correct! Even though you’re new to the team, you can still share your opinion. Your research could help your manager make a better decision.' },
-      { id: 'B', text: 'Keep the feature because your manager has more experience with the project.', feedback: 'Your manager has more experience, but that doesn’t mean you should ignore the results of your research.' },
-      { id: 'C', text: 'Discuss the problem with your colleagues and ask one of them to bring it up later.', feedback: 'Talking to your colleagues can help, but there’s no need to avoid discussing the problem with your manager yourself.' },
+      { id: 'A', text: 'Share the research results, explain your concerns and discuss the feature with your manager.', feedback: 'Sharing the research and your concerns gives your manager useful information, even though you’re new to the team.' },
+      { id: 'B', text: 'Keep the feature because your manager has more experience with the project.', feedback: 'Your manager knows the project well, but you should still share what your research found.' },
+      { id: 'C', text: 'Discuss the problem with your colleagues and ask one of them to bring it up later.', feedback: 'Colleagues can help you think it through, but you can raise the concern with your manager yourself.' },
     ],
     correct: 'A', tip: 'Respecting your manager doesn’t mean you always have to agree with them.',
-    explanation: 'According to The Culture Map, Austria is more hierarchical than Belgium. Austria is also closer to top-down decision-making, while Belgium is more focused on reaching an agreement together.\n\nHowever, Austria is more open to confrontation than Belgium on the Disagreeing scale. This means that openly discussing different opinions can be more common.\n\nYou can share your opinion and explain your reasons, but you should also respect the way decisions are made in your company. Your manager might still have the final say.',
+    explanation: 'The Culture Map describes Austria as more hierarchical than Belgium and closer to top-down decision-making. Belgium places more emphasis on reaching agreement.\n\nOn the Disagreeing scale, Austria is more open to confrontation than Belgium. Different opinions may therefore be discussed more openly.\n\nShare your view and explain why, while following your company’s decision-making process. Your manager may still have the final say.',
     theory: 'Leading, Disagreeing and Deciding – The Culture Map.',
   },
   {
@@ -117,12 +117,12 @@ const questions: Question[] = [
     scenario: 'It’s almost the end of your first week. You promised to send your colleague the finished prototype at 3 PM so they could test it before going home.\n\nIt’s now 2:30 PM and you notice a problem that will take at least another hour to fix.',
     prompt: 'What would you do?',
     options: [
-      { id: 'A', text: 'Send the prototype at 3 PM with a short note about the problem and fix it later.', feedback: 'You’re respecting the original deadline, but sending an unfinished prototype without discussing it first could cause problems during testing.' },
-      { id: 'B', text: 'Contact your colleague now, explain the problem and agree on a new plan.', feedback: 'Correct! Your colleague can adjust their plans because you told them about the problem in advance. This also shows that they can rely on you.' },
-      { id: 'C', text: 'Finish fixing the problem first and send the prototype when it’s ready.', feedback: 'It’s good that you want to deliver finished work, but your colleague won’t know why the prototype is late.' },
+      { id: 'A', text: 'Send the prototype at 3 PM with a short note about the problem and fix it later.', feedback: 'You’d meet the deadline, but sending an unfinished prototype without discussing the problem first could disrupt testing.' },
+      { id: 'B', text: 'Contact your colleague now, explain the problem and agree on a new plan.', feedback: 'Telling your colleague now gives them time to adjust their plans and shows they can count on you.' },
+      { id: 'C', text: 'Finish fixing the problem first and send the prototype when it’s ready.', feedback: 'Fixing the problem matters, but your colleague also needs to know why the prototype will be late.' },
     ],
-    correct: 'B', tip: 'Think about how trust can develop between people who have only recently started working together.',
-    explanation: 'In The Culture Map, there is a difference between task-based trust and relationship-based trust.\n\nTask-based trust develops when people work well together, keep their promises and show that they are reliable. Relationship-based trust develops more through personal relationships and getting to know each other.\n\nBelgium and Austria are very close to each other on the Trusting scale. Both countries lean towards task-based trust, although Austria is slightly more relationship-based than Belgium.\n\nBeing reliable, honest and taking responsibility for your work can help you build trust in both countries.',
+    correct: 'B', tip: 'Trust can take time to build when you’ve only just started working together.',
+    explanation: 'The Culture Map distinguishes between task-based trust and relationship-based trust.\n\nTask-based trust grows when people do good work, keep promises and follow through. Relationship-based trust grows as people get to know one another.\n\nBelgium and Austria are close on the Trusting scale. Both lean towards task-based trust, though Austria is slightly more relationship-based than Belgium.\n\nBeing reliable, honest and taking responsibility for your work can help build trust in either country.',
     theory: 'Trusting – The Culture Map.',
   },
 ];
@@ -130,18 +130,18 @@ const questions: Question[] = [
 const guideSections = [
   {
     title: 'Family, relationships & privacy',
-    expect: 'Family structures and lifestyles differ from person to person. People may value private lives and prefer to arrange visits in advance rather than expect friends or relatives to arrive without warning. A preference for privacy is not a sign that someone dislikes you.',
-    action: 'Respect personal time, communicate clearly and give relationships room to develop. Ask when someone is available before visiting. The report notes that personal independence may feel familiar to people from Belgium too.',
+    expect: 'The report describes family as important in Austrian society, though family structures and lifestyles vary. Some people value privacy and prefer to arrange visits in advance. A preference for privacy doesn’t mean someone dislikes you.',
+    action: 'Respect personal time, ask before visiting and give relationships room to develop. The report notes that personal independence may feel familiar to people from Belgium.',
   },
   {
     title: 'Neighbours, greetings & shared spaces',
-    expect: 'Consideration for others matters in shared buildings. Noise late at night may cause problems. In some settings, such as a small shop or waiting room, a simple greeting is considered polite. “Grüß Gott” is common in many Austrian regions; “Hallo” is also heard informally.',
-    action: 'Introduce yourself to neighbours, keep shared spaces clean, greet people politely and respect building rules and quiet-hour arrangements. Ask your landlord about local rules if unsure; noise rules can depend on local regulations in Austria and Belgium.',
+    expect: 'In shared buildings, consideration matters: loud music, parties or household tasks late at night may disturb neighbours. The report also notes that a greeting is polite in some places, such as small shops and waiting rooms. “Grüß Gott” is common in many Austrian regions; “Hallo” is also heard informally.',
+    action: 'Introduce yourself to neighbours, keep shared spaces clean, greet people politely and respect building rules and quiet-hour arrangements. Ask your landlord about local rules if you’re unsure; noise rules can depend on regulations in Austria and Belgium.',
   },
   {
     title: 'Public services & administration',
-    expect: 'Procedures and documentation for services such as healthcare, residence registration and taxation may be difficult to navigate, particularly without German. Requirements depend on the service and on your situation.',
-    action: 'Keep documents organised, check the applicable requirements and procedure with the relevant official service before an appointment, and learn basic German administrative vocabulary. Ask your employer or a qualified adviser for help if needed. Check applicable residence-registration requirements and deadlines; do not assume the Belgian process applies.',
+    expect: 'Procedures for healthcare, residence registration, taxation and other public services may be hard to navigate, particularly without German. The report says address registration in Austria is generally due within three days of moving into accommodation, compared with eight working days for reporting a domestic address change in Belgium. Address registration is separate from immigration requirements.',
+    action: 'Keep documents organised, check the applicable requirements and procedure for your Austrian address, and learn basic German administrative terms. Ask your employer or a qualified adviser for help if needed; don’t assume the Belgian process applies.',
   },
   {
     title: 'Customer service & shopping',
@@ -150,13 +150,13 @@ const guideSections = [
   },
   {
     title: 'Social life, leisure & friendship',
-    expect: 'Cafés, museums, local festivals, hiking and skiing are among the leisure activities described in the report. Social traditions vary between Vienna, smaller cities and rural areas. Close friendships may take time to build, and regional dialects differ from standard German.',
-    action: 'Try clubs or community activities connected to shared interests, accept invitations when possible, explore local events and practise German in everyday situations. Stay patient as you build relationships and a new social network.',
+    expect: 'The report mentions cafés, museums, local festivals, hiking and skiing. It also summarizes published accounts in which some newcomers find it hard to form close friendships at first. One account says Austrians may take longer to open up socially, but relationships can become warm and loyal as trust grows. Social traditions vary between Vienna, smaller cities and rural areas, and regional dialects differ from standard German.',
+    action: 'Try clubs or community activities linked to your interests, accept invitations when you can, explore local events and practise German in everyday situations. Give friendships time to grow.',
   },
   {
     title: 'Austria compared with Belgium',
-    expect: 'The report describes both countries as having established public services and rich cultural traditions. It notes possible differences around greetings, punctuality, shopping hours, privacy, preparation for procedures and German-language use, while stressing that experiences vary by region and person.',
-    action: 'Observe the setting instead of assuming a single national rule. Learn local greetings, plan journeys and appointments, check official requirements, plan Sunday shopping and learn basic German. A move from Brussels may feel different from one from a smaller Belgian town; Vienna may also differ from a village.',
+    expect: 'The report describes Austria and Belgium as having established public services and rich cultural traditions. It points to differences newcomers may notice in greetings, punctuality, shopping hours, privacy, administrative preparation and German use. These are broad tendencies; experiences vary by region and person.',
+    action: 'Observe the setting instead of assuming a single national rule. Learn local greetings, plan travel and appointments, check official requirements, account for Sunday shop closures and practise basic German. Moving from Brussels may feel different from moving from a smaller Belgian town; Vienna may feel different from a village.',
   },
 ];
 
@@ -204,7 +204,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <section className="home-hero">
       <div>
         <h1>Your first week.<br />A new <em>working</em> rhythm.</h1>
-        <p className="lead">A decision-based simulation for Belgian employees joining an Austrian team. Seven everyday workplace moments. A little more context for the ones you haven’t met yet.</p>
+        <p className="lead">This simulation helps Belgian employees prepare to join an Austrian team. Work through seven workplace situations and get context for anything that feels new.</p>
         <div className="hero-actions">
           <Button size="lg" data-testid="button-hero-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
           <Button size="lg" variant="outline" data-testid="button-hero-living" onClick={() => onNavigate('/living')}>Explore Living in Austria</Button>
@@ -215,18 +215,18 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <section className="section dark-band" data-scroll-reveal>
       <div className="section-inner">
         <h2 className="section-title">A Belgian colleague.<br />A Vienna team. Seven decisions.</h2>
-        <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app. It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
+        <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. You’ll work with your new colleagues on an app. It’s your first week, so you’re still learning how the team works. Some things may differ from what you’re used to in Belgium.</p>
         <div className="learning-grid">
-          <div className="learning-item"><b><Check aria-hidden="true" focusable="false" className="learning-icon" /><span>Decide</span></b><p>Respond to real-feeling moments from a first week at work. No timer; take the time to consider.</p></div>
-          <div className="learning-item"><b><Compass aria-hidden="true" focusable="false" className="learning-icon" /><span>Explore</span></b><p>See the explanation, source framework and answer feedback after each choice is confirmed.</p></div>
-          <div className="learning-item"><b><BookOpenText aria-hidden="true" focusable="false" className="learning-icon" /><span>Reflect</span></b><p>Review all seven decisions and notice where context, preparation or a Culture Tip helped.</p></div>
+          <div className="learning-item"><b><Check aria-hidden="true" focusable="false" className="learning-icon" /><span>Decide</span></b><p>Handle situations you might face in your first week. Take your time; there’s no timer.</p></div>
+          <div className="learning-item"><b><Compass aria-hidden="true" focusable="false" className="learning-icon" /><span>Explore</span></b><p>After each choice, read the feedback, explanation and course framework behind it.</p></div>
+          <div className="learning-item"><b><BookOpenText aria-hidden="true" focusable="false" className="learning-icon" /><span>Reflect</span></b><p>Review all seven decisions and see where context, preparation or a Culture Tip helped.</p></div>
         </div>
       </div>
     </section>
     <section className="section" data-scroll-reveal>
       <div className="section-inner">
         <h2 className="section-title">Five days. Seven conversations to navigate.</h2>
-        <p className="section-intro">Choose an approach, confirm it when you’re ready, then learn what the course materials say about the situation. Your choices stay locked once confirmed.</p>
+        <p className="section-intro">Choose a response, confirm it when you’re ready, and read what the course materials say about the situation. Confirmed choices are locked.</p>
         <div className="week-strip">
           {[['MON','First day','2 decisions'],['TUE','Change of plans','1 decision'],['WED','Working together','2 decisions'],['THU','An important decision','1 decision'],['FRI','Finishing the project','1 decision']].map(([day,title,num]) => <div className="week-day" key={day}><strong>{day}</strong><span>{title}</span><small>{num}</small></div>)}
         </div>
@@ -234,7 +234,7 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
     </section>
     <section className="section pt-0 lg:pt-0" data-scroll-reveal>
       <div className="section-inner split-callout">
-        <div><h2>Let’s see how well prepared you are.</h2></div>
+        <div><h2>Ready to try your first week?</h2></div>
         <Button size="lg" data-testid="button-callout-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
       </div>
     </section>
@@ -248,7 +248,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Make room for the everyday.</h1>
-        <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
+        <p>Moving to Austria means adapting to more than a new workplace. This guide draws on the course report to help Belgian employees prepare for everyday life there, while keeping in mind that broad patterns don’t describe every person.</p>
       </header>
       <div className="guide-list">
         {guideSections.map((section, index) => {
@@ -284,33 +284,33 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Curiosity before certainty.</h1>
-        <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
+        <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public guide and simulation help Belgian employees prepare to move to Austria and join a team in Vienna.</p>
       </header>
       <section className="about-block" data-scroll-reveal>
         <h2><SectionIcon icon={CalendarDays} /><span>Why a first week?</span></h2>
-        <div><p><HighlightedText text="The simulation turns the project’s cultural material into seven workplace decisions across Monday to Friday. Players make a choice, see answer-specific feedback, and then read the explanation and theory label. The purpose is preparation and reflection—not a test of whether someone is “Austrian enough.”" phrase="preparation and reflection" /></p><p><HighlightedText text="The scenario is fictional and created for the course. It does not represent a real client, employer, employee account or consultancy engagement." phrase="fictional and created for the course" /></p></div>
+        <div><p><HighlightedText text="The simulation turns course material into seven workplace decisions across Monday to Friday. After each choice, players see feedback, an explanation and the theory behind it. Its purpose is preparation and reflection, not a test of whether someone is “Austrian enough.”" phrase="preparation and reflection" /></p><p><HighlightedText text="The scenarios are fictional and created for the course. They do not describe a real client, employer, employee account or consultancy engagement." phrase="fictional and created for the course" /></p></div>
       </section>
       <section className="about-block" data-scroll-reveal>
         <h2><SectionIcon icon={Layers3} /><span>Three lenses, kept distinct.</span></h2>
         <div className="model-list">
           <article className="model"><h3>The Culture Map · Erin Meyer</h3><p><HighlightedText text="The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals." phrase="not predictions about individuals" /></p></article>
-          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p><HighlightedText text="The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score." phrase="should not be combined into one hierarchy score" /></p></article>
-          <article className="model"><h3>The Lewis Model</h3><p><HighlightedText text="The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope." phrase="the frameworks retain their own scope" /></p></article>
+           <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p><HighlightedText text="The living report compares Austria and Belgium across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Its scores describe broad tendencies, not individual behaviour. Power Distance is not the same as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score." phrase="should not be combined into one hierarchy score" /></p></article>
+           <article className="model"><h3>The Lewis Model</h3><p><HighlightedText text="The report presents linear-active, multi-active and reactive as broad communication styles, and describes Austria as generally linear-active. It also notes that Belgian workplaces can be organised and task-focused, while communication varies by region, language, workplace and person. The game draws on both Lewis and The Culture Map for scheduling; the frameworks retain their own scope." phrase="the frameworks retain their own scope" /></p></article>
         </div>
       </section>
       <section className="about-block" data-scroll-reveal>
         <h2><SectionIcon icon={ScanSearch} /><span>Models have edges.</span></h2>
-        <div><p><HighlightedText text="National comparisons describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. Belgium and Austria share similarities too: the course material notes overlap in some Culture Map comparisons and in the importance of leisure, as well as familiar personal independence." phrase="not fixed personalities" /></p><p><HighlightedText text="Framework language is not the same as practical professional advice. For example, checking task instructions is useful in either country; it should not be treated as proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you." phrase="Observe the situation, ask respectfully and adapt" /></p><p><HighlightedText text="Resident experiences are not presented here as personal interviews by Bridge Nine. The course report’s examples summarize published interviews and reporting; this project does not claim to have conducted them." phrase="does not claim to have conducted them" /></p></div>
+        <div><p><HighlightedText text="Hofstede’s scores and the Lewis categories describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. The report notes common ground too: people in both countries may value independence and leisure, though individual habits differ." phrase="not fixed personalities" /></p><p><HighlightedText text="These frameworks help describe broad patterns; they don’t tell you how one person will act. Checking task instructions is useful in any country, not proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you." phrase="Observe the situation, ask respectfully and adapt" /></p><p><HighlightedText text="The resident accounts here come from published interviews and articles summarized in the course report, not interviews by Bridge Nine. This project does not claim to have conducted them." phrase="does not claim to have conducted them" /></p></div>
       </section>
       <section className="about-block" data-scroll-reveal>
         <h2><SectionIcon icon={BookOpenText} /><span>Sources & acknowledgements</span></h2>
         <div>
-          <p><HighlightedText text="Content and wording are grounded in the supplied university-course materials. The bibliography in the living report contains several entries as short labels only; where author, title, publisher or link details were not supplied, that limitation is shown rather than completed by guesswork." phrase="shown rather than completed by guesswork" /></p>
+          <p><HighlightedText text="This site draws on the supplied course materials. Some entries in the living report’s bibliography are only short labels, without full publication details. Those gaps are shown rather than completed by guesswork." phrase="shown rather than completed by guesswork" /></p>
           <ul className="source-list">
-            <li><strong>Part 2 – Your First Week at Work in Austria</strong>, Bridge Nine Consultants course document. Game concept, scenarios, answer options, tips, feedback, explanations and result copy supplied in the project materials.</li>
+            <li><strong>Part 2 – Your First Week at Work in Austria</strong>, Bridge Nine Consultants course document. It supplied the game concept, scenarios, answer choices, tips, feedback, explanations and results.</li>
             <li><strong>Team 9 – Living in Austria Final Report</strong>, course report. The report’s references include “NorQuest College — Lewis diagram, page 44”; “Austria — local quiet-hour rules”; “Belgium — authorities responsible for noise nuisance”; “Austria — address registration”; “Belgium — change of address”; “Austria — shop opening hours”; and “Antwerp — Sunday shopping.” These are incomplete reference entries as supplied in the course materials.</li>
             <li><strong>D – Photoshoot Concept & Moodboard</strong>, supplied creative-direction document. Names the direction “Bold, Playful, Editorial” and the phrase “Louder than color, Softer than shadow.”</li>
-            <li>The living report also names <a href="https://www.theculturefactor.com/country-comparison-tool" target="_blank" rel="noreferrer">The Culture Factor’s Austria–Belgium Country Comparison Tool</a> and records an access date of 23 November 2026. It mentions The Local Austria articles in 2024 and September 2026; complete publication details and dependable full citations were not supplied consistently. They are not used here as direct resident testimony.</li>
+            <li>The living report also names <a href="https://www.theculturefactor.com/country-comparison-tool" target="_blank" rel="noreferrer">The Culture Factor’s Austria–Belgium Country Comparison Tool</a>, accessed on 23 November 2026. It also mentions The Local Austria articles from 2024 and September 2026, but the supplied materials do not consistently include full publication details. These articles are presented as published sources, not as direct testimony collected by Bridge Nine.</li>
           </ul>
           <p className="small-note">No claims of original research, client work, testimonials or measured outcomes are made by this fictional university project.</p>
         </div>
@@ -370,14 +370,14 @@ function GamePage({
   const q = questions[questionIndex];
   const record = answers[questionIndex];
   const scoreBand = getScoreBand(scoreUnits) === 'preparation' ? {
-    title: 'You Need More Preparation!',
-    message: 'You still have some things to learn about Austrian working culture, or maybe you needed quite a few Culture Tips during the week.\n\nHave another look at the explanations and try again.',
+    title: 'A little more practice could help.',
+    message: 'Some parts of working in Austria may still be new to you. Review the explanations, including any Culture Tips you opened, and try the week again when you’re ready.',
   } : getScoreBand(scoreUnits) === 'on-track' ? {
-    title: "You're on the Right Track!",
-    message: "You're already familiar with several aspects of Austrian working culture. There are still a few things you could improve, but you're getting there!",
+    title: 'You’re making good progress.',
+    message: "You already know several things about working in Austria. Review the decisions that felt less familiar, then keep practicing.",
   } : {
-    title: "You're Well Prepared!",
-    message: "You've handled most of the situations well and shown that you understand some important aspects of working in Austria.\n\nKeep an open mind when meeting your new colleagues, because every person and company is different.",
+    title: 'You’re well prepared.',
+    message: "You handled most situations well and understand several important aspects of working in Austria. Keep an open mind when you meet your new colleagues; every person and workplace is different.",
   };
 
   useLayoutEffect(() => {
@@ -443,31 +443,31 @@ function GamePage({
       {stage === 'welcome' && <section className="game-content welcome-content">
         <div className="welcome-intro">
           <h1>Welcome to Austria!</h1>
-          <p>You’ll have to make 7 decisions throughout the week. Choose carefully and use a Culture Tip if you’re not sure.</p>
+          <p>You’ll make seven decisions during your first week. A Culture Tip can help if you’re unsure, but it lowers the points you earn for a correct answer.</p>
           <Button size="lg" data-testid="button-game-start" onClick={() => setStage('question')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
         </div>
         <h2>Before you begin</h2>
         <ul className="rules">
-          <li>There are 7 questions with 3 possible answers each.</li>
-          <li>A correct answer gives you 1 point. A wrong answer gives you 0 points.</li>
-          <li>If you need help, you can open a Culture Tip before answering. A correct answer will then only give you 0.5 points.</li>
+          <li>There are seven questions, each with three possible answers.</li>
+          <li>A correct answer earns 1 point; an incorrect answer earns 0.</li>
+          <li>You can open a Culture Tip before answering. If you do, a correct answer earns 0.5 points.</li>
         </ul>
         <Collapsible className="welcome-details">
           <CollapsibleTrigger asChild><Button variant="ghost" className="disclosure-trigger">Answer rules and progress<ChevronDown aria-hidden="true" /></Button></CollapsibleTrigger>
           <CollapsibleContent>
             <ul className="rules">
-          <li>After choosing an answer, you get feedback and an explanation. If your answer is wrong, the correct answer is also shown.</li>
-          <li>You can change your selection before confirming. After confirmation, your answer is locked and points are awarded once.</li>
-          <li>Your current score, day, question number and progress stay visible during the game. Continue advances to the next decision; no questions can be skipped.</li>
+          <li>After you choose, you’ll see feedback and an explanation. If your answer is incorrect, you’ll also see the correct answer.</li>
+          <li>You can change your choice before confirming it. After confirmation, it’s locked and points are counted once.</li>
+          <li>Your score, day, question number and progress stay visible. Continue moves to the next decision; you can’t skip a question.</li>
             </ul>
           </CollapsibleContent>
         </Collapsible>
         <Collapsible className="welcome-details">
           <CollapsibleTrigger asChild><Button variant="ghost" className="disclosure-trigger">Your first-week scenario<ChevronDown aria-hidden="true" /></Button></CollapsibleTrigger>
           <CollapsibleContent className="scenario-intro">
-            <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app.</p>
-            <p>It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
-            <p>Let’s see how well prepared you are!</p>
+            <p>Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. You’ll work with your new colleagues on an app.</p>
+            <p>It’s your first week, so you’re still learning how the team works. Some things may differ from what you’re used to in Belgium.</p>
+            <p>Ready for the first decision?</p>
           </CollapsibleContent>
         </Collapsible>
       </section>}
@@ -528,7 +528,7 @@ function GamePage({
           <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
           <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
         </div>
-        <p>Your score reflects the scoring rules: a correct answer without a tip earns 1 point; a correct answer after opening a tip earns 0.5; an incorrect answer earns 0. Tips used and correct decisions are shown separately.</p>
+        <p>A correct answer earns 1 point, or 0.5 after opening a Culture Tip; an incorrect answer earns 0. The results also show how many decisions you got right and how many Culture Tips you opened.</p>
         <h2 className="review">Review all seven decisions</h2>
         {questions.map((question, i) => {
           const answer = answers[i];
@@ -537,7 +537,7 @@ function GamePage({
           const correct = question.options.find(option => option.id === question.correct);
           return <article className="review-item" data-scroll-reveal key={question.title}>
             <b>{String(i + 1).padStart(2, '0')}</b>
-            <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened — correct answer valued at 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
+            <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened. A correct answer was worth 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
             <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><Badge variant={answer.correct ? 'default' : 'outline'} className="mt-1">{answer.correct ? 'Correct' : 'Incorrect'}</Badge></div>
           </article>;
         })}
@@ -547,7 +547,7 @@ function GamePage({
       {stage === 'end' && <section className="finish-card" role="status">
         <h1>Your First Week Is Over!</h1>
         <p>Thank you for playing!</p>
-        <p>We hope this game has given you a better idea of what it’s like to work in Austria and how to deal with cultural differences at work.</p>
+        <p>We hope the game gave you a clearer idea of working in Austria and how workplace expectations can differ. Every team is different, so stay curious as you settle in.</p>
         <p>Good luck with your new job in Austria!</p>
         <p className="mt-6"><strong>Created by Bridge Nine Consultants.</strong></p>
         <div className="hero-actions justify-center">
@@ -595,23 +595,23 @@ function App() {
     const page = {
       '/': {
         title: 'Bridge Nine Consultants — Work and Live in Austria',
-        description: 'Prepare for working and living in Austria with a seven-decision workplace simulation and practical guide for Belgian employees.',
+        description: 'Get ready for everyday life and work in Austria with a seven-decision simulation and practical guide for Belgian employees.',
       },
       '/play': {
         title: 'Play Your First Week — Bridge Nine Consultants',
-        description: 'Make seven workplace decisions across a first week with an Austrian team, then explore the cultural explanations.',
+        description: 'Make seven decisions during your first week with an Austrian team, with explanations drawn from the course material.',
       },
       '/living': {
         title: 'Living in Austria — Bridge Nine Consultants',
-        description: 'A source-based practical guide to everyday life in Austria for Belgian employees preparing to relocate.',
+        description: 'Practical guidance for Belgian employees preparing for everyday life in Austria, based on the course report.',
       },
       '/approach': {
         title: 'Our Approach — Bridge Nine Consultants',
-        description: 'Learn about this fictional university project, its intercultural frameworks, and the sources behind the guide.',
+        description: 'See how this university project uses intercultural frameworks and which sources informed the guide and simulation.',
       },
     }[path] ?? {
       title: 'Bridge Nine Consultants',
-      description: 'A fictional university project for Intercultural Communication.',
+      description: 'A fictional university project for a course in Intercultural Communication.',
     };
 
     document.title = page.title;
@@ -662,7 +662,7 @@ function App() {
         <ApproachPage onNavigate={navigate} />
       </Route>
       <Route>
-        <><main id="main-content" tabIndex={-1} className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">Page not found</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
+        <><main id="main-content" tabIndex={-1} className="page-wrap"><Card className="max-w-md p-8"><h1 className="mb-6 font-display text-3xl font-semibold">We couldn’t find that page.</h1><Button data-testid="button-notfound-home" onClick={() => navigate('/')}>Back to Home</Button></Card></main><Footer /></>
       </Route>
     </Switch>
     </div>
@@ -680,8 +680,8 @@ function App() {
         }
       }}>
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-display text-3xl tracking-tight">Leave this decision?</AlertDialogTitle>
-          <AlertDialogDescription>Your first-week run is unfinished. Leaving this screen will not erase it; your confirmed answers and score will be here when you return. Are you sure you want to leave?</AlertDialogDescription>
+          <AlertDialogTitle className="font-display text-3xl tracking-tight">Leave the simulation?</AlertDialogTitle>
+          <AlertDialogDescription>You haven’t finished this first-week run. Leaving won’t erase your confirmed answers or score; they’ll be here when you return. Do you want to leave?</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="flex-col gap-2 sm:flex-row">
           <AlertDialogCancel className="mt-0" data-testid="button-stay">Stay here</AlertDialogCancel>

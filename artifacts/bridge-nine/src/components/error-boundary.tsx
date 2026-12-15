@@ -45,8 +45,7 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
           Something went wrong
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page could not be displayed. Try again or reload the page.
-          Your simulation may restart.
+          We couldn’t load this page. Try again, or reload it. Reloading may restart your simulation.
         </p>
         {/* Dev only: messages can carry API responses and other internals. */}
         {import.meta.env.DEV ? (

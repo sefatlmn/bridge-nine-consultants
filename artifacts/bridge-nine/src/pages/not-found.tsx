@@ -10,12 +10,12 @@ export default function NotFound() {
           <div className="flex mb-4 gap-2">
             <AlertCircle className="h-8 w-8 text-destructive" />
             <h1 className="font-display text-2xl font-bold text-foreground">
-              404 Page Not Found
+              We couldn’t find that page.
             </h1>
           </div>
 
           <p className="mt-4 text-sm text-muted-foreground">
-            This page isn’t available. Return home to continue exploring Bridge Nine.
+            Return to the home page to continue.
           </p>
           <Button asChild className="mt-6" data-testid="link-notfound-home"><a href={import.meta.env.BASE_URL}>Return home</a></Button>
         </CardContent>
