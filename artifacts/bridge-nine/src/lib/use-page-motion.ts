@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from 'react';
+import { parseCssDuration } from './duration';
 
 /** Content never depends on animation to be visible. The header and portaled
  * dialogs are outside this scope; only the route's main content is animated. */
@@ -14,7 +15,7 @@ export function usePageMotion(
     let observer: IntersectionObserver | undefined;
     const rootStyle = getComputedStyle(container);
     const duration = (property: string, fallback: number) =>
-      Number.parseFloat(rootStyle.getPropertyValue(property)) || fallback;
+      parseCssDuration(rootStyle.getPropertyValue(property), fallback);
     const easing = rootStyle.getPropertyValue('--motion-ease').trim() || 'ease-out';
 
     function fade(element: HTMLElement, milliseconds: number) {
