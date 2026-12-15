@@ -9,7 +9,7 @@ import { Badge } from '@workspace/bridge-nine-design-system/components/ui/badge'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/bridge-nine-design-system/components/ui/collapsible';
 import {
   BookOpenText, CalendarDays, ChevronDown, Compass, Globe2, HeartHandshake, Layers3,
-  House, Landmark, MapPin, Menu, MessageCircle, ScanSearch, ShoppingBag,
+  House, Landmark, MapPin, Menu, ScanSearch, ShoppingBag,
   Users, X, type LucideIcon,
 } from 'lucide-react';
 import {
@@ -169,8 +169,8 @@ function HighlightedText({ text, phrase }: { text: string; phrase: string }) {
   return <>{text.slice(0, start)}<mark className="paragraph-highlight">{phrase}</mark>{text.slice(end)}</>;
 }
 
-function SectionIcon({ icon: Icon }: { icon: LucideIcon }) {
-  return <Icon aria-hidden="true" focusable="false" className="heading-icon" />;
+function SectionIcon({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
+  return <Icon aria-hidden="true" focusable="false" className={cn('heading-icon', className)} />;
 }
 
 function Brand() {
@@ -248,7 +248,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
-        <h1><SectionIcon icon={MapPin} /><span>Make room for the everyday.</span></h1>
+        <h1><SectionIcon icon={MapPin} className="page-heading-icon" /><span>Make room for the everyday.</span></h1>
         <p><HighlightedText text="Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person." phrase="prepare for daily life in Austria" /></p>
       </header>
       <div className="guide-list">
@@ -272,7 +272,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         })}
       </div>
       <aside className="guide-route" data-scroll-reveal>
-        <div><h2><SectionIcon icon={MessageCircle} /><span>Try the workplace simulation.</span></h2></div>
+        <div><h2>Try the workplace simulation.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
       <p className="small-note mt-6">This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
@@ -318,7 +318,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </section>
       <aside className="guide-route" data-scroll-reveal>
-        <div><h2><SectionIcon icon={MessageCircle} /><span>Try a first-week decision.</span></h2></div>
+        <div><h2>Try a first-week decision.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
     </main>
