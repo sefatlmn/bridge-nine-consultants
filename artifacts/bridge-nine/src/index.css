@@ -59,7 +59,8 @@ h1, h2 { text-wrap: balance; }
 .dark-band .section-intro, .learning-item p { @apply text-background/80; }
 .learning-grid { @apply mt-12 grid gap-4 md:grid-cols-3; }
 .learning-item { @apply border-t border-background/40 py-5 pr-2; }
-.learning-item b { @apply mb-3 block font-display text-2xl font-semibold; }
+.learning-item b { @apply mb-3 flex items-center gap-3 font-display text-2xl font-semibold; }
+.learning-icon { @apply size-6 shrink-0 text-background; }
 .learning-item p { @apply leading-relaxed; }
 .week-strip { @apply mt-8 grid border-t border-border sm:grid-cols-2 lg:grid-cols-5; }
 .week-day { @apply border-b border-border px-2 py-5 sm:px-4; }
@@ -72,11 +73,9 @@ h1, h2 { text-wrap: balance; }
 
 .page-wrap { @apply mx-auto w-full min-w-0 max-w-6xl px-5 py-8 md:px-12 lg:py-12; }
 .page-heading { @apply mb-8 max-w-3xl; }
-.page-heading h1 { @apply mb-4 flex items-start gap-3 font-display text-4xl font-semibold leading-tight tracking-tight lg:text-6xl; }
+.page-heading h1 { @apply mb-4 font-display text-4xl font-semibold leading-tight tracking-tight lg:text-6xl; }
 .page-heading p { @apply max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg; }
 .heading-icon { @apply mt-1.5 size-5 shrink-0 text-secondary; }
-.page-heading .heading-icon { @apply mt-2.5 size-7; }
-.page-heading .heading-icon.page-heading-icon { @apply size-8 lg:size-10; }
 .paragraph-highlight { @apply rounded-sm bg-text-highlight font-medium text-foreground; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .guide-list { @apply mb-12 mt-8; }
 .guide-card { @apply grid gap-5 border-t border-border py-8; }

@@ -8,8 +8,8 @@ import { Alert, AlertDescription, AlertTitle } from '@workspace/bridge-nine-desi
 import { Badge } from '@workspace/bridge-nine-design-system/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/bridge-nine-design-system/components/ui/collapsible';
 import {
-  BookOpenText, CalendarDays, ChevronDown, Compass, Globe2, HeartHandshake, Layers3,
-  House, Landmark, MapPin, Menu, ScanSearch, ShoppingBag,
+  BookOpenText, CalendarDays, Check, ChevronDown, Compass, Globe2, HeartHandshake, Layers3,
+  House, Landmark, Menu, ScanSearch, ShoppingBag,
   Users, X, type LucideIcon,
 } from 'lucide-react';
 import {
@@ -218,9 +218,9 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <h2 className="section-title">A Belgian colleague.<br />A Vienna team. Seven decisions.</h2>
         <p className="section-intro">Your company in Belgium is expanding to Austria, and you’ve been asked to join a new team in Vienna. Together with your new colleagues, you’ll be working on an app. It’s your first week, so you don’t really know what to expect yet. Some things might be different from what you’re used to in Belgium.</p>
         <div className="learning-grid">
-          <div className="learning-item"><b>01 / Decide</b><p>Respond to real-feeling moments from a first week at work. No timer; take the time to consider.</p></div>
-          <div className="learning-item"><b>02 / Explore</b><p>See the explanation, source framework and answer feedback after each choice is confirmed.</p></div>
-          <div className="learning-item"><b>03 / Reflect</b><p>Review all seven decisions and notice where context, preparation or a Culture Tip helped.</p></div>
+          <div className="learning-item"><b><Check aria-hidden="true" focusable="false" className="learning-icon" /><span>Decide</span></b><p>Respond to real-feeling moments from a first week at work. No timer; take the time to consider.</p></div>
+          <div className="learning-item"><b><Compass aria-hidden="true" focusable="false" className="learning-icon" /><span>Explore</span></b><p>See the explanation, source framework and answer feedback after each choice is confirmed.</p></div>
+          <div className="learning-item"><b><BookOpenText aria-hidden="true" focusable="false" className="learning-icon" /><span>Reflect</span></b><p>Review all seven decisions and notice where context, preparation or a Culture Tip helped.</p></div>
         </div>
       </div>
     </section>
@@ -248,7 +248,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
-        <h1><SectionIcon icon={MapPin} className="page-heading-icon" /><span>Make room for the everyday.</span></h1>
+        <h1>Make room for the everyday.</h1>
         <p><HighlightedText text="Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person." phrase="prepare for daily life in Austria" /></p>
       </header>
       <div className="guide-list">
@@ -285,7 +285,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
-        <h1><SectionIcon icon={Compass} /><span>Curiosity before certainty.</span></h1>
+        <h1>Curiosity before certainty.</h1>
         <p><HighlightedText text="Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna." phrase="preparing to relocate to Austria" /></p>
       </header>
       <section className="about-block" data-scroll-reveal>
