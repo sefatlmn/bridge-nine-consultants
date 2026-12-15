@@ -36,6 +36,8 @@
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-secondary-border: var(--secondary-border);
 
+  --color-text-highlight: hsl(var(--text-highlight));
+
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-muted-border: var(--muted-border);
@@ -134,6 +136,7 @@
   --primary-foreground: __DS_LIGHT_PRIMARYFOREGROUND__;
   --secondary: __DS_LIGHT_SECONDARY__;
   --secondary-foreground: __DS_LIGHT_SECONDARYFOREGROUND__;
+  --text-highlight: __DS_LIGHT_TEXTHIGHLIGHT__;
   --muted: __DS_LIGHT_MUTED__;
   --muted-foreground: __DS_LIGHT_MUTEDFOREGROUND__;
   --accent: __DS_LIGHT_ACCENT__;
@@ -203,6 +206,7 @@
   --primary-foreground: __DS_DARK_PRIMARYFOREGROUND__;
   --secondary: __DS_DARK_SECONDARY__;
   --secondary-foreground: __DS_DARK_SECONDARYFOREGROUND__;
+  --text-highlight: __DS_DARK_TEXTHIGHLIGHT__;
   --muted: __DS_DARK_MUTED__;
   --muted-foreground: __DS_DARK_MUTEDFOREGROUND__;
   --accent: __DS_DARK_ACCENT__;

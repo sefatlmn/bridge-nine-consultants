@@ -21,6 +21,7 @@ const CORE_SWATCHES = [
 const SUPPORTING_SWATCHES = [
   { name: 'Background', className: 'border bg-background' },
   { name: 'Foreground', className: 'bg-foreground' },
+  { name: 'Text highlight', className: 'bg-text-highlight' },
   { name: 'Muted', className: 'bg-muted' },
   { name: 'Destructive', className: 'bg-destructive' },
   { name: 'Border', className: 'bg-border' },

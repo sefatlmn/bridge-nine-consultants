@@ -53,6 +53,8 @@ not add `.ts` files here.
   reference. Use it for color and geometry, not as a replication target.
 - Keep the canvas warm and the text inky. Use cobalt for the primary action;
   reserve burgundy, olive, terracotta, and muted lilac for supporting accents.
+- Use the semantic `textHighlight` token for brief inline phrase emphasis, with
+  foreground text; keep the tint subtle and avoid highlighting whole paragraphs.
 - Use Space Grotesk for headings, DM Sans for body and interface text, and DM
   Mono for compact metadata. Keep these typography roles consistent and do not
   introduce a separate decorative type treatment.
