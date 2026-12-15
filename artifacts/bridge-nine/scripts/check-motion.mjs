@@ -131,7 +131,10 @@ async function checkMotion(width, height) {
           h1Count: document.querySelectorAll('main h1').length,
           mainCount: document.querySelectorAll('main').length,
           unnamedControls: visible.filter(element => !accessibleName(element)).length,
-          headerActionPresent: !!document.querySelector('[data-testid="link-header-start"]'),
+       headerActionPresent: !!document.querySelector('[data-testid="link-header-start"]'),
+          footerBranding: document.querySelector('.footer')?.innerText.replace(/\\s+/g, ' ').trim(),
+          pageHeadingHighlight: !!document.querySelector('.page-heading mark'),
+          livingLegalNotePresent: document.body.innerText.includes('This is educational guidance, not legal advice.'),
           brandHeight: brand ? brand.getBoundingClientRect().height : null,
           stickyHeader: getComputedStyle(document.querySelector('.site-header')).position === 'sticky'
         };
@@ -140,7 +143,14 @@ async function checkMotion(width, height) {
       assert.equal(layout.h1Count, 1, `Expected one page heading on ${path}`);
       assert.equal(layout.mainCount, 1, `Expected one main landmark on ${path}`);
       assert.equal(layout.unnamedControls, 0, `Found unnamed controls on ${path}`);
-      assert.equal(layout.headerActionPresent, path !== '/play', `Unexpected header start action on ${path}`);
+      assert.equal(layout.headerActionPresent, false, `Header start action should be absent on ${path}`);
+      assert.equal(layout.footerBranding, 'Bridge Nine Consultants KdG MCT EN · Intercultural Communication', `Unexpected footer copy on ${path}`);
+      if (path === '/living' || path === '/approach') {
+        assert.equal(layout.pageHeadingHighlight, false, `Headline intro should not be highlighted on ${path}`);
+      }
+      if (path === '/living') {
+        assert.equal(layout.livingLegalNotePresent, false, 'The Living in Austria legal note should be absent');
+      }
       assert.equal(layout.stickyHeader, true, 'Header stopped being sticky');
       if (width < 600) assert.ok(layout.brandHeight >= 44, 'Brand link touch area is under 44px');
       routeLayouts.push(layout);

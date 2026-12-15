@@ -178,7 +178,7 @@ function Brand() {
 }
 
 function Footer() {
-  return <footer className="footer"><Brand /><span>Fictional agency · University project for Intercultural Communication.</span></footer>;
+  return <footer className="footer"><Brand /><span>KdG MCT EN · Intercultural Communication</span></footer>;
 }
 
 function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) => void }) {
@@ -193,7 +193,6 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
     <nav className="nav hidden lg:flex" aria-label="Main navigation">
       {navigationLinks}
     </nav>
-    {path !== '/play' && <Button asChild className="hidden lg:inline-flex"><Link href="/play" data-testid="link-header-start" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); onNavigate('/play'); }}>Start the week <span aria-hidden="true">↗</span></Link></Button>}
     <CollapsibleTrigger asChild><Button variant="ghost" className="mobile-menu-trigger lg:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} data-testid="button-navigation-menu">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>Menu</span></Button></CollapsibleTrigger>
     <CollapsibleContent className="mobile-navigation lg:hidden"><nav aria-label="Mobile navigation">{navigationLinks}</nav></CollapsibleContent>
   </header></Collapsible>;
@@ -249,7 +248,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Make room for the everyday.</h1>
-        <p><HighlightedText text="Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person." phrase="prepare for daily life in Austria" /></p>
+        <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
       </header>
       <div className="guide-list">
         {guideSections.map((section, index) => {
@@ -275,7 +274,6 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         <div><h2>Try the workplace simulation.</h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
-      <p className="small-note mt-6">This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
     </main>
     <Footer />
   </>;
@@ -286,7 +284,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
         <h1>Curiosity before certainty.</h1>
-        <p><HighlightedText text="Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna." phrase="preparing to relocate to Austria" /></p>
+        <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
       </header>
       <section className="about-block" data-scroll-reveal>
         <h2><SectionIcon icon={CalendarDays} /><span>Why a first week?</span></h2>
