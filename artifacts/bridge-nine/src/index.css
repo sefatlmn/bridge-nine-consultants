@@ -72,10 +72,14 @@ h1, h2 { text-wrap: balance; }
 
 .page-wrap { @apply mx-auto w-full min-w-0 max-w-6xl px-5 py-8 md:px-12 lg:py-12; }
 .page-heading { @apply mb-8 max-w-3xl; }
-.page-heading h1 { @apply mb-4 font-display text-4xl font-semibold leading-tight tracking-tight lg:text-6xl; }
+.page-heading h1 { @apply mb-4 flex items-start gap-3 font-display text-4xl font-semibold leading-tight tracking-tight lg:text-6xl; }
 .page-heading p { @apply max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg; }
+.heading-icon { @apply mt-1 size-5 shrink-0 text-secondary; }
+.page-heading .heading-icon { @apply mt-2 size-7; }
+.paragraph-highlight { @apply rounded-sm bg-secondary/15 font-medium text-foreground; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .guide-list { @apply mb-12 mt-8; }
 .guide-card { @apply grid gap-5 border-t border-border py-8; }
+.guide-card h2, .guide-route h2, .about-block h2 { @apply flex items-start gap-3; }
 .guide-card h2 { @apply m-0 font-display text-2xl font-semibold tracking-tight; }
 .guide-copy { @apply grid gap-5 md:grid-cols-2 md:gap-10; }
 .guide-copy h3 { @apply mb-2 text-sm font-semibold text-foreground; }

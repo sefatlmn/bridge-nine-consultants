@@ -7,7 +7,11 @@ import { Card } from '@workspace/bridge-nine-design-system/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/bridge-nine-design-system/components/ui/alert';
 import { Badge } from '@workspace/bridge-nine-design-system/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/bridge-nine-design-system/components/ui/collapsible';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import {
+  BookOpenText, CalendarDays, ChevronDown, Compass, Globe2, HeartHandshake, Layers3,
+  House, Landmark, MapPin, Menu, MessageCircle, ScanSearch, ShoppingBag,
+  Users, X, type LucideIcon,
+} from 'lucide-react';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@workspace/bridge-nine-design-system/components/ui/alert-dialog';
@@ -156,6 +160,19 @@ const guideSections = [
   },
 ];
 
+const guideIcons = [HeartHandshake, House, Landmark, ShoppingBag, Users, Globe2];
+
+function HighlightedText({ text, phrase }: { text: string; phrase: string }) {
+  const start = text.indexOf(phrase);
+  if (start < 0) return <>{text}</>;
+  const end = start + phrase.length;
+  return <>{text.slice(0, start)}<mark className="paragraph-highlight">{phrase}</mark>{text.slice(end)}</>;
+}
+
+function SectionIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return <Icon aria-hidden="true" focusable="false" className="heading-icon" />;
+}
+
 function Brand() {
   return <span className="brand"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</span>;
 }
@@ -231,20 +248,31 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
-        <h1>Make room for the everyday.</h1>
-        <p>Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person.</p>
+        <h1><SectionIcon icon={MapPin} /><span>Make room for the everyday.</span></h1>
+        <p><HighlightedText text="Moving abroad means learning more than workplace habits. This guide draws on the course report to help Belgian employees prepare for daily life in Austria—without treating broad patterns as rules about every person." phrase="prepare for daily life in Austria" /></p>
       </header>
       <div className="guide-list">
-        {guideSections.map((section, index) => <article className="guide-card" key={section.title} data-scroll-reveal data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
-          <h2 id={`guide-heading-${index}`}>{section.title}</h2>
+        {guideSections.map((section, index) => {
+          const Icon = guideIcons[index];
+          const highlight = [
+            'give relationships room to develop',
+            'respect building rules and quiet-hour arrangements',
+            'check the applicable requirements and procedure',
+            'plan shopping before Sunday',
+            'Try clubs or community activities',
+            'Observe the setting instead of assuming a single national rule',
+          ][index];
+          return <article className="guide-card" key={section.title} data-scroll-reveal data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
+          <h2 id={`guide-heading-${index}`}><SectionIcon icon={Icon} /><span>{section.title}</span></h2>
           <div className="guide-copy">
             <div><h3>What to expect</h3><p>{section.expect}</p></div>
-            <div><h3>Practical action</h3><p>{section.action}</p></div>
+            <div><h3>Practical action</h3><p><HighlightedText text={section.action} phrase={highlight} /></p></div>
           </div>
-        </article>)}
+        </article>;
+        })}
       </div>
       <aside className="guide-route" data-scroll-reveal>
-        <div><h2>Try the workplace simulation.</h2></div>
+        <div><h2><SectionIcon icon={MessageCircle} /><span>Try the workplace simulation.</span></h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
       <p className="small-note mt-6">This is educational guidance, not legal advice. Check applicable requirements and official information for your individual circumstances.</p>
@@ -257,29 +285,29 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
   return <>
     <main id="main-content" tabIndex={-1} className="page-wrap">
       <header className="page-heading">
-        <h1>Curiosity before certainty.</h1>
-        <p>Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna.</p>
+        <h1><SectionIcon icon={Compass} /><span>Curiosity before certainty.</span></h1>
+        <p><HighlightedText text="Bridge Nine Consultants is a fictional agency created for a university course in Intercultural Communication. This public learning experience is for Belgian employees preparing to relocate to Austria and join a team in Vienna." phrase="preparing to relocate to Austria" /></p>
       </header>
       <section className="about-block" data-scroll-reveal>
-        <h2>Why a first week?</h2>
-        <div><p>The simulation turns the project’s cultural material into seven workplace decisions across Monday to Friday. Players make a choice, see answer-specific feedback, and then read the explanation and theory label. The purpose is preparation and reflection—not a test of whether someone is “Austrian enough.”</p><p>The scenario is fictional and created for the course. It does not represent a real client, employer, employee account or consultancy engagement.</p></div>
+        <h2><SectionIcon icon={CalendarDays} /><span>Why a first week?</span></h2>
+        <div><p><HighlightedText text="The simulation turns the project’s cultural material into seven workplace decisions across Monday to Friday. Players make a choice, see answer-specific feedback, and then read the explanation and theory label. The purpose is preparation and reflection—not a test of whether someone is “Austrian enough.”" phrase="preparation and reflection" /></p><p><HighlightedText text="The scenario is fictional and created for the course. It does not represent a real client, employer, employee account or consultancy engagement." phrase="fictional and created for the course" /></p></div>
       </section>
       <section className="about-block" data-scroll-reveal>
-        <h2>Three lenses, kept distinct.</h2>
+        <h2><SectionIcon icon={Layers3} /><span>Three lenses, kept distinct.</span></h2>
         <div className="model-list">
-          <article className="model"><h3>The Culture Map · Erin Meyer</h3><p>The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals.</p></article>
-          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p>The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score.</p></article>
-          <article className="model"><h3>The Lewis Model</h3><p>The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope.</p></article>
+          <article className="model"><h3>The Culture Map · Erin Meyer</h3><p><HighlightedText text="The game draws on scales named in the course material, including Communicating, Scheduling, Evaluating, Persuading, Leading, Disagreeing, Deciding and Trusting. In the supplied project, these help frame differences in communication and collaboration; they are prompts to notice and discuss, not predictions about individuals." phrase="not predictions about individuals" /></p></article>
+          <article className="model"><h3>Hofstede’s Cultural Dimensions</h3><p><HighlightedText text="The living report uses broad country comparisons across Power Distance, Individualism, Masculinity, Uncertainty Avoidance, Long-Term Orientation and Indulgence. Power Distance is a Hofstede dimension. It is not the same construct as The Culture Map’s Leading scale, and the two comparisons should not be combined into one hierarchy score." phrase="should not be combined into one hierarchy score" /></p></article>
+          <article className="model"><h3>The Lewis Model</h3><p><HighlightedText text="The report introduces linear-active, multi-active and reactive as broad communication-style categories and associates Austria with a generally linear-active style. It also says Belgium has organised, task-focused professional environments and emphasizes variation. The game’s scheduling explanation references both Lewis and The Culture Map; the frameworks retain their own scope." phrase="the frameworks retain their own scope" /></p></article>
         </div>
       </section>
       <section className="about-block" data-scroll-reveal>
-        <h2>Models have edges.</h2>
-        <div><p>National comparisons describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. Belgium and Austria share similarities too: the course material notes overlap in some Culture Map comparisons and in the importance of leisure, as well as familiar personal independence.</p><p>Framework language is not the same as practical professional advice. For example, checking task instructions is useful in either country; it should not be treated as proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you.</p><p>Resident experiences are not presented here as personal interviews by Bridge Nine. The course report’s examples summarize published interviews and reporting; this project does not claim to have conducted them.</p></div>
+        <h2><SectionIcon icon={ScanSearch} /><span>Models have edges.</span></h2>
+        <div><p><HighlightedText text="National comparisons describe broad tendencies, not fixed personalities. Behaviour also varies with the person, workplace, profession, region, age and experience. Belgium and Austria share similarities too: the course material notes overlap in some Culture Map comparisons and in the importance of leisure, as well as familiar personal independence." phrase="not fixed personalities" /></p><p><HighlightedText text="Framework language is not the same as practical professional advice. For example, checking task instructions is useful in either country; it should not be treated as proof of a national communication style. Observe the situation, ask respectfully and adapt with the people around you." phrase="Observe the situation, ask respectfully and adapt" /></p><p><HighlightedText text="Resident experiences are not presented here as personal interviews by Bridge Nine. The course report’s examples summarize published interviews and reporting; this project does not claim to have conducted them." phrase="does not claim to have conducted them" /></p></div>
       </section>
       <section className="about-block" data-scroll-reveal>
-        <h2>Sources & acknowledgements</h2>
+        <h2><SectionIcon icon={BookOpenText} /><span>Sources & acknowledgements</span></h2>
         <div>
-          <p>Content and wording are grounded in the supplied university-course materials. The bibliography in the living report contains several entries as short labels only; where author, title, publisher or link details were not supplied, that limitation is shown rather than completed by guesswork.</p>
+          <p><HighlightedText text="Content and wording are grounded in the supplied university-course materials. The bibliography in the living report contains several entries as short labels only; where author, title, publisher or link details were not supplied, that limitation is shown rather than completed by guesswork." phrase="shown rather than completed by guesswork" /></p>
           <ul className="source-list">
             <li><strong>Part 2 – Your First Week at Work in Austria</strong>, Bridge Nine Consultants course document. Game concept, scenarios, answer options, tips, feedback, explanations and result copy supplied in the project materials.</li>
             <li><strong>Team 9 – Living in Austria Final Report</strong>, course report. The report’s references include “NorQuest College — Lewis diagram, page 44”; “Austria — local quiet-hour rules”; “Belgium — authorities responsible for noise nuisance”; “Austria — address registration”; “Belgium — change of address”; “Austria — shop opening hours”; and “Antwerp — Sunday shopping.” These are incomplete reference entries as supplied in the course materials.</li>
@@ -290,7 +318,7 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
         </div>
       </section>
       <aside className="guide-route" data-scroll-reveal>
-        <div><h2>Try a first-week decision.</h2></div>
+        <div><h2><SectionIcon icon={MessageCircle} /><span>Try a first-week decision.</span></h2></div>
         <Button size="lg" data-testid="button-route-play" onClick={() => onNavigate('/play')}>Play the Simulation <span aria-hidden="true">↗</span></Button>
       </aside>
     </main>
