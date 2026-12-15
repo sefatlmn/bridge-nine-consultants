@@ -53,3 +53,16 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+.upm/
+
+# Local Replit workspace configuration (kept on the current machine)
+/.replit
+/.replitignore
+/replit.md
+/artifacts/*/.replit-artifact/
+
+# Replit merge hook
+/scripts/post-merge.sh
+
+# Screenshots are local review artifacts, not site assets
+/screenshots/
