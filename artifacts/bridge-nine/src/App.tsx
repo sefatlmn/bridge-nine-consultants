@@ -131,31 +131,37 @@ const guideSections = [
   {
     title: 'Family, relationships & privacy',
     expect: 'The report describes family as important in Austrian society, though family structures and lifestyles vary. Some people value privacy and prefer to arrange visits in advance. A preference for privacy doesn’t mean someone dislikes you.',
+    expectHighlight: 'family structures and lifestyles vary',
     action: 'Respect personal time, ask before visiting and give relationships room to develop. The report notes that personal independence may feel familiar to people from Belgium.',
   },
   {
     title: 'Neighbours, greetings & shared spaces',
     expect: 'In shared buildings, consideration matters: loud music, parties or household tasks late at night may disturb neighbours. The report also notes that a greeting is polite in some places, such as small shops and waiting rooms. “Grüß Gott” is common in many Austrian regions; “Hallo” is also heard informally.',
+    expectHighlight: 'may disturb neighbours',
     action: 'Introduce yourself to neighbours, keep shared spaces clean, greet people politely and respect building rules and quiet-hour arrangements. Ask your landlord about local rules if you’re unsure; noise rules can depend on regulations in Austria and Belgium.',
   },
   {
     title: 'Public services & administration',
     expect: 'Procedures for healthcare, residence registration, taxation and other public services may be hard to navigate, particularly without German. The report says address registration in Austria is generally due within three days of moving into accommodation, compared with eight working days for reporting a domestic address change in Belgium. Address registration is separate from immigration requirements.',
+    expectHighlight: 'may be hard to navigate, particularly without German',
     action: 'Keep documents organised, check the applicable requirements and procedure for your Austrian address, and learn basic German administrative terms. Ask your employer or a qualified adviser for help if needed; don’t assume the Belgian process applies.',
   },
   {
     title: 'Customer service & shopping',
     expect: 'Customer service may feel more formal to some newcomers. Polite, direct communication can help. Many shops close on Sundays, although exceptions exist, including some shops in railway stations and tourist areas.',
+    expectHighlight: 'Many shops close on Sundays',
     action: 'Check opening hours in advance and plan shopping before Sunday rather than assuming your usual supermarket will be open. Greet staff, use bitte and danke, keep receipts when a return may be needed, and ask about return policies before making assumptions.',
   },
   {
     title: 'Social life, leisure & friendship',
     expect: 'The report mentions cafés, museums, local festivals, hiking and skiing. It also summarizes published accounts in which some newcomers find it hard to form close friendships at first. One account says Austrians may take longer to open up socially, but relationships can become warm and loyal as trust grows. Social traditions vary between Vienna, smaller cities and rural areas, and regional dialects differ from standard German.',
+    expectHighlight: 'hard to form close friendships at first',
     action: 'Try clubs or community activities linked to your interests, accept invitations when you can, explore local events and practise German in everyday situations. Give friendships time to grow.',
   },
   {
     title: 'Austria compared with Belgium',
     expect: 'The report describes Austria and Belgium as having established public services and rich cultural traditions. It points to differences newcomers may notice in greetings, punctuality, shopping hours, privacy, administrative preparation and German use. These are broad tendencies; experiences vary by region and person.',
+    expectHighlight: 'experiences vary by region and person',
     action: 'Observe the setting instead of assuming a single national rule. Learn local greetings, plan travel and appointments, check official requirements, account for Sunday shop closures and practise basic German. Moving from Brussels may feel different from moving from a smaller Belgian town; Vienna may feel different from a village.',
   },
 ];
@@ -178,7 +184,13 @@ function Brand() {
 }
 
 function Footer() {
-  return <footer className="footer"><Brand /><span>KdG MCT EN · Intercultural Communication</span></footer>;
+  return <footer className="footer">
+    <Brand />
+    <div className="footer-details">
+      <span>KdG MCT EN · Intercultural Communication</span>
+      <span>This student project is for educational purposes. Information may be incomplete or change.</span>
+    </div>
+  </footer>;
 }
 
 function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) => void }) {
@@ -233,10 +245,10 @@ function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
       </div>
     </section>
     <section className="section pt-0 lg:pt-0" data-scroll-reveal>
-      <div className="section-inner split-callout">
+      <aside className="section-inner guide-route">
         <div><h2>Ready to try your first week?</h2></div>
         <Button size="lg" data-testid="button-callout-start" onClick={() => onNavigate('/play')}>Start Your First Week <span aria-hidden="true">↗</span></Button>
-      </div>
+      </aside>
     </section>
     </main>
     <Footer />
@@ -264,7 +276,7 @@ function LivingPage({ onNavigate }: { onNavigate: (to: string) => void }) {
           return <article className="guide-card" key={section.title} data-scroll-reveal data-testid={`card-guide-${index}`} aria-labelledby={`guide-heading-${index}`}>
           <h2 id={`guide-heading-${index}`}><SectionIcon icon={Icon} /><span>{section.title}</span></h2>
           <div className="guide-copy">
-            <div><h3>What to expect</h3><p>{section.expect}</p></div>
+            <div><h3>What to expect</h3><p><HighlightedText text={section.expect} phrase={section.expectHighlight} /></p></div>
             <div><h3>Practical action</h3><p><HighlightedText text={section.action} phrase={highlight} /></p></div>
           </div>
         </article>;
@@ -312,7 +324,6 @@ function ApproachPage({ onNavigate }: { onNavigate: (to: string) => void }) {
             <li><strong>D – Photoshoot Concept & Moodboard</strong>, supplied creative-direction document. Names the direction “Bold, Playful, Editorial” and the phrase “Louder than color, Softer than shadow.”</li>
             <li>The living report also names <a href="https://www.theculturefactor.com/country-comparison-tool" target="_blank" rel="noreferrer">The Culture Factor’s Austria–Belgium Country Comparison Tool</a>, accessed on 23 November 2026. It also mentions The Local Austria articles from 2024 and September 2026, but the supplied materials do not consistently include full publication details. These articles are presented as published sources, not as direct testimony collected by Bridge Nine.</li>
           </ul>
-          <p className="small-note">No claims of original research, client work, testimonials or measured outcomes are made by this fictional university project.</p>
         </div>
       </section>
       <aside className="guide-route" data-scroll-reveal>
@@ -645,7 +656,6 @@ function App() {
     setPendingPath(null);
   }
   return <div className="shell">
-    <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header path={path} onNavigate={navigate} />
     <div className="route-content" ref={routeContentRef}>
     <Switch>
