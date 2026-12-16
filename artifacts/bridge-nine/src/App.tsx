@@ -351,18 +351,11 @@ function GameProgress({ questionIndex, scoreUnits, completedCount }: { questionI
   </>;
 }
 
-const viennaVideo = {
-  poster: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Donauturm_Wien_123031.webm/960px-Donauturm_Wien_123031.webm.jpg',
-  webm: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Donauturm_Wien_123031.webm/Donauturm_Wien_123031.webm.480p.vp9.webm',
-  mov: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Donauturm_Wien_123031.webm/Donauturm_Wien_123031.webm.360p.mpeg4.mov',
-  source: 'https://commons.wikimedia.org/wiki/File:Donauturm_Wien_123031.webm',
-};
-
 function GamePage({
   stage, setStage, questionIndex, setQuestionIndex, answers, setAnswers, selected, setSelected, tipUsed, setTipUsed, onNavigate,
 }: {
-  stage: 'welcome' | 'question' | 'results' | 'end';
-  setStage: (stage: 'welcome' | 'question' | 'results' | 'end') => void;
+  stage: 'welcome' | 'question' | 'results';
+  setStage: (stage: 'welcome' | 'question' | 'results') => void;
   questionIndex: number;
   setQuestionIndex: (index: number) => void;
   answers: Array<AnswerRecord | null>;
@@ -540,62 +533,65 @@ function GamePage({
       </section>}
       {stage === 'results' && <section className="game-content">
         <h1>Your week, in review.</h1>
-        <div className="result-heading"><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
-        <div className="score-banner" aria-label="Final score and results">
-          <div className="score-stat"><strong>{formattedScore} / 7</strong><span>Earned score</span></div>
-          <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
-          <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
+        <div className="result-heading">
+          <div className="result-score"><span>Earned score</span><strong>{formattedScore} / 7</strong></div>
+          <div className="result-copy"><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
         </div>
-        <p>A correct answer earns 1 point, or 0.5 after opening a Culture Tip; an incorrect answer earns 0. The results also show how many decisions you got right and how many Culture Tips you opened.</p>
-        <h2 className="review">Review all seven decisions</h2>
-        {questions.map((question, i) => {
-          const answer = answers[i];
-          if (!answer) return null;
-          const chosen = question.options.find(option => option.id === answer.selected);
-          const correct = question.options.find(option => option.id === question.correct);
-          return <article className="review-item" data-scroll-reveal key={question.title}>
-            <b>{String(i + 1).padStart(2, '0')}</b>
-            <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened. A correct answer was worth 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
-            <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><Badge variant={answer.correct ? 'default' : 'outline'} className="mt-1">{answer.correct ? 'Correct' : 'Incorrect'}</Badge></div>
-          </article>;
-        })}
-        <div className="game-actions"><Button size="lg" data-testid="button-results-continue" onClick={() => setStage('end')}>Continue <span aria-hidden="true">→</span></Button></div>
-        <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
-      </section>}
-      {stage === 'end' && <>
-        <figure className="finish-media">
-          <video className="finish-video" controls preload="none" playsInline poster={viennaVideo.poster} aria-label="Aerial view of Vienna from the Danube Tower">
-            <source src={viennaVideo.webm} type="video/webm" />
-            <source src={viennaVideo.mov} type="video/quicktime" />
-            Your browser cannot play this video. <a href={viennaVideo.source}>Open the video on Wikimedia Commons.</a>
-          </video>
-          <figcaption className="finish-video-credit">
-            <a href={viennaVideo.source} target="_blank" rel="noreferrer">Donauturm Wien by Quahadi</a>
-            {' · '}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
-            {' · Wikimedia Commons'}
-          </figcaption>
-        </figure>
-        <section className="finish-card" role="status">
-          <h1>Your First Week Is Over!</h1>
-          <p>Thank you for playing!</p>
-          <p>We hope the game gave you a clearer idea of working in Austria and how workplace expectations can differ. Every team is different, so stay curious as you settle in.</p>
-          <p>Good luck with your new job in Austria!</p>
-          <p className="mt-6"><strong>Created by Bridge Nine Consultants.</strong></p>
-          <div className="hero-actions justify-center">
-            <Button size="lg" data-testid="button-play-again" onClick={playAgain}>Play Again</Button>
-            <Button size="lg" variant="outline" data-testid="button-end-home" onClick={() => onNavigate('/')}>Back to Home</Button>
+        <section className="score-banner" aria-label="Results summary and Vienna video">
+          <div className="score-stats">
+            <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
+            <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
+          </div>
+          <div className="results-video">
+            <iframe
+              data-testid="video-results-vienna"
+              title="6 Rules for Surviving Vienna"
+              src="https://www.youtube-nocookie.com/embed/bEkUqRMPC-Y?rel=0"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </section>
-      </>}
+        <Collapsible className="review-accordion" defaultOpen={false}>
+          <h2 className="review">
+            <CollapsibleTrigger asChild>
+              <Button variant="ghost" className="disclosure-trigger review-trigger" data-testid="button-review-toggle">
+                <span>Review all seven decisions</span><ChevronDown aria-hidden="true" />
+              </Button>
+            </CollapsibleTrigger>
+          </h2>
+          <CollapsibleContent>
+            <div className="review-list">
+              {questions.map((question, i) => {
+                const answer = answers[i];
+                if (!answer) return null;
+                const chosen = question.options.find(option => option.id === answer.selected);
+                const correct = question.options.find(option => option.id === question.correct);
+                return <article className="review-item" data-scroll-reveal key={question.title}>
+                  <b>{String(i + 1).padStart(2, '0')}</b>
+                  <div><h3>{question.day} / {question.title}</h3><p><strong>Your choice ({answer.selected}):</strong> {chosen?.text}</p><p><strong>Correct answer ({question.correct}):</strong> {correct?.text}</p><p><strong>Culture Tip:</strong> {answer.tipUsed ? 'Opened. A correct answer was worth 0.5 points.' : 'Not opened.'}</p><p><strong>Points earned:</strong> {answer.points / 2}</p><p><strong>Explanation:</strong> {question.explanation.replaceAll('\n\n', ' ')}</p><p className="theory-label">Theory / {question.theory}</p></div>
+                  <div className="review-points"><strong>{answer.points / 2} {answer.points === 2 ? 'point' : 'points'}</strong><br /><Badge variant={answer.correct ? 'default' : 'outline'} className="mt-1">{answer.correct ? 'Correct' : 'Incorrect'}</Badge></div>
+                </article>;
+              })}
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
+        <div className="game-actions results-actions">
+          <Button size="lg" data-testid="button-play-again" onClick={playAgain}>Play Again</Button>
+          <Button size="lg" variant="outline" data-testid="button-results-home" onClick={() => onNavigate('/')}>Back to Home</Button>
+        </div>
+        <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
+      </section>}
     </main>
-    {stage !== 'end' && <Footer />}
+    <Footer />
   </div>;
 }
 
 function App() {
   const [path, setLocation] = useLocation();
-  const [stage, setStage] = useState<'welcome' | 'question' | 'results' | 'end'>('welcome');
+  const [stage, setStage] = useState<'welcome' | 'question' | 'results'>('welcome');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<AnswerRecord | null>>(Array(7).fill(null));
   const [selected, setSelected] = useState<string | null>(null);
@@ -663,7 +659,7 @@ function App() {
       setPendingPath(to);
       return;
     }
-    if (to === '/play' && stage === 'end') {
+    if (to === '/play' && stage === 'results') {
       setAnswers(Array(7).fill(null));
       setTipUsed(Array(7).fill(false));
       setQuestionIndex(0);
