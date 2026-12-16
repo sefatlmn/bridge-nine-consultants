@@ -351,6 +351,13 @@ function GameProgress({ questionIndex, scoreUnits, completedCount }: { questionI
   </>;
 }
 
+const viennaVideo = {
+  poster: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Donauturm_Wien_123031.webm/960px-Donauturm_Wien_123031.webm.jpg',
+  webm: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Donauturm_Wien_123031.webm/Donauturm_Wien_123031.webm.480p.vp9.webm',
+  mov: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Donauturm_Wien_123031.webm/Donauturm_Wien_123031.webm.360p.mpeg4.mov',
+  source: 'https://commons.wikimedia.org/wiki/File:Donauturm_Wien_123031.webm',
+};
+
 function GamePage({
   stage, setStage, questionIndex, setQuestionIndex, answers, setAnswers, selected, setSelected, tipUsed, setTipUsed, onNavigate,
 }: {
@@ -555,17 +562,32 @@ function GamePage({
         <div className="game-actions"><Button size="lg" data-testid="button-results-continue" onClick={() => setStage('end')}>Continue <span aria-hidden="true">→</span></Button></div>
         <div className="sr-only" role="status" aria-live="polite">Final score {formattedScore} out of 7. {answers.filter(answer => answer?.correct).length} correct decisions. {usedTips} Culture Tips used.</div>
       </section>}
-      {stage === 'end' && <section className="finish-card" role="status">
-        <h1>Your First Week Is Over!</h1>
-        <p>Thank you for playing!</p>
-        <p>We hope the game gave you a clearer idea of working in Austria and how workplace expectations can differ. Every team is different, so stay curious as you settle in.</p>
-        <p>Good luck with your new job in Austria!</p>
-        <p className="mt-6"><strong>Created by Bridge Nine Consultants.</strong></p>
-        <div className="hero-actions justify-center">
-          <Button size="lg" data-testid="button-play-again" onClick={playAgain}>Play Again</Button>
-          <Button size="lg" variant="outline" data-testid="button-end-home" onClick={() => onNavigate('/')}>Back to Home</Button>
-        </div>
-      </section>}
+      {stage === 'end' && <>
+        <figure className="finish-media">
+          <video className="finish-video" controls preload="none" playsInline poster={viennaVideo.poster} aria-label="Aerial view of Vienna from the Danube Tower">
+            <source src={viennaVideo.webm} type="video/webm" />
+            <source src={viennaVideo.mov} type="video/quicktime" />
+            Your browser cannot play this video. <a href={viennaVideo.source}>Open the video on Wikimedia Commons.</a>
+          </video>
+          <figcaption className="finish-video-credit">
+            <a href={viennaVideo.source} target="_blank" rel="noreferrer">Donauturm Wien by Quahadi</a>
+            {' · '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+            {' · Wikimedia Commons'}
+          </figcaption>
+        </figure>
+        <section className="finish-card" role="status">
+          <h1>Your First Week Is Over!</h1>
+          <p>Thank you for playing!</p>
+          <p>We hope the game gave you a clearer idea of working in Austria and how workplace expectations can differ. Every team is different, so stay curious as you settle in.</p>
+          <p>Good luck with your new job in Austria!</p>
+          <p className="mt-6"><strong>Created by Bridge Nine Consultants.</strong></p>
+          <div className="hero-actions justify-center">
+            <Button size="lg" data-testid="button-play-again" onClick={playAgain}>Play Again</Button>
+            <Button size="lg" variant="outline" data-testid="button-end-home" onClick={() => onNavigate('/')}>Back to Home</Button>
+          </div>
+        </section>
+      </>}
     </main>
     {stage !== 'end' && <Footer />}
   </div>;

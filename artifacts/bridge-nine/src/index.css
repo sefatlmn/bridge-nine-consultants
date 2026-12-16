@@ -161,6 +161,9 @@ h1, h2 { text-wrap: balance; }
 .result-heading { @apply my-5 rounded-lg bg-secondary p-6 text-secondary-foreground md:p-10; }
 .game-content .result-heading h2 { @apply my-2 text-4xl lg:text-5xl; }
 .game-content .result-heading p { @apply m-0 whitespace-pre-line text-secondary-foreground; }
+.finish-media { @apply mx-auto mb-4 w-full max-w-3xl; }
+.finish-video { @apply block aspect-video w-full rounded-lg bg-foreground object-cover; }
+.finish-video-credit { @apply mt-2 text-left text-xs text-muted-foreground; }
 .finish-card { @apply px-6 py-12 text-center md:py-24; }
 .finish-card h1 { @apply mx-auto mb-6 mt-4 max-w-3xl; }
 .finish-card p { @apply mx-auto my-3 max-w-xl; }
