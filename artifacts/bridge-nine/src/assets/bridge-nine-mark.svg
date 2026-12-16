@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" role="img" aria-labelledby="title desc">
+  <title id="title">Bridge Nine arch mark</title>
+  <desc id="desc">A cobalt rounded bridge portal with a bold white single-span arch.</desc>
+  <path fill="#234FE3" d="M5 0h26a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z"/>
+  <path d="M9 28V18a9 9 0 0 1 18 0v10" fill="none" stroke="#FFFFFF" stroke-linecap="square" stroke-width="4.5"/>
+</svg>

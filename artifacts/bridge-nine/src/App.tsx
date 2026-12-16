@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ViennaIllustration } from './components/vienna-illustration';
+import brandMark from './assets/bridge-nine-mark.svg';
 import { usePageMotion } from './lib/use-page-motion';
 import { Link, Route, Switch, useLocation } from 'wouter';
 import { Button } from '@workspace/bridge-nine-design-system/components/ui/button';
@@ -180,7 +181,7 @@ function SectionIcon({ icon: Icon, className }: { icon: LucideIcon; className?: 
 }
 
 function Brand() {
-  return <span className="brand"><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</span>;
+  return <span className="brand"><img className="brand-mark" src={brandMark} alt="" aria-hidden="true" />Bridge Nine Consultants</span>;
 }
 
 function Footer() {
@@ -201,7 +202,7 @@ function Header({ path, onNavigate }: { path: string; onNavigate: (to: string) =
   ];
   const navigationLinks = links.map(([label, href]) => <Button key={href} asChild variant="ghost" size="sm" className="nav-link"><Link href={href} data-testid={`link-nav-${href.slice(1) || 'home'}`} aria-current={path === href ? 'page' : undefined} onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); setMenuOpen(false); onNavigate(href); }}>{label}</Link></Button>);
   return <Collapsible open={menuOpen} onOpenChange={setMenuOpen} asChild><header className="site-header">
-    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); setMenuOpen(false); onNavigate('/'); }}><span className="brand-mark" aria-hidden="true" />Bridge Nine Consultants</Link>
+    <Link href="/" className="brand" data-testid="link-home-brand" onClick={(e) => { if (!isPlainNavigation(e)) return; e.preventDefault(); setMenuOpen(false); onNavigate('/'); }}><img className="brand-mark" src={brandMark} alt="" aria-hidden="true" />Bridge Nine Consultants</Link>
     <nav className="nav hidden lg:flex" aria-label="Main navigation">
       {navigationLinks}
     </nav>
