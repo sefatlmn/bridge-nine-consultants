@@ -534,14 +534,10 @@ function GamePage({
       {stage === 'results' && <section className="game-content">
         <h1>Your week, in review.</h1>
         <div className="result-heading">
-          <div className="result-score"><span>Earned score</span><strong>{formattedScore} / 7</strong></div>
-          <div className="result-copy"><h2>{scoreBand.title}</h2><p>{scoreBand.message}</p></div>
+          <h2>{scoreBand.title}</h2>
+          <p>{scoreBand.message}</p>
         </div>
         <section className="score-banner" aria-label="Results summary and Vienna video">
-          <div className="score-stats">
-            <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
-            <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
-          </div>
           <div className="results-video">
             <iframe
               data-testid="video-results-vienna"
@@ -552,6 +548,11 @@ function GamePage({
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
+          </div>
+          <div className="score-stats">
+            <div className="score-stat"><strong>{formattedScore} / 7</strong><span>Earned score</span></div>
+            <div className="score-stat"><strong>{answers.filter(answer => answer?.correct).length} / 7</strong><span>Correct decisions</span></div>
+            <div className="score-stat"><strong>{usedTips} / 7</strong><span>Culture Tips opened</span></div>
           </div>
         </section>
         <Collapsible className="review-accordion" defaultOpen={false}>

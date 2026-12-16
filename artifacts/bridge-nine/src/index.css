@@ -163,10 +163,11 @@ h1, h2 { text-wrap: balance; }
 .feedback h3 { @apply mb-3 font-display text-xl font-semibold; }
 .feedback p { @apply my-2; }
 .theory-label { @apply mt-4; }
-.score-banner { @apply my-6 grid gap-6 rounded-lg bg-foreground px-5 py-6 text-background md:grid-cols-2 md:items-center md:gap-8 md:px-8 md:py-8; }
-.score-stats { @apply grid grid-cols-2 gap-4; }
+.score-banner { @apply my-6 grid gap-5 rounded-lg bg-foreground px-5 py-6 text-background md:px-8 md:py-8; }
+.score-stats { @apply grid grid-cols-3 gap-2 border-t border-background/25 pt-5 sm:gap-4; }
+.score-stat { @apply min-w-0; }
 .score-stat strong { @apply block font-display text-2xl font-semibold; }
-.score-stat span { @apply font-mono text-xs uppercase text-background/80; }
+.score-stat span { @apply block font-mono text-xs uppercase text-background/80; }
 .results-video { @apply aspect-video w-full overflow-hidden rounded-md bg-background; }
 .results-video iframe { @apply block h-full w-full border-0; }
 .review { @apply mt-9; }
@@ -177,12 +178,10 @@ h1, h2 { text-wrap: balance; }
 .review-item h3 { @apply mb-2 font-display text-lg font-semibold; }
 .review-item p { @apply my-1 text-sm; }
 .review-points { @apply col-start-2 sm:col-start-auto; }
-.result-heading { @apply my-5 grid gap-6 rounded-lg bg-secondary p-6 text-secondary-foreground md:grid-cols-[auto_1fr] md:items-center md:gap-8 md:p-10; }
-.result-score { @apply flex items-baseline gap-3 border-b border-secondary-foreground/25 pb-4 md:flex-col md:items-start md:border-b-0 md:border-r md:pb-0 md:pr-8; }
-.result-score span { @apply text-sm font-medium; }
-.result-score strong { @apply font-display text-4xl font-semibold leading-none tracking-tight lg:text-5xl; }
-.result-copy h2 { @apply my-2 text-4xl lg:text-5xl; }
-.result-copy p { @apply m-0 whitespace-pre-line text-secondary-foreground; }
+.result-heading { @apply my-5 rounded-lg bg-secondary p-6 text-secondary-foreground md:p-10; }
+.result-heading h2 { @apply my-2 text-4xl lg:text-5xl; }
+.result-heading p { @apply m-0 whitespace-pre-line text-secondary-foreground; }
+.results-actions { @apply mt-6 border-t border-border pt-5; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
