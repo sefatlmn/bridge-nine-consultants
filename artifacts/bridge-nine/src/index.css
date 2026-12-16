@@ -38,6 +38,7 @@ h1.programmatic-focus-target:focus { outline: none; }
 .tip-box button,
 .tip-dialog button { @apply min-h-11; }
 .brand { @apply flex items-center gap-3 font-display text-base font-bold tracking-tight text-foreground; }
+.brand-name { font-size: 150%; line-height: 1.2; }
 .brand-mark { @apply block h-7 w-9 shrink-0; }
 .nav { @apply items-center gap-1; }
 .nav-link[aria-current="page"] { @apply text-foreground underline decoration-primary underline-offset-8 decoration-2; }
