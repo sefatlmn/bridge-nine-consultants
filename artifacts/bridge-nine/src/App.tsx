@@ -500,7 +500,7 @@ function GamePage({
           {!record && !tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-ask" onClick={() => setAskTip(true)}>Open Culture Tip</Button>}
           {!record && tipUsed[questionIndex] && !showTip && <Button ref={tipTriggerRef} variant="outline" data-testid="button-tip-show" onClick={() => setShowTip(true)}>Show Culture Tip again</Button>}
           <AlertDialog open={askTip} onOpenChange={(open) => { if (!open) setAskTip(false); }}>
-            <AlertDialogContent aria-label="Culture Tip scoring notice" onCloseAutoFocus={(event) => {
+            <AlertDialogContent aria-label="Culture Tip scoring notice" className="tip-dialog" onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (tipTriggerRef.current) tipTriggerRef.current.focus();
               else tipCloseRef.current?.focus();

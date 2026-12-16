@@ -28,6 +28,15 @@ h1.programmatic-focus-target:focus { outline: none; }
 .nav-link, .mobile-menu-trigger, .hero-actions > button, .game-actions > button, .guide-route > button, .option {
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
+.nav .nav-link,
+.hero-actions > button,
+.guide-route > button,
+.page-wrap button,
+.welcome-intro > button,
+.game-actions > button,
+.scenario-card > button,
+.tip-box button,
+.tip-dialog button { @apply min-h-11; }
 .brand { @apply flex items-center gap-3 font-display text-base font-bold tracking-tight text-foreground; }
 .brand-mark { @apply relative block h-7 w-9 shrink-0 bg-primary; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-sm); }
 .brand-mark::after { content: ''; @apply absolute left-2.5 top-2 size-3 border-2 border-b-0 border-primary-foreground; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
